@@ -1,0 +1,11 @@
+{
+  "title": "Kapalıçarşı",
+  "slug": "kapalicarsi",
+  "description": "Her girişte yeniden örülen çarşı labirenti: fenerin yağı bitmeden dükkânlardan ipucu topla, çıkış kapısını bul.",
+  "tags": ["oyun", "labirent", "a*", "görüş alanı", "çarşı"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#c98b2b",
+  "created": "2026-11-24"
+}

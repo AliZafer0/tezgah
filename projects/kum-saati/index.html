@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kum Saati</title>
+  <meta name="description" content="Kum saatini çevir: taneler boğazdan akar, yığılır, eğince kayar. Süre gerçekten ölçülür.">
+  <meta name="theme-color" content="#0d171b">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="sahne" tabindex="0" role="img" aria-label="Ahşap çerçeveli bir kum saati; sürükleyerek döndürülür, çift tıklayınca çevrilir" aria-describedby="kbd-help"></canvas>
+    <header class="head">
+      <h1>KUM SAATİ</h1>
+      <p>Her tane kendi sırasını bekler.</p>
+    </header>
+    <section class="panel" aria-label="Kum saati">
+      <dl class="oku">
+        <div><dt>Geçen</dt><dd id="o-gecen">0:00.0</dd></div>
+        <div><dt>Kalan</dt><dd id="o-kalan">–</dd></div>
+        <div><dt>Tane/sn</dt><dd id="o-akis">–</dd></div>
+        <div><dt>Ölçtüğü</dt><dd id="o-son">–</dd></div>
+        <div class="wide"><dt>Akan kum</dt><dd><span class="bar"><i id="o-bar"></i></span></dd></div>
+      </dl>
+      <div class="sec"><label for="sure">Ölçeceği süre</label><select id="sure"></select></div>
+      <div class="actions">
+        <button type="button" id="cevir">Çevir</button>
+        <button type="button" id="dik">Dik tut</button>
+        <button type="button" id="bastan">Baştan</button>
+      </div>
+      <label class="check"><input id="egim" type="checkbox"> Telefonu eğerek oynat</label>
+      <p class="fine" id="kbd-help">Kum saatini sürükleyerek döndür; yan yatırınca akış durur, eğik tutunca yavaşlar, kum yığını kayar. Çift tıkla ya da F ile çevir. Klavye: oklar 5° eğer, D dik tutar. Akış hızı üstteki kumun yüksekliğine bağlı değildir; saat bu yüzden düzgün ölçer.</p>
+    </section>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

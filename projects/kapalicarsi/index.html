@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kapalıçarşı</title>
+  <meta name="description" content="Her girişte yeniden örülen çarşı labirenti: fenerin yağı bitmeden dükkânlardan ipucu topla, çıkış kapısını bul.">
+  <meta name="theme-color" content="#0c0805">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="carsi" tabindex="0" role="img" aria-label="Kapalıçarşı'nın sokakları, yukarıdan; fenerin aydınlattığı kadarı görünür" aria-describedby="kbd-help"></canvas>
+    <header class="head">
+      <h1>KAPALIÇARŞI</h1>
+      <p>Her girişte başka bir çarşı.</p>
+    </header>
+    <section class="panel" aria-label="Çarşı">
+      <dl class="oku">
+        <div><dt>Fener</dt><dd><span class="bar"><i id="o-yag"></i></span></dd></div>
+        <div><dt>Adım</dt><dd id="o-adim">0</dd></div>
+        <div><dt>İpucu</dt><dd id="o-ipucu">0</dd></div>
+        <div><dt>Süre</dt><dd id="o-sure">0:00</dd></div>
+      </dl>
+      <div class="pad" aria-label="Yön">
+        <button type="button" data-dir="0,-1" aria-label="Kuzey">▲</button>
+        <button type="button" data-dir="-1,0" aria-label="Batı">◀</button>
+        <button type="button" data-dir="0,1" aria-label="Güney">▼</button>
+        <button type="button" data-dir="1,0" aria-label="Doğu">▶</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="harita" aria-pressed="false">Haritam</button>
+        <button type="button" id="yeni">Yeni çarşı</button>
+      </div>
+      <p class="fine" id="kbd-help">Oklar ya da WASD ile yürü; gördüğün bir sokağa dokunursan oraya kendin yürürsün. M hafızandaki haritayı açar. Her adım fenerden yağ yakar; dükkânlar (sarı noktalı halılar) yağ verir ve kapıya giden ilk dönemeçleri yere tebeşirle çizer.</p>
+    </section>
+  </div>
+  <div class="overlay" id="overlay" hidden role="dialog" aria-labelledby="ov-title">
+    <div class="card">
+      <h2 id="ov-title"></h2>
+      <p id="ov-text"></p>
+      <div class="actions">
+        <button type="button" id="ov-same">Aynı çarşıda dene</button>
+        <button type="button" id="ov-new">Yeni çarşı</button>
+      </div>
+    </div>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

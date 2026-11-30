@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mors Telgrafı</title>
+  <meta name="description" content="Telgraf maniplesiyle Türkçe mors: vur, harfler kâğıt şeride basılsın; yazdığını mors olarak dinle.">
+  <meta name="theme-color" content="#2a170d">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="masa" tabindex="0" role="application" aria-label="Telgraf maniplesi: basılı tutunca ton çalar, kâğıt şeride mürekkep çizgisi düşer" aria-describedby="kbd-help"></canvas>
+    <header class="head">
+      <h1>MORS TELGRAFI</h1>
+      <p>Kısa, uzun, sessizlik.</p>
+    </header>
+    <section class="panel" aria-label="Telgraf">
+      <dl class="oku">
+        <div><dt>Harf</dt><dd id="o-harf">–</dd></div>
+        <div><dt>Hız</dt><dd id="o-hiz">–</dd></div>
+        <div class="wide"><dt>Nokta / çizgi</dt><dd id="o-nokta">–</dd></div>
+      </dl>
+      <div class="okunan-kutu">
+        <span class="etiket" id="okunan-etiket">Şeritten okunan</span>
+        <output id="okunan" aria-labelledby="okunan-etiket"></output>
+        <div class="actions">
+          <button type="button" id="temizle">Temizle</button>
+          <button type="button" id="kopyala">Kopyala</button>
+        </div>
+      </div>
+      <div class="yaz">
+        <label for="metin">Yaz, mors olarak dinle</label>
+        <div class="satir">
+          <input id="metin" type="text" value="Merhaba, şerit çalışıyor" maxlength="160" autocomplete="off" spellcheck="false">
+          <button type="button" id="dinle" aria-pressed="false">Dinle</button>
+        </div>
+      </div>
+      <div class="range"><label for="hiz">Hız</label><input id="hiz" type="range" min="5" max="30"><output id="hiz-out" for="hiz"></output></div>
+      <div class="range"><label for="ton">Ton</label><input id="ton" type="range" min="400" max="1000" step="10"><output id="ton-out" for="ton"></output></div>
+      <label class="check"><input id="uy" type="checkbox"> Hızıma uy</label>
+      <details class="alfabe">
+        <summary>Türkçe mors alfabesi</summary>
+        <div id="alfabe-grid"></div>
+      </details>
+      <p class="fine" id="kbd-help">Masaya basılı tut ya da boşluk tuşuna bas: kısa vuruş nokta, uzun vuruş (üç katı) çizgi. Harfin bitişini sessizlik belirler: üç birim bekle, harf şeride basılır; yedi birim bekle, söz biter. Sekiz nokta son sözü siler. Hız, dakikadaki söz sayısıdır (PARIS ölçüsü).</p>
+    </section>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

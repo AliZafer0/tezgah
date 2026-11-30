@@ -1,0 +1,11 @@
+{
+  "title": "Tezhip",
+  "slug": "tezhip",
+  "description": "Rumi ve hatayi motifli tezhip üreteci: sarmal dallar simetriyle büyür, altın varak normal haritasıyla ışığa göre parlar.",
+  "tags": ["desen", "tezhip", "simetri", "webgl2", "varak"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#b08a3c",
+  "created": "2026-11-28"
+}

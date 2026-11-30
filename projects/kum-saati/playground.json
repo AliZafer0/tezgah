@@ -1,0 +1,11 @@
+{
+  "title": "Kum Saati",
+  "slug": "kum-saati",
+  "description": "Kum saatini çevir: taneler boğazdan akar, yığılır, eğince kayar; süre gerçekten ölçülür. Yerçekimi yönü değişen düşen kum otomatı.",
+  "tags": ["fizik", "kum", "hücresel otomat", "zaman", "simülasyon"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#c8964f",
+  "created": "2026-11-30"
+}

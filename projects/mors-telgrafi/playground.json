@@ -1,0 +1,11 @@
+{
+  "title": "Mors Telgrafı",
+  "slug": "mors-telgrafi",
+  "description": "Telgraf maniplesiyle Türkçe mors: vur, harfler kâğıt şeride basılsın; yazdığını mors olarak dinle. Vuruş süreleri iki kümeyle sınıflanır.",
+  "tags": ["araç", "mors", "ses", "telgraf", "web audio"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#b0782c",
+  "created": "2026-11-29"
+}

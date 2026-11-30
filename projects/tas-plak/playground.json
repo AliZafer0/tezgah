@@ -1,0 +1,11 @@
+{
+  "title": "Taş Plak",
+  "slug": "tas-plak",
+  "description": "Kollu gramofonda taş plak: elle çevir, yavaşlat, geri sar. Zemberek boşaldıkça devir ve perde düşer; cızırtı ve iğne sesi tarayıcıda üretilir.",
+  "tags": ["ses", "gramofon", "web audio", "sentez", "plak"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#b5362c",
+  "created": "2026-11-23"
+}

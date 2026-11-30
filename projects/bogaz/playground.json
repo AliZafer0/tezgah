@@ -1,0 +1,11 @@
+{
+  "title": "Boğaz",
+  "slug": "bogaz",
+  "description": "Gün batımında Boğaz: Gerstner dalgaları, gökyüzü yansıması, geçen vapurun köpük izi ve siluette kubbeler, minareler, kule ve köprü.",
+  "tags": ["3b", "webgl2", "su", "shader", "istanbul"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#d0673a",
+  "created": "2026-11-27"
+}

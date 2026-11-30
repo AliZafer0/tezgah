@@ -1,0 +1,47 @@
+:root { color-scheme: light; --ink: #2a1a10; --muted: #6e5843; --line: rgba(42, 26, 16, 0.16); --panel: rgba(255, 248, 236, 0.86); --accent: #d0673a; --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: #2a1a2e; color: var(--ink); font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.layout { position: fixed; inset: 0; display: grid; grid-template-columns: 320px 1fr; }
+#bogaz { grid-column: 1 / -1; grid-row: 1; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#bogaz:focus-visible { outline: none; }
+.head { position: absolute; top: calc(20px + var(--safe-t)); right: 26px; text-align: right; pointer-events: none; }
+.head h1 { margin: 0; font: 400 1.8rem/1 'Iowan Old Style', Palatino, Georgia, serif; letter-spacing: 0.32em; color: #f3e2bd; }
+.head p { margin: 4px 0 0; font: italic 0.95rem Georgia, serif; color: #d9c29a; }
+.panel { grid-column: 1; grid-row: 1; align-self: start; margin: 16px; padding: 14px; display: grid; gap: 12px; background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 14px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); position: relative; z-index: 2; }
+.oku { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin: 0; }
+.oku div { padding: 7px 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.6); border: 1px solid var(--line); min-width: 0; }
+.oku dt { font: 600 0.68rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.oku dd { margin: 2px 0 0; font: 700 0.95rem/1.3 ui-monospace, Menlo, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar { display: block; height: 8px; margin-top: 7px; border-radius: 8px; background: rgba(42, 26, 16, 0.12); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #b5362c, #d79a3c, #6c9a4c); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+button { min-height: 42px; padding: 0 6px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.75); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:hover { border-color: var(--ink); }
+#igne { background: var(--ink); color: #fff; border-color: transparent; font-weight: 700; }
+#igne[aria-pressed="true"] { background: var(--accent); }
+.range { display: grid; grid-template-columns: 5.6em 1fr 1.8em; align-items: center; gap: 6px; font-size: 0.86rem; }
+.range input { width: 100%; accent-color: var(--accent); }
+.range output { text-align: right; font: 0.8rem ui-monospace, Menlo, monospace; color: var(--muted); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 0.86rem; }
+.check input { accent-color: var(--accent); }
+.fine { margin: 0; font-size: 0.75rem; color: var(--muted); }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  #bogaz { grid-row: 1 / -1; }
+  .panel { grid-row: 2; align-self: end; margin: 0; border-radius: 16px 16px 0 0; padding: 10px 12px calc(10px + var(--safe-b)); gap: 8px; }
+  .oku { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .oku dd { font-size: 0.8rem; }
+  .actions { grid-template-columns: repeat(4, 1fr); }
+  .actions button { font-size: 0.78rem; }
+  .head { top: calc(10px + var(--safe-t)); right: 12px; }
+  .head h1 { font-size: 1.1rem; }
+  .head p, .fine { display: none; }
+}
+.head h1 { color: #fff1dc; text-shadow: 0 2px 14px rgba(60, 20, 30, 0.5); }
+.head p { color: #ffd9b8; text-shadow: 0 1px 8px rgba(60, 20, 30, 0.5); }
+.actions { grid-template-columns: 1fr; }
+.nogl { position: fixed; inset: auto 20px 40% 20px; text-align: center; color: #fff; font-size: 1.1rem; }

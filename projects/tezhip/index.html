@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tezhip</title>
+  <meta name="description" content="Rumi ve hatayi motifli tezhip üreteci: sarmal dallar simetriyle büyür, altın varak ışığa göre parlar.">
+  <meta name="theme-color" content="#16234a">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="tezhip" tabindex="0" role="img" aria-label="Altın varaklı, rumi ve hatayi motifli bir tezhip; ışık imleçle gezinir" aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>TEZHİP</h1>
+    <p>Altın, ışığı nereden alırsa oradan konuşur.</p>
+  </header>
+  <section class="panel" aria-label="Tezhip ayarları">
+    <div class="row"><label for="duzen">Düzen</label><select id="duzen"><option value="semse">Şemse (madalyon)</option><option value="pafta">Pafta (dikdörtgen)</option></select></div>
+    <div class="row"><label for="simetri">Kol</label><select id="simetri"><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="12">12</option></select></div>
+    <div class="row"><label for="zemin">Zemin</label><select id="zemin"><option value="lacivert">Lacivert</option><option value="zumrut">Zümrüt</option><option value="bordo">Bordo</option><option value="kagit">Aharlı kâğıt</option></select></div>
+    <div class="range"><label for="yogun">Sıklık</label><input id="yogun" type="range" min="20" max="100"><output></output></div>
+    <div class="actions">
+      <button type="button" id="yeni">Yeni desen</button>
+      <button type="button" id="isik">Işık dolaşsın</button>
+    </div>
+    <p class="fine" id="kbd-help">İmleci (telefonda cihazı) gezdirdikçe ışık varakta dolaşır; kabarık altın, bakış açısına göre parlar. Klavye: oklar ışığı oynatır, N yeni desen üretir.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ateşböcekleri</title>
+  <meta name="description" content="Karanlık bir bahçede ateşböcekleri önce rastgele yanar, sonra kendiliğinden aynı anda yanıp sönmeye başlar.">
+  <meta name="theme-color" content="#060b1c">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="bahce" tabindex="0" role="img" aria-label="Gece bahçesinde yanıp sönen ateşböcekleri; tıklayınca fener çakar" aria-describedby="kbd-help"></canvas>
+    <header class="head">
+      <h1>ATEŞBÖCEKLERİ</h1>
+      <p>Kimse yönetmez; herkes yanındakine bakar.</p>
+    </header>
+    <section class="panel" aria-label="Bahçe">
+      <dl class="oku">
+        <div><dt>Eşzaman</dt><dd><span id="o-r">–</span><span class="bar"><i id="o-bar"></i></span></dd></div>
+        <div><dt>Yanma</dt><dd id="o-hiz">–</dd></div>
+        <div class="wide"><dt>Son bir dakika</dt><dd><canvas id="iz" width="240" height="44" aria-hidden="true"></canvas></dd></div>
+        <div><dt>Süre</dt><dd id="o-sure">0:00</dd></div>
+      </dl>
+      <div class="range"><label for="bag">Bağ</label><input id="bag" type="range" min="0" max="30"><output id="bag-out" for="bag"></output></div>
+      <div class="range"><label for="gorus">Görüş</label><input id="gorus" type="range" min="40" max="600" step="10"><output id="gorus-out" for="gorus"></output></div>
+      <div class="range"><label for="fark">Ritim farkı</label><input id="fark" type="range" min="0" max="30"><output id="fark-out" for="fark"></output></div>
+      <div class="range"><label for="sayi">Sayı</label><input id="sayi" type="range" min="40" max="320" step="10"><output id="sayi-out" for="sayi"></output></div>
+      <div class="actions">
+        <button type="button" id="dagit">Işıkları dağıt</button>
+        <button type="button" id="durdur" aria-pressed="false">Duraklat</button>
+      </div>
+      <p class="fine" id="kbd-help">Bahçeye tıklarsan bir fener çakar: çevredeki böcekler o anda birlikte yanar ve ritimleri sıfırlanır. Klavye: F ortada fener çakar, boşluk duraklatır. Bağ sıfırsa herkes kendi ritminde kalır; görüş kısalırsa bahçede birbirinden bağımsız ışık adaları ve dalgalar oluşur.</p>
+    </section>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Taş Plak</title>
+  <meta name="description" content="Kollu gramofonda taş plak: elle çevir, yavaşlat, geri sar; zemberek boşaldıkça perde düşer, cızırtı ve iğne sesi gerçekçi.">
+  <meta name="theme-color" content="#3b2213">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="plak" tabindex="0" role="img" aria-label="Üstten görülen kollu gramofon ve dönen taş plak; plağı sürükleyerek elle çevirebilirsin" aria-describedby="kbd-help"></canvas>
+    <header class="head">
+      <h1>TAŞ PLAK</h1>
+      <p>Yetmiş sekiz devir, bir avuç cızırtı.</p>
+    </header>
+    <section class="panel" aria-label="Gramofon">
+      <dl class="oku">
+        <div><dt>Devir</dt><dd id="o-devir">–</dd></div>
+        <div><dt>Perde</dt><dd id="o-perde">–</dd></div>
+        <div><dt>Süre</dt><dd id="o-sure">–</dd></div>
+        <div><dt>Zemberek</dt><dd><span class="bar"><i id="o-yay"></i></span></dd></div>
+      </dl>
+      <div class="actions">
+        <button type="button" id="igne" aria-pressed="false">İğneyi indir</button>
+        <button type="button" id="basa">Başa al</button>
+        <button type="button" id="kur">Kur (basılı tut)</button>
+        <button type="button" id="fren">Fren (basılı tut)</button>
+      </div>
+      <div class="range"><label for="devir">Regülatör</label><input id="devir" type="range" min="70" max="86" value="78"><output id="devir-out" for="devir">78</output></div>
+      <label class="check"><input type="checkbox" id="motor" checked> Regülatör ve motor açık</label>
+      <p class="fine" id="kbd-help">Plağı sürükleyerek elle çevir: geri çevirirsen kayıt tersine çalar. Klavye: boşluk iğneyi indirir ya da kaldırır, oklar plağı geri ya da ileri iter, K basılıyken zemberek kurulur, F basılıyken fren tutar.</p>
+    </section>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

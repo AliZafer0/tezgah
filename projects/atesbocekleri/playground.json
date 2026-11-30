@@ -1,0 +1,11 @@
+{
+  "title": "Ateşböcekleri",
+  "slug": "atesbocekleri",
+  "description": "Karanlık bir bahçede ateşböcekleri önce rastgele yanar, sonra kimse yönetmeden aynı anda yanıp sönmeye başlar. Kuramoto modeli.",
+  "tags": ["doğa", "kuramoto", "eşzamanlama", "simülasyon", "ışık"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#6f9a1f",
+  "created": "2026-11-26"
+}

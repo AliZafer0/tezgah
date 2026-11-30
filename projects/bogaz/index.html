@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boğaz</title>
+  <meta name="description" content="Gün batımında Boğaz: Gerstner dalgaları, gökyüzü yansıması, geçen vapurun köpük izi ve siluette kubbeler, minareler, kule ve köprü.">
+  <meta name="theme-color" content="#2a1a2e">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="bogaz" tabindex="0" role="img" aria-label="Gün batımında Boğaz; suda bir vapur ve köpük izi, karşıda kubbeli, minareli bir siluet ve köprü" aria-describedby="kbd-help"></canvas>
+    <header class="head">
+      <h1>BOĞAZ</h1>
+      <p>Güneş batarken bir vapur geçer.</p>
+    </header>
+    <section class="panel" aria-label="Boğaz ayarları">
+      <dl class="oku">
+        <div><dt>Saat</dt><dd id="o-saat">–</dd></div>
+        <div><dt>Vapur</dt><dd id="o-vapur">–</dd></div>
+      </dl>
+      <div class="range"><label for="saat">Saat</label><input id="saat" type="range" min="0" max="100"><output></output></div>
+      <div class="range"><label for="dalga">Dalga</label><input id="dalga" type="range" min="0" max="100"><output></output></div>
+      <div class="range"><label for="vapur">Vapur hızı</label><input id="vapur" type="range" min="0" max="100"><output></output></div>
+      <div class="actions"><button type="button" id="gelsin">Vapur yaklaşsın</button></div>
+      <p class="fine" id="kbd-help">Sahneyi sürükleyerek ya da sol/sağ okla etrafına bak. Saat ilerledikçe güneş batar, şehrin ve köprünün ışıkları yanar.</p>
+    </section>
+  </div>
+  <p class="nogl" id="nogl" hidden>Bu tarayıcı WebGL2 desteklemiyor; Boğaz'ı görmek için güncel bir tarayıcıyla aç.</p>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

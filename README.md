@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-23-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-31-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -190,6 +190,62 @@ Kahveni iç, fincanı kapat; akıp donan telvedeki şekillerden eğlencelik bir 
 Rüzgârda uçurtma: kuyruk dalgalanır, ip gerilir ya da boşalır; köprüyü ayarla, ipi sal.<br>
 <a href="https://py.execore.cloud/projects/ucurtma/">Canlı</a> · <a href="projects/ucurtma/">Kaynak</a>
 </td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/tas-plak/"><img src="projects/tas-plak/cover.jpg" alt="Taş Plak"></a>
+<h3>🎙️ Taş Plak</h3>
+Gramofonda taş plak: elle çevir, yavaşlat, geri sar; çıtırtısı ve iğne sesiyle.<br>
+<a href="https://py.execore.cloud/projects/tas-plak/">Canlı</a> · <a href="projects/tas-plak/">Kaynak</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/kapalicarsi/"><img src="projects/kapalicarsi/cover.jpg" alt="Kapalıçarşı"></a>
+<h3>🏮 Kapalıçarşı</h3>
+Her girişte yeniden dokunan çarşı labirenti: dükkânlardan ipucu topla, yağın bitmeden çıkışı bul.<br>
+<a href="https://py.execore.cloud/projects/kapalicarsi/">Canlı</a> · <a href="projects/kapalicarsi/">Kaynak</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/zeugma-mozaigi/"><img src="projects/zeugma-mozaigi/cover.jpg" alt="Zeugma Mozaiği"></a>
+<h3>🏛️ Zeugma Mozaiği</h3>
+Bir resmi Roma mozaiğine çevir: taşlar biçimin akışına döner, boyut ve derz rengi ayarlanır.<br>
+<a href="https://py.execore.cloud/projects/zeugma-mozaigi/">Canlı</a> · <a href="projects/zeugma-mozaigi/">Kaynak</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/atesbocekleri/"><img src="projects/atesbocekleri/cover.jpg" alt="Ateşböcekleri"></a>
+<h3>✨ Ateşböcekleri</h3>
+Karanlık bahçede ateşböcekleri önce rastgele yanar, sonra kimse yönetmeden aynı anda yanıp söner.<br>
+<a href="https://py.execore.cloud/projects/atesbocekleri/">Canlı</a> · <a href="projects/atesbocekleri/">Kaynak</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/bogaz/"><img src="projects/bogaz/cover.jpg" alt="Boğaz"></a>
+<h3>⛴️ Boğaz</h3>
+Gün batımında Boğaz: dalgalar, silüet ve arkasında köpük izi bırakan bir vapur.<br>
+<a href="https://py.execore.cloud/projects/bogaz/">Canlı</a> · <a href="projects/bogaz/">Kaynak</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/tezhip/"><img src="projects/tezhip/cover.jpg" alt="Tezhip"></a>
+<h3>🌺 Tezhip</h3>
+Rumi ve hatayi motifli tezhip üreteci; altın varak ışığa göre parlar.<br>
+<a href="https://py.execore.cloud/projects/tezhip/">Canlı</a> · <a href="projects/tezhip/">Kaynak</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/mors-telgrafi/"><img src="projects/mors-telgrafi/cover.jpg" alt="Mors Telgrafı"></a>
+<h3>📟 Mors Telgrafı</h3>
+Telgraf maniplesiyle Türkçe mors: vur, harfler şeride basılsın; yazdığını mors olarak dinle.<br>
+<a href="https://py.execore.cloud/projects/mors-telgrafi/">Canlı</a> · <a href="projects/mors-telgrafi/">Kaynak</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/kum-saati/"><img src="projects/kum-saati/cover.jpg" alt="Kum Saati"></a>
+<h3>⏳ Kum Saati</h3>
+Kum saatini çevir: taneler akar, yığılır, eğince kayar; süre gerçekten ölçülür.<br>
+<a href="https://py.execore.cloud/projects/kum-saati/">Canlı</a> · <a href="projects/kum-saati/">Kaynak</a>
+</td>
 <td width="50%" valign="top"></td>
 </tr>
 </table>
@@ -220,6 +276,14 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Kahve Falı](projects/kahve-fali/) | Girdap alanında kıvrılan telve dereleri, bağlı bileşenlerde uzama, eğrilik ve delik ölçümüyle şekil sınıflama |
 | [Usturlap](projects/usturlap/) | Güney kutbundan stereografik izdüşüm, yıldız zamanıyla dönen örümcek, yükseklikten saat açısı çözümü |
 | [Uçurtma](projects/ucurtma/) | Verlet üçgeni ve zincirler, düz levha hava kuvveti, köprü noktasıyla kendiliğinden bulunan denge |
+| [Taş Plak](projects/tas-plak/) | Karplus–Strong ile örneksiz hicaz ezgisi, ileri ve ters tamponlarla `playbackRate` sürme, yaylı devir regülatörü, kosinüs yasasıyla pikap kolu |
+| [Kapalıçarşı](projects/kapalicarsi/) | Tohumlu özyinelemeli geri izlemeyle %7 döngülü labirent, Bresenham ışınlarıyla görüş, A* ile tebeşir okları, yağ bütçesi |
+| [Zeugma Mozaiği](projects/zeugma-mozaigi/) | Sobel ve yapı tensörüyle akış yönü, yöne uyan anizotropik Lloyd gevşetmesi, 16 renkli taş paleti, kabartmalı tessera |
+| [Ateşböcekleri](projects/atesbocekleri/) | Yerel bağlı Kuramoto modeli, düzen parametresi r, toplamalı ışık lekeleri, fenerle faz sıfırlama |
+| [Boğaz](projects/bogaz/) | WebGL2 Gerstner dalgaları ve çözümsel normaller, silüetin yumuşak yansıması, Kelvin açısında köpük izi |
+| [Tezhip](projects/tezhip/) | Simetri diliminde sarmal dal büyütme, doluluk ızgarası, altın maskesinden normal ve Blinn ışığıyla varak shader'ı |
+| [Mors Telgrafı](projects/mors-telgrafi/) | Türkçe mors alfabesi, iki kümeli vuruş sınıflama, her basıştan önce sessizlik denetimi, Web Audio saatine yazılan çalma |
+| [Kum Saati](projects/kum-saati/) | Yerçekimi yönü değişen düşen kum otomatı, olasılıkla sekiz yöne yuvarlama, boğaz kapısıyla ayarlanan sabit akış (Beverloo) |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
 Ortak ilkeler:

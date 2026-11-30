@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zeugma Mozaiği</title>
+  <meta name="description" content="Bir fotoğrafı ya da çizimi taş taş Roma mozaiğine çevir: taşlar konturlara hizalanır, taş boyu ve derz rengi ayarlanır.">
+  <meta name="theme-color" content="#2b2622">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="mozaik" role="img" aria-label="Seçilen görselin taşlardan oluşan mozaik hali"></canvas>
+    <header class="head">
+      <h1>ZEUGMA</h1>
+      <p>Her taş bir piksel değil, bir karar.</p>
+    </header>
+    <section class="panel" aria-label="Mozaik ayarları">
+      <div class="row">
+        <label for="ornek">Görsel</label>
+        <select id="ornek">
+          <option value="yuz">Portre</option>
+          <option value="balik">Balıklar</option>
+          <option value="kus">Dalda keklik</option>
+        </select>
+      </div>
+      <label class="file">Kendi görselin… <input type="file" id="dosya" accept="image/*"></label>
+      <div class="range"><label for="boyut">Taş boyu</label><input id="boyut" type="range" min="6" max="22"><output id="boyut-out" for="boyut"></output></div>
+      <div class="range"><label for="lloyd">Düzen</label><input id="lloyd" type="range" min="0" max="8"><output id="lloyd-out" for="lloyd"></output></div>
+      <div class="row">
+        <label for="derz">Derz</label>
+        <input type="color" id="derz">
+        <span class="swatches">
+          <button type="button" data-derz="#d9cdb4" aria-label="Kireç harcı" style="--c:#d9cdb4"></button>
+          <button type="button" data-derz="#9c8a6c" aria-label="Kum harcı" style="--c:#9c8a6c"></button>
+          <button type="button" data-derz="#2a2522" aria-label="Kömür harcı" style="--c:#2a2522"></button>
+        </span>
+      </div>
+      <label class="check"><input type="checkbox" id="palet"> Doğal taş paleti</label>
+      <div class="range"><label for="karsi">Karşılaştır</label><input id="karsi" type="range" min="0" max="100" value="0"><output></output></div>
+      <div class="actions">
+        <button type="button" id="yeniden">Yeniden diz</button>
+        <button type="button" id="indir">PNG indir</button>
+      </div>
+      <p class="fine">Taş boyu ve düzen değişince mozaik yeniden dizilir. "Düzen", taşları eşit aralığa çeken Lloyd adımlarının sayısıdır; 0'da taşlar el yapımı gibi düzensiz durur. Yüklediğin görsel tarayıcından çıkmaz.</p>
+    </section>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

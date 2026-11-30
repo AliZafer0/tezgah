@@ -1,0 +1,11 @@
+{
+  "title": "Zeugma Mozaiği",
+  "slug": "zeugma-mozaigi",
+  "description": "Bir fotoğrafı ya da çizimi taş taş Roma mozaiğine çevir: taşlar konturlara hizalanır, taş boyu, düzen ve derz rengi ayarlanır.",
+  "tags": ["desen", "görüntü", "mozaik", "voronoi", "lloyd"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#9a5a2c",
+  "created": "2026-11-25"
+}
