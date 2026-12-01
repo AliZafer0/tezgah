@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tavla Zarı</title>
+  <meta name="description" content="Tavla tahtasına zar at: zarlar seker, döner, durur; üste gelen yüz okunur. Şeşbeş ya da düşeş gelirse tahta kutlar.">
+  <meta name="theme-color" content="#1a110a">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <canvas id="tahta" tabindex="0" role="img" aria-label="Tavla tahtası ve zarlar; tıklayınca zar atılır" aria-describedby="kbd-help"></canvas>
+    <header class="head">
+      <h1>TAVLA ZARI</h1>
+      <p>At, bekle, oku.</p>
+    </header>
+    <p class="kutlama" id="kutlama" aria-hidden="true"></p>
+    <p class="webgl-yok" id="webgl-yok" hidden>Bu tarayıcı WebGL2 desteklemiyor; zarlar çizilemiyor.</p>
+    <section class="panel" aria-label="Zar">
+      <dl class="oku">
+        <div class="wide"><dt>Gelen</dt><dd><span id="sonuc" class="sonuc">–</span> <span id="ad" class="tavla-ad">–</span></dd></div>
+        <div><dt>Atış</dt><dd id="o-atis">0</dd></div>
+        <div><dt>Çift</dt><dd id="o-cift">0</dd></div>
+        <div><dt>Ort. toplam</dt><dd id="o-ort">–</dd></div>
+        <div class="wide"><dt>Yüz dağılımı</dt><dd><canvas id="dagilim" aria-hidden="true"></canvas></dd></div>
+      </dl>
+      <button type="button" id="at" class="at">Zar at</button>
+      <div class="ayar">
+        <label>Zar <select id="zar-sayisi"><option value="2">İki</option><option value="1">Bir</option></select></label>
+        <label class="check"><input id="ses" type="checkbox"> Ses</label>
+        <button type="button" id="sifirla">Sıfırla</button>
+      </div>
+      <p class="fine" id="kbd-help">Tahtaya tıkla ya da boşluğa bas: zarlar sol kenardan atılır, seker ve durur. Sonucu fizik belirler; üste bakan yüz okunur. Bir zar kenara yaslanıp eğik kalırsa tavladaki gibi “kırık zar” sayılır ve yeniden atılır. Şeşbeş ya da düşeş gelince tahta kutlar. Kesik çizgi, her yüzün beklenen payı (1/6).</p>
+    </section>
+  </div>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "title": "Tavla Zarı",
+  "slug": "tavla-zari",
+  "description": "Tavla tahtasına zar at: zarlar seker, döner, durur; üste gelen yüz okunur. Şeşbeş ya da düşeş gelirse tahta kutlar. Katı cisim fiziği, WebGL2.",
+  "tags": ["oyun", "3b", "fizik", "webgl2", "tavla"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#9b2a22",
+  "created": "2026-12-01"
+}

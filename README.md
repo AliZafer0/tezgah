@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-31-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-32-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -246,7 +246,12 @@ Telgraf maniplesiyle Türkçe mors: vur, harfler şeride basılsın; yazdığın
 Kum saatini çevir: taneler akar, yığılır, eğince kayar; süre gerçekten ölçülür.<br>
 <a href="https://py.execore.cloud/projects/kum-saati/">Canlı</a> · <a href="projects/kum-saati/">Kaynak</a>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/tavla-zari/"><img src="projects/tavla-zari/cover.jpg" alt="Tavla Zarı"></a>
+<h3>🎲 Tavla Zarı</h3>
+Tavla tahtasına zar at: zarlar seker, döner, durur; şeşbeş gelirse tahta kutlar.<br>
+<a href="https://py.execore.cloud/projects/tavla-zari/">Canlı</a> · <a href="projects/tavla-zari/">Kaynak</a>
+</td>
 </tr>
 </table>
 
@@ -284,6 +289,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Tezhip](projects/tezhip/) | Simetri diliminde sarmal dal büyütme, doluluk ızgarası, altın maskesinden normal ve Blinn ışığıyla varak shader'ı |
 | [Mors Telgrafı](projects/mors-telgrafi/) | Türkçe mors alfabesi, iki kümeli vuruş sınıflama, her basıştan önce sessizlik denetimi, Web Audio saatine yazılan çalma |
 | [Kum Saati](projects/kum-saati/) | Yerçekimi yönü değişen düşen kum otomatı, olasılıkla sekiz yöne yuvarlama, boğaz kapısıyla ayarlanan sabit akış (Beverloo) |
+| [Tavla Zarı](projects/tavla-zari/) | Köşe bazlı katı cisim çarpışmaları (sekme ve Coulomb sürtünmesi), kuaterniyon dönüşü, kırık zar algısı, gölgelendiricide tahta ve zar noktaları (WebGL2) |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
 Ortak ilkeler:
