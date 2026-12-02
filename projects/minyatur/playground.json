@@ -1,0 +1,11 @@
+{
+  "title": "Minyatür",
+  "slug": "minyatur",
+  "description": "Perspektifsiz minyatür sahnesi kur: köşk, bahçe ve figürler katman katman; yukarıdaki uzaktadır. Tek düğmeyle aynı sahneyi Batı perspektifiyle karşılaştır.",
+  "tags": ["kompozisyon", "minyatür", "svg", "perspektif", "nakış"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#a83a2c",
+  "created": "2026-12-03"
+}

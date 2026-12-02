@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minyatür</title>
+  <meta name="description" content="Perspektifsiz minyatür sahnesi kur: köşk, bahçe ve figürler katman katman; yukarıdaki uzaktadır. Tek düğmeyle Batı perspektifiyle karşılaştır.">
+  <meta name="theme-color" content="#2a1c10">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="sayfa">
+    <svg id="sahne" role="group" aria-label="Minyatür sahnesi: altın gök, tepeler ve çimenli zemin üzerinde köşk, ağaçlar, havuz ve figürler" aria-describedby="kbd-help"></svg>
+  </main>
+  <header class="head">
+    <h1>MİNYATÜR</h1>
+    <p>Yukarıdaki uzaktadır.</p>
+  </header>
+  <section class="panel" aria-label="Minyatür ayarları">
+    <div class="turler" role="group" aria-label="Eklenecek tür">
+      <button type="button" data-tur="k" aria-pressed="false">Köşk</button>
+      <button type="button" data-tur="c" aria-pressed="false">Çadır</button>
+      <button type="button" data-tur="s" aria-pressed="false">Servi</button>
+      <button type="button" data-tur="a" aria-pressed="false">Ağaç</button>
+      <button type="button" data-tur="h" aria-pressed="false">Havuz</button>
+      <button type="button" data-tur="f" aria-pressed="false">Figür</button>
+    </div>
+    <button type="button" id="kip" class="kip" aria-pressed="false">Perspektifle karşılaştır</button>
+    <p class="not" id="kip-not">Minyatür: yukarıdaki uzaktadır. Uzaktaki küçülmez, yalnız öndekinin arkasında kalır.</p>
+    <div class="actions">
+      <button type="button" id="yeni">Yeni sahne</button>
+      <button type="button" id="temizle">Boşalt</button>
+      <button type="button" id="indir">SVG indir</button>
+    </div>
+    <p class="fine" id="kbd-help">Bir tür seç ve zemine dokun; öğeleri sürükle. Yukarı taşıdıkça uzaklaşır. Klavye: Tab ile öğeye gel, oklarla taşı (Shift ile hızlı), Delete ile sil; N yeni sahne, P perspektif, K Ç S A H F tür. <span id="sayac"></span></p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>
