@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ney Nefesi</title>
+  <meta name="description" content="Üfle, ney çalsın; delikleri kapatıp açarak perde değiştir. Ses örnek değil, kamışın içindeki havanın fiziksel modeli.">
+  <meta name="theme-color" content="#14110c">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="sahne">
+    <div class="perde" aria-hidden="true">
+      <span id="perde-ad">Rast</span>
+      <span id="perde-hz">220 Hz</span>
+    </div>
+    <svg id="ney" viewBox="0 28 1000 140" role="group" aria-label="Ney: soldan başpare ağızlık, sağda yedi delik. Deliklere dokunarak kapat ya da aç." aria-describedby="kbd-help"></svg>
+    <div class="parmaklar" role="group" aria-label="Delikler (sağdaki en alttaki)"></div>
+    <div class="nefes-olcer" aria-hidden="true"><i id="olcer"></i></div>
+  </main>
+  <header class="head">
+    <h1>NEY NEFESİ</h1>
+    <p>Kamış, nefes ve yedi delik.</p>
+  </header>
+  <section class="panel" aria-label="Ney ayarları">
+    <button type="button" id="ufle" class="ufle" aria-describedby="ufle-not">Basılı tut, üfle</button>
+    <button type="button" id="mik" class="mik" aria-pressed="false">Mikrofonla üfle</button>
+    <p class="not" id="ufle-not">Basılıyken yukarı sürükle: nefes güçlenir; aşağı: yumuşar. Mikrofonla üflerken kulaklık tak, hoparlör sesi mikrofona dönmesin.</p>
+    <label class="kaydir">Nefes gücü <output id="guc-o">60</output>
+      <input type="range" id="guc" min="5" max="100" value="60">
+    </label>
+    <label class="kaydir">Mikrofon duyarlılığı <output id="duy-o">50</output>
+      <input type="range" id="duy" min="1" max="100" value="50">
+    </label>
+    <div class="boylar" role="group" aria-label="Ney boyu">
+      <button type="button" data-boy="uzun" aria-pressed="false">Uzun</button>
+      <button type="button" data-boy="orta" aria-pressed="true">Orta</button>
+      <button type="button" data-boy="kisa" aria-pressed="false">Kısa</button>
+    </div>
+    <div class="perdeler" role="group" aria-label="Perdeyi doğrudan seç"></div>
+    <p class="fine" id="kbd-help">Deliklere dokun: dolu daire kapalı, boş daire açık. Boşluk tuşunu basılı tutunca üflenir. 1–7 delikleri alttan yukarı aç/kapat; A S D F G H J K perdeleri seçer; M mikrofon.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

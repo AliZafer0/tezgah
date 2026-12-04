@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-33-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-34-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -260,7 +260,12 @@ Tavla tahtasına zar at: zarlar seker, döner, durur; şeşbeş gelirse tahta ku
 Perspektifsiz minyatür sahnesi kur: yukarıdaki uzaktadır. Tek düğmeyle Batı perspektifiyle karşılaştır.<br>
 <a href="https://py.execore.cloud/projects/minyatur/">Canlı</a> · <a href="projects/minyatur/">Kaynak</a>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/ney-nefesi/"><img src="projects/ney-nefesi/cover.jpg" alt="Ney Nefesi"></a>
+<h3>🎋 Ney Nefesi</h3>
+Üfle, ney çalsın; delikleri kapatıp açarak perde değiştir. Ses kayıt değil, kamıştaki havanın fiziksel modeli.<br>
+<a href="https://py.execore.cloud/projects/ney-nefesi/">Canlı</a> · <a href="projects/ney-nefesi/">Kaynak</a>
+</td>
 </tr>
 </table>
 
@@ -300,6 +305,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Kum Saati](projects/kum-saati/) | Yerçekimi yönü değişen düşen kum otomatı, olasılıkla sekiz yöne yuvarlama, boğaz kapısıyla ayarlanan sabit akış (Beverloo) |
 | [Tavla Zarı](projects/tavla-zari/) | Köşe bazlı katı cisim çarpışmaları (sekme ve Coulomb sürtünmesi), kuaterniyon dönüşü, kırık zar algısı, gölgelendiricide tahta ve zar noktaları (WebGL2) |
 | [Minyatür](projects/minyatur/) | Dikey konum = derinlik, ölçeği sabit katmanlı SVG; aynı veriden kaçış noktalı perspektif yerleşimi ve CSS transform geçişi |
+| [Ney Nefesi](projects/ney-nefesi/) | STK Flute tabanlı dalga kılavuzu (jet gecikmesi + `x(x²−1)` jet tablosu), AudioWorklet, konuşma eşiğine taşınan nefes, 53 komalı perdeler |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
 Ortak ilkeler:

@@ -1,0 +1,12 @@
+{
+  "title": "Ney Nefesi",
+  "slug": "ney-nefesi",
+  "description": "Üfle, ney çalsın; delikleri kapatıp açarak Rast'tan Gerdaniye'ye perde değiştir. Ses kayıt değil: kamışın içindeki havanın fiziksel modeli, nefesinle canlanıyor.",
+  "tags": ["ses", "ney", "fiziksel-model", "mikrofon", "makam"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#d39a55",
+  "permissions": ["microphone"],
+  "created": "2026-12-04"
+}
