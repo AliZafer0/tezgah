@@ -1,0 +1,11 @@
+{
+  "title": "Mermer Damarı",
+  "slug": "mermer-damari",
+  "description": "Kendi kendine büyüyen mermer damarları, kaplan postu, mercan ve benekler: Gray–Scott tepkime–yayınım modeli GPU'da çalışıyor. Üstüne sürükleyerek tohum ek, F ve k ile deseni başka bir taşa dönüştür.",
+  "tags": ["simülasyon", "tepkime-yayınım", "webgl2", "gölgelendirici", "mermer"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#3d7a62",
+  "created": "2026-12-04"
+}

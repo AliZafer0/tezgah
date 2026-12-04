@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-34-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-35-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -267,6 +267,15 @@ Perspektifsiz minyatür sahnesi kur: yukarıdaki uzaktadır. Tek düğmeyle Bat�
 <a href="https://py.execore.cloud/projects/ney-nefesi/">Canlı</a> · <a href="projects/ney-nefesi/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/mermer-damari/"><img src="projects/mermer-damari/cover.jpg" alt="Mermer Damarı"></a>
+<h3>🪨 Mermer Damarı</h3>
+Kendi kendine büyüyen mermer damarları, kaplan postu ve mercan: GPU'da tepkime–yayınım.<br>
+<a href="https://py.execore.cloud/projects/mermer-damari/">Canlı</a> · <a href="projects/mermer-damari/">Kaynak</a>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ## Atölye
@@ -306,6 +315,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Tavla Zarı](projects/tavla-zari/) | Köşe bazlı katı cisim çarpışmaları (sekme ve Coulomb sürtünmesi), kuaterniyon dönüşü, kırık zar algısı, gölgelendiricide tahta ve zar noktaları (WebGL2) |
 | [Minyatür](projects/minyatur/) | Dikey konum = derinlik, ölçeği sabit katmanlı SVG; aynı veriden kaçış noktalı perspektif yerleşimi ve CSS transform geçişi |
 | [Ney Nefesi](projects/ney-nefesi/) | STK Flute tabanlı dalga kılavuzu (jet gecikmesi + `x(x²−1)` jet tablosu), AudioWorklet, konuşma eşiğine taşınan nefes, 53 komalı perdeler |
+| [Mermer Damarı](projects/mermer-damari/) | Gray–Scott tepkime–yayınımı, RGBA16F ping-pong dokular, akış alanıyla yönlü yayınım (anizotropik Laplace), B kıyısından damar çizimi |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
 Ortak ilkeler:

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mermer Damarı</title>
+  <meta name="description" content="Kendi kendine büyüyen mermer damarları, kaplan postu ve mercan: Gray–Scott tepkime–yayınım modeli GPU'da, iki doku arasında gidip gelerek.">
+  <meta name="theme-color" content="#1a1714">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="tas" tabindex="0" role="img" aria-label="Kendi kendine büyüyen taş deseni. Üzerine sürükleyerek tohum ek ya da sil." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>MERMER DAMARI</h1>
+    <p>İki madde, bir kural; taş kendini çizer.</p>
+  </header>
+  <section class="panel" aria-label="Mermer ayarları">
+    <div class="desenler" role="group" aria-label="Desen"></div>
+    <div class="kaydir"><label for="f">Besleme F</label><output id="f-o"></output><input id="f" type="range" min="100" max="800" step="1"></div>
+    <div class="kaydir"><label for="k">Tükenme k</label><output id="k-o"></output><input id="k" type="range" min="400" max="700" step="1"></div>
+    <div class="kaydir"><label for="akis">Akış</label><output id="akis-o"></output><input id="akis" type="range" min="0" max="100" step="1"></div>
+    <div class="kaydir"><label for="yon">Akış yönü</label><output id="yon-o"></output><input id="yon" type="range" min="-180" max="180" step="1"></div>
+    <div class="kaydir"><label for="hiz">Hız</label><output id="hiz-o"></output><input id="hiz" type="range" min="1" max="40" step="1" value="14"></div>
+    <div class="firca" role="group" aria-label="Fırça">
+      <button type="button" data-firca="1" aria-pressed="true">Tohum ek</button>
+      <button type="button" data-firca="-1" aria-pressed="false">Sil</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="dur" aria-pressed="false">Duraklat</button>
+      <button type="button" id="yeni">Yeniden</button>
+      <button type="button" id="indir">PNG indir</button>
+    </div>
+    <p class="fine" id="kbd-help">Taşın üstünde sürükle: tohum ek ya da sil. Boşluk duraklatır, R yeniden tohumlar, 1–5 desen seçer, E fırçayı değiştirir, S PNG indirir. <span id="adim"></span></p>
+  </section>
+  <p class="nogl" id="nogl" hidden>Bu tarayıcı WebGL2 ile kayan noktalı dokulara çizim yapamıyor; desen büyütülemiyor.</p>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>
