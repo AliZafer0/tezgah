@@ -1,0 +1,11 @@
+{
+  "title": "İstanbul Saati",
+  "slug": "istanbul-saati",
+  "description": "Şu anki saate göre İstanbul silüeti: gökyüzü rengi, güneşin ve ayın gerçek konumu, ay evresi, dönen yıldızlar, saatine göre yanan pencereler ve sefer saatinde geçen vapurlar. Saati kaydır, günleri hızlandır.",
+  "tags": ["araç", "gökbilim", "canvas", "zaman", "istanbul"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#e7b56a",
+  "created": "2026-12-05"
+}

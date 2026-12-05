@@ -1,0 +1,44 @@
+:root { color-scheme: dark; --ink: #eef1f6; --muted: #a9b3c4; --line: rgba(238, 241, 246, 0.16); --panel: rgba(10, 16, 30, 0.78); --accent: #e7b56a; --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: #0a1224; color: var(--ink); font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+#sehir { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: ew-resize; }
+#sehir:focus-visible { outline-offset: -4px; }
+
+.head { position: fixed; top: calc(20px + var(--safe-t)); right: 26px; text-align: right; pointer-events: none; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5); }
+.head h1 { margin: 0; font: 400 1.7rem/1 'Iowan Old Style', Palatino, Georgia, serif; letter-spacing: 0.3em; color: #fff; }
+.head p { margin: 4px 0 0; font: italic 0.95rem Georgia, serif; color: #e9edf4; }
+
+.panel { position: fixed; top: 16px; left: 16px; width: 300px; padding: 14px; display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 2; }
+.saat { display: flex; align-items: baseline; gap: 10px; }
+.saat output { font: 400 2.4rem/1 'Iowan Old Style', Palatino, Georgia, serif; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.saat span { font-size: 0.8rem; color: var(--muted); }
+.bilgi { margin: 0; display: grid; gap: 3px; font-size: 0.8rem; }
+.bilgi div { display: grid; grid-template-columns: 96px 1fr; gap: 6px; }
+.bilgi dt { color: var(--muted); }
+.bilgi dd { margin: 0; font-variant-numeric: tabular-nums; }
+button { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.06); cursor: pointer; touch-action: manipulation; }
+button:hover { border-color: var(--ink); }
+button[aria-pressed="true"] { background: var(--ink); color: #0a1224; border-color: transparent; }
+.kaydir { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; font-size: 0.82rem; }
+.kaydir output { font-variant-numeric: tabular-nums; color: var(--muted); }
+.kaydir input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 2px 0 0; }
+.gun { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; font-size: 0.82rem; }
+.gun input { min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.hizlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hizlar button { font-size: 0.74rem; padding: 0 2px; }
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.actions button { font-size: 0.85rem; padding: 0 4px; }
+.fine { margin: 0; font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; border-radius: 16px 16px 0 0; padding: 10px 12px calc(10px + var(--safe-b)); gap: 7px; max-height: 46vh; overflow-y: auto; }
+  .saat output { font-size: 1.8rem; }
+  .bilgi div:nth-child(2), .fine, .head p { display: none; }
+  .head { top: calc(12px + var(--safe-t)); right: 14px; }
+  .head h1 { font-size: 1.05rem; }
+}

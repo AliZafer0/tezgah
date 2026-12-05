@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>İstanbul Saati</title>
+  <meta name="description" content="Şu anki saate göre İstanbul silüeti: gökyüzü rengi, güneşin ve ayın gerçek konumu, ay evresi, dönen yıldızlar, saatine göre yanan pencereler ve sefer saatinde geçen vapurlar.">
+  <meta name="theme-color" content="#0a1224">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sehir" tabindex="0" role="img" aria-label="İstanbul silüeti. Gökyüzü, güneş, ay ve pencere ışıkları seçili saate göre çizilir." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>İSTANBUL SAATİ</h1>
+    <p>Gök, şehrin saatini tutar.</p>
+  </header>
+  <section class="panel" aria-label="Saat ayarları">
+    <div class="saat">
+      <output id="saat" aria-live="off">--:--</output>
+      <span id="tarih"></span>
+    </div>
+    <dl class="bilgi">
+      <div><dt>Güneş</dt><dd id="gunes-b">–</dd></div>
+      <div><dt>Doğuş · Batış</dt><dd id="olay-b">–</dd></div>
+      <div><dt>Ay</dt><dd id="ay-b">–</dd></div>
+    </dl>
+    <div class="kaydir"><label for="dakika">Saat</label><output id="dakika-o"></output><input id="dakika" type="range" min="0" max="1439" step="1"></div>
+    <div class="gun"><label for="gun">Gün</label><input id="gun" type="date" min="2000-01-01" max="2099-12-31"></div>
+    <div class="hizlar" role="group" aria-label="Zaman akışı">
+      <button type="button" data-hiz="1" aria-pressed="true">Gerçek</button>
+      <button type="button" data-hiz="60" aria-pressed="false">1 dk/sn</button>
+      <button type="button" data-hiz="600" aria-pressed="false">10 dk/sn</button>
+      <button type="button" data-hiz="3600" aria-pressed="false">1 sa/sn</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="simdi" aria-pressed="true">Şimdi</button>
+      <button type="button" id="dur" aria-pressed="false">Duraklat</button>
+      <button type="button" id="indir">PNG indir</button>
+    </div>
+    <p class="fine" id="kbd-help">← → 10 dakika, Shift ile 1 saat, ↑ ↓ bir gün. N şimdiye döner, Boşluk duraklatır, 1–4 hız seçer, S PNG indirir.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>
