@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yazma Baskı</title>
+  <meta name="description" content="Tahta kalıplarla tülbent baskısı: kalıbı kök boyaya bandır, kumaşa vur. Boya azaldıkça baskı açılır, her vuruş biraz farklı çıkar.">
+  <meta name="theme-color" content="#2a1d14">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="tezgah" tabindex="0" role="img" aria-label="Tahta masada bir tülbent. Seçili kalıp imlecin altında gölge olarak görünür; tıklayınca kumaşa basılır." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>YAZMA BASKI</h1>
+    <p>Kalıbı boyaya bandır, bezine vur.</p>
+  </header>
+  <section class="panel" aria-label="Baskı ayarları">
+    <div class="actions">
+      <button type="button" id="bandir" class="ana">Boyaya bandır</button>
+      <button type="button" id="geri">Geri al</button>
+      <button type="button" id="ornek">Örnek</button>
+    </div>
+    <div class="boya-durum">
+      <label for="boya-m">Kalıptaki boya</label>
+      <meter id="boya-m" min="0" max="1.15" low="0.3" optimum="1" value="1.15"></meter>
+    </div>
+    <fieldset>
+      <legend>Kalıp</legend>
+      <div class="seg seg3" role="radiogroup" aria-label="Kalıp">
+        <label><input type="radio" name="kalip" value="karanfil" checked><span>Karanfil</span></label>
+        <label><input type="radio" name="kalip" value="lale"><span>Lale</span></label>
+        <label><input type="radio" name="kalip" value="servi"><span>Servi</span></label>
+        <label><input type="radio" name="kalip" value="cintemani"><span>Çintemani</span></label>
+        <label><input type="radio" name="kalip" value="gul"><span>Gül</span></label>
+        <label><input type="radio" name="kalip" value="kenar"><span>Su yolu</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Vuruş</legend>
+      <div class="seg seg3" role="radiogroup" aria-label="Kalıbın hangi yüzü vurulsun">
+        <label><input type="radio" name="yuz" value="tam" checked><span>Hat + renk</span></label>
+        <label><input type="radio" name="yuz" value="dolgu"><span>Yalnız renk</span></label>
+        <label><input type="radio" name="yuz" value="hat"><span>Yalnız hat</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Kök boya</legend>
+      <div class="renkler" role="radiogroup" aria-label="Boya rengi" id="renkler"></div>
+    </fieldset>
+    <div class="range"><label for="boy">Boy</label><input id="boy" type="range" min="50" max="220" step="5" value="120"><output id="boy-o" for="boy">120</output></div>
+    <div class="aci">
+      <span>Açı</span>
+      <button type="button" id="sola" aria-label="45 derece sola çevir">↺</button>
+      <output id="aci-o">0°</output>
+      <button type="button" id="saga" aria-label="45 derece sağa çevir">↻</button>
+      <label class="kutu"><input type="checkbox" id="izgara"> Izgara</label>
+    </div>
+    <div class="actions">
+      <button type="button" id="yeni">Yeni tülbent</button>
+      <button type="button" id="indir">PNG indir</button>
+    </div>
+    <p class="fine" id="kbd-help">Tıkla: bas (uzun tutarsan daha güçlü vurur). Sürükle: sıra sıra bas. B bandırır, R çevirir, 1–6 kalıp, Y vuruş, C renk, G ızgara, U geri alır, S indirir. Klavyeyle oklar gezdirir, Enter basar.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

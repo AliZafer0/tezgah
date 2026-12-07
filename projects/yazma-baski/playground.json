@@ -1,0 +1,11 @@
+{
+  "title": "Yazma Baskı",
+  "slug": "yazma-baski",
+  "description": "Tahta kalıplarla tülbent baskısı: kalıbı kök boyaya bandır, kumaşa vur. Boya azaldıkça baskı açılır, her vuruş biraz farklı çıkar; hat ve renk kalıbı hiçbir zaman tam üst üste oturmaz.",
+  "tags": ["desen", "yazma", "baskı", "canvas", "kumaş"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#a6392b",
+  "created": "2026-12-06"
+}

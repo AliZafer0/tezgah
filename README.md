@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-36-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-37-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -281,6 +281,15 @@ Kendi kendine büyüyen mermer damarları, kaplan postu ve mercan: GPU'da tepkim
 <a href="https://py.execore.cloud/projects/istanbul-saati/">Canlı</a> · <a href="projects/istanbul-saati/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/yazma-baski/"><img src="projects/yazma-baski/cover.jpg" alt="Yazma Baskı"></a>
+<h3>🌺 Yazma Baskı</h3>
+Tahta kalıbı kök boyaya bandır, tülbente vur. Boya azaldıkça baskı açılır, hat ile renk hiç tam oturmaz.<br>
+<a href="https://py.execore.cloud/projects/yazma-baski/">Canlı</a> · <a href="projects/yazma-baski/">Kaynak</a>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ## Atölye
@@ -322,6 +331,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Ney Nefesi](projects/ney-nefesi/) | STK Flute tabanlı dalga kılavuzu (jet gecikmesi + `x(x²−1)` jet tablosu), AudioWorklet, konuşma eşiğine taşınan nefes, 53 komalı perdeler |
 | [Mermer Damarı](projects/mermer-damari/) | Gray–Scott tepkime–yayınımı, RGBA16F ping-pong dokular, akış alanıyla yönlü yayınım (anizotropik Laplace), B kıyısından damar çizimi |
 | [İstanbul Saati](projects/istanbul-saati/) | Düşük duyarlıklı güneş ve ay konumu (Astronomical Almanac, Meeus), yıldız zamanıyla dönen gök, alacakaranlık evrelerine göre gök rengi, eşikli pencere ışıkları, tuvalden şerit şerit dalgalı yansıma |
+| [Yazma Baskı](projects/yazma-baski/) | İki yüzlü kalıp maskesi (dolgu + hat), boya ve vuruş gücüne bağlı eşikle gürültüden boya tutuşu, sabit tahta damarı, `multiply` ile örgülü kumaşa geçiş, tohumlu kayıttan yeniden basım |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
 Ortak ilkeler:
