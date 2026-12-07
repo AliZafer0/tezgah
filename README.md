@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-37-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-38-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -288,7 +288,12 @@ Kendi kendine büyüyen mermer damarları, kaplan postu ve mercan: GPU'da tepkim
 Tahta kalıbı kök boyaya bandır, tülbente vur. Boya azaldıkça baskı açılır, hat ile renk hiç tam oturmaz.<br>
 <a href="https://py.execore.cloud/projects/yazma-baski/">Canlı</a> · <a href="projects/yazma-baski/">Kaynak</a>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/nazar-boncugu/"><img src="projects/nazar-boncugu/cover.jpg" alt="Nazar Boncuğu"></a>
+<h3>🧿 Nazar Boncuğu</h3>
+Maşadaki akkor camı çevir, bastır, renk damlat; soğuyunca göz açılsın. Çevirmezsen sarkar, suya atarsan çatlar.<br>
+<a href="https://py.execore.cloud/projects/nazar-boncugu/">Canlı</a> · <a href="projects/nazar-boncugu/">Kaynak</a>
+</td>
 </tr>
 </table>
 
@@ -332,6 +337,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Mermer Damarı](projects/mermer-damari/) | Gray–Scott tepkime–yayınımı, RGBA16F ping-pong dokular, akış alanıyla yönlü yayınım (anizotropik Laplace), B kıyısından damar çizimi |
 | [İstanbul Saati](projects/istanbul-saati/) | Düşük duyarlıklı güneş ve ay konumu (Astronomical Almanac, Meeus), yıldız zamanıyla dönen gök, alacakaranlık evrelerine göre gök rengi, eşikli pencere ışıkları, tuvalden şerit şerit dalgalı yansıma |
 | [Yazma Baskı](projects/yazma-baski/) | İki yüzlü kalıp maskesi (dolgu + hat), boya ve vuruş gücüne bağlı eşikle gürültüden boya tutuşu, sabit tahta damarı, `multiply` ile örgülü kumaşa geçiş, tohumlu kayıttan yeniden basım |
+| [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
 Ortak ilkeler:

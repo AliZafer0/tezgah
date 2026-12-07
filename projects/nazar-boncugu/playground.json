@@ -1,0 +1,11 @@
+{
+  "title": "Nazar Boncuğu",
+  "slug": "nazar-boncugu",
+  "description": "Cam atölyesi: maşadaki eriyik camı ateşte tut, çevir, bastır, üstüne renkli cam damlat; soğuyunca renkler ortaya çıksın. Çevirmezsen sarkar, hızlı soğutursan çatlar.",
+  "tags": ["fizik", "3b", "cam", "webgl2", "ışın yürütme"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#2f5fc4",
+  "created": "2026-12-07"
+}

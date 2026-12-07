@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nazar Boncuğu</title>
+  <meta name="description" content="Cam atölyesi: maşadaki eriyik camı ateşte tut, çevir, bastır, üstüne renkli cam damlat; soğuyunca parlasın. Hızlı soğutursan çatlar.">
+  <meta name="theme-color" content="#120d0b">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="atolye" tabindex="0" role="img" aria-label="Çelik maşanın ucunda cam boncuk. Sürükleyerek çevir; sıcak cama tıklayınca seçili renkte damla bırakılır." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>NAZAR BONCUĞU</h1>
+    <p>Ateşte biçim, soğukta göz.</p>
+  </header>
+  <section class="panel" aria-label="Cam atölyesi">
+    <div class="olcu">
+      <output id="derece" aria-live="off">– °C</output>
+      <span id="durum">–</span>
+    </div>
+    <div class="gerilim"><label for="gerilim-m">Isıl gerilim</label><meter id="gerilim-m" min="0" max="1" low="0.4" high="0.75" optimum="0" value="0"></meter></div>
+    <div class="actions a2">
+      <button type="button" id="ates" class="ana" aria-pressed="false">Ateşe tut</button>
+      <button type="button" id="cevir" aria-pressed="true">Çevir</button>
+    </div>
+    <div class="actions a3">
+      <button type="button" id="bastir" aria-pressed="false">Bastır</button>
+      <button type="button" id="sar" aria-pressed="false">Cam sar</button>
+      <button type="button" id="damla">Damla</button>
+    </div>
+    <fieldset>
+      <legend>Damla rengi</legend>
+      <div class="renkler" role="radiogroup" aria-label="Damla rengi" id="damlalar"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Soğutma</legend>
+      <div class="seg seg3" role="radiogroup" aria-label="Ateşten çıkınca">
+        <label><input type="radio" name="sogut" value="hava" checked><span>Havada</span></label>
+        <label><input type="radio" name="sogut" value="kul"><span>Küle göm</span></label>
+        <label><input type="radio" name="sogut" value="su"><span>Suya at</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Gövde camı (yeni boncuk)</legend>
+      <div class="renkler" role="radiogroup" aria-label="Gövde camı" id="govdeler"></div>
+    </fieldset>
+    <div class="actions a4">
+      <button type="button" id="yeni">Yeni</button>
+      <button type="button" id="goz">Hazır göz</button>
+      <button type="button" id="hizli" aria-pressed="false">Hızlı ×8</button>
+      <button type="button" id="indir">PNG</button>
+    </div>
+    <p class="fine" id="kbd-help">Sürükle: yukarı-aşağı boncuğu maşada döndürür, sağa-sola etrafında dolaşır. F ateş, Boşluk çevir, M bastır (basılı tut), A cam sar, D ortaya damla, 1–6 renk, K küle göm, H hızlı, N yeni, G hazır göz, S PNG.</p>
+    <p class="fine" id="ipucu"></p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+  <p class="yok" id="yok" hidden>Bu tarayıcı WebGL2 desteklemiyor.</p>
+</body>
+</html>
