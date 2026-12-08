@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hurufat</title>
+  <meta name="description" content="Kurşun harflerle dizgi ve tipo baskı: kasadan harf seç, dizgi çubuğunda satırı diz, merdaneyle mürekkeple, prese ver.">
+  <meta name="theme-color" content="#1d1712">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="tezgah" tabindex="0" role="img" aria-label="Matbaa tezgâhı: üstte harf kasası, altında dizgi çubuğu ve kalıp, sağda baskı kâğıdı. Klavyeyle yazdığın harfler kasadan çubuğa dizilir." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>HURUFAT</h1>
+    <p>Diz, mürekkeple, bas.</p>
+  </header>
+  <section class="panel" aria-label="Dizgi ve baskı ayarları">
+    <div class="actions uc">
+      <button type="button" id="al">Satırı al <kbd>↵</kbd></button>
+      <button type="button" id="murekkeple" class="ana">Mürekkeple</button>
+      <button type="button" id="bas" class="ana">Bas</button>
+    </div>
+    <fieldset>
+      <legend>Kasa</legend>
+      <div class="seg seg2" role="radiogroup" aria-label="Kasa">
+        <label><input type="radio" name="kasa" value="alt" checked><span>Alt kasa · a b c</span></label>
+        <label><input type="radio" name="kasa" value="ust"><span>Üst kasa · A B C</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Harf</legend>
+      <div class="seg seg3" role="radiogroup" aria-label="Harf ailesi">
+        <label><input type="radio" name="aile" value="antika" checked><span class="f-antika">Antika</span></label>
+        <label><input type="radio" name="aile" value="grotesk"><span class="f-grotesk">Grotesk</span></label>
+        <label><input type="radio" name="aile" value="afis"><span class="f-afis">Afiş</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Punto</legend>
+      <div class="seg seg4" role="radiogroup" aria-label="Punto">
+        <label><input type="radio" name="punto" value="24"><span>24</span></label>
+        <label><input type="radio" name="punto" value="36"><span>36</span></label>
+        <label><input type="radio" name="punto" value="48" checked><span>48</span></label>
+        <label><input type="radio" name="punto" value="72"><span>72</span></label>
+      </div>
+    </fieldset>
+    <div class="ikili">
+      <fieldset>
+        <legend>Hiza</legend>
+        <div class="seg seg3" role="radiogroup" aria-label="Satır hizası">
+          <label><input type="radio" name="hiza" value="sol"><span aria-label="Sola">⇤</span></label>
+          <label><input type="radio" name="hiza" value="orta" checked><span aria-label="Ortaya">↔</span></label>
+          <label><input type="radio" name="hiza" value="sag"><span aria-label="Sağa">⇥</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Kurşun ara</legend>
+        <div class="seg seg3" role="radiogroup" aria-label="Satır arası kurşun">
+          <label><input type="radio" name="kursun" value="yok"><span>Yok</span></label>
+          <label><input type="radio" name="kursun" value="ince" checked><span>İnce</span></label>
+          <label><input type="radio" name="kursun" value="kalin"><span>Kalın</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <fieldset>
+      <legend>Mürekkep</legend>
+      <div class="renkler" role="radiogroup" aria-label="Mürekkep rengi" id="renkler"></div>
+    </fieldset>
+    <div class="range"><label for="basinc">Basınç</label><input id="basinc" type="range" min="0.2" max="1" step="0.05" value="0.65"><output id="basinc-o" for="basinc">65</output></div>
+    <div class="kutular">
+      <label class="kutu"><input type="checkbox" id="ayni"> Aynı kâğıda bas</label>
+      <label class="kutu"><input type="checkbox" id="ses" checked> Ses</label>
+    </div>
+    <div class="actions dort">
+      <button type="button" id="ornek">Örnek</button>
+      <button type="button" id="dagit">Dağıt</button>
+      <button type="button" id="yeni">Yeni kâğıt</button>
+      <button type="button" id="indir">PNG indir</button>
+    </div>
+    <p class="fine" id="kbd-help">Yaz: harfler kasadan çubuğa dizilir. Enter satırı kalıba alır, Backspace son harfi (çubuk boşsa son satırı) geri verir. Kalıbın üstünde sürükleyerek merdaneyi kendin geçirebilirsin. Alt+M mürekkepler, Ctrl+Enter basar.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

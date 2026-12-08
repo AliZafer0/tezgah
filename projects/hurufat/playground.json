@@ -1,0 +1,12 @@
+{
+  "title": "Hurufat",
+  "slug": "hurufat",
+  "description": "Kurşun harflerle dizgi ve tipo baskı: kasadan harf seç, dizgi çubuğunda satırı ters diz, merdaneyle mürekkeple, prese ver. Mürekkep azsa harfler benek benek, fazlaysa kalın çıkar; kâğıt harfin altında çöker.",
+  "tags": ["tipografi", "matbaa", "dizgi", "canvas", "baskı"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#c99a52",
+  "permissions": ["autoplay"],
+  "created": "2026-12-08"
+}

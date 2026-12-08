@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-38-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-39-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -295,6 +295,15 @@ Maşadaki akkor camı çevir, bastır, renk damlat; soğuyunca göz açılsın. 
 <a href="https://py.execore.cloud/projects/nazar-boncugu/">Canlı</a> · <a href="projects/nazar-boncugu/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/hurufat/"><img src="projects/hurufat/cover.jpg" alt="Hurufat"></a>
+<h3>🅰️ Hurufat</h3>
+Kasadan kurşun harf seç, çubukta satırı ters diz, merdaneyle mürekkeple ve prese ver. Mürekkep azsa benek benek, fazlaysa kalın basar.<br>
+<a href="https://py.execore.cloud/projects/hurufat/">Canlı</a> · <a href="projects/hurufat/">Kaynak</a>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ## Atölye
@@ -337,6 +346,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Mermer Damarı](projects/mermer-damari/) | Gray–Scott tepkime–yayınımı, RGBA16F ping-pong dokular, akış alanıyla yönlü yayınım (anizotropik Laplace), B kıyısından damar çizimi |
 | [İstanbul Saati](projects/istanbul-saati/) | Düşük duyarlıklı güneş ve ay konumu (Astronomical Almanac, Meeus), yıldız zamanıyla dönen gök, alacakaranlık evrelerine göre gök rengi, eşikli pencere ışıkları, tuvalden şerit şerit dalgalı yansıma |
 | [Yazma Baskı](projects/yazma-baski/) | İki yüzlü kalıp maskesi (dolgu + hat), boya ve vuruş gücüne bağlı eşikle gürültüden boya tutuşu, sabit tahta damarı, `multiply` ile örgülü kumaşa geçiş, tohumlu kayıttan yeniden basım |
+| [Hurufat](projects/hurufat/) | Aynalı kalıp ve dizgi (satır sağdan sola büyür), Türkçe harf sıklığıyla boyutlanan kasa gözleri, merdanenin geçtiği harfe sürdüğü mürekkep, gürültü eşiği + kenar ezilmesiyle tipo baskı, kâğıt kabartması, kalıp adreste |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
