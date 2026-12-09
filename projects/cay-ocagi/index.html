@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Çay Ocağı</title>
+  <meta name="description" content="İnce belli bardakta çay: demliği dök, sıcak suyla aç, şeker at, karıştır. Renk ışığın çayda aldığı yola göre koyulaşır, şeker dibe iner ve erir, buhar sıcaklıkla azalır.">
+  <meta name="theme-color" content="#1d120b">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" tabindex="0" role="img" aria-label="Çay ocağı tezgâhı: solda ocakta çaydanlık ve üstünde demlik, ortada tabağında ince belli çay bardağı, sağda şekerlik." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>ÇAY OCAĞI</h1>
+    <p>Demle, dök, karıştır.</p>
+  </header>
+  <section class="panel" aria-label="Çay ayarları">
+    <div class="actions uc">
+      <button type="button" id="dok-demlik" class="ana" aria-describedby="tut-ipucu">Demlik <kbd>D</kbd></button>
+      <button type="button" id="dok-su" class="ana su" aria-describedby="tut-ipucu">Sıcak su <kbd>S</kbd></button>
+      <button type="button" id="seker">Şeker <kbd>Ş</kbd></button>
+    </div>
+    <p class="fine ipucu" id="tut-ipucu">Basılı tuttukça döker.</p>
+    <fieldset>
+      <legend>Sipariş</legend>
+      <div class="actions siparis">
+        <button type="button" data-siparis="acik"><i style="--r:#d78a3a"></i>Açık</button>
+        <button type="button" data-siparis="tavsan"><i style="--r:#a3301b"></i>Tavşan kanı</button>
+        <button type="button" data-siparis="koyu"><i style="--r:#5a1a0c"></i>Koyu</button>
+      </div>
+    </fieldset>
+    <div class="actions uc">
+      <button type="button" id="karistir">Karıştır <kbd>K</kbd></button>
+      <button type="button" id="limon">Limon <kbd>L</kbd></button>
+      <button type="button" id="yudum">Yudumla <kbd>Y</kbd></button>
+    </div>
+    <fieldset>
+      <legend>Ocak</legend>
+      <div class="actions iki">
+        <button type="button" id="taze">Taze demle</button>
+        <label class="kutu"><input type="checkbox" id="ocak-ac" checked> Ateş açık</label>
+      </div>
+    </fieldset>
+    <div class="kutular">
+      <label class="kutu"><input type="checkbox" id="suzgec" checked> Süzgeç</label>
+      <label class="kutu"><input type="checkbox" id="ses" checked> Ses</label>
+    </div>
+    <div class="actions iki">
+      <button type="button" id="ornek">Örnek</button>
+      <button type="button" id="yeni">Yeni bardak <kbd>N</kbd></button>
+    </div>
+    <p class="fine" id="kbd-help">Demliğe ya da çaydanlığa basılı tut: kalkar, eğilir, döker. D demlikten, S çaydanlıktan döker (basılı tut). Bardağın üstünde sürükle: kaşıkla karıştır; dokun: tıngırdat. Şekerliğe dokun ya da Ş: şeker. 1, 2, 3 açık, tavşan kanı, koyu ısmarlar.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

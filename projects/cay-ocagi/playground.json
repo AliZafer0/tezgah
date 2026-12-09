@@ -1,0 +1,12 @@
+{
+  "title": "Çay Ocağı",
+  "slug": "cay-ocagi",
+  "description": "İnce belli bardakta çay: demliği dök, sıcak suyla aç, şeker at, karıştır. Renk ışığın çayda aldığı yola göre koyulaşır, şeker dibe iner ve erir, kaşık cama vurur, buhar sıcaklıkla azalır.",
+  "tags": ["simülasyon", "çay", "canvas", "ses", "fizik"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#b8452a",
+  "permissions": ["autoplay"],
+  "created": "2026-12-09"
+}
