@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bakırcılar Çarşısı</title>
+  <meta name="description" content="Bakır tepsiyi döv: her çekiç darbesi yüzeyde iz bırakır, tepsi biçimine göre farklı çınlar. Ses kayıt değil, modal sentez.">
+  <meta name="theme-color" content="#140d09">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" tabindex="0" role="img" aria-label="Tezgâhın üstünde bir bakır tepsi. Tepsiye dokununca çekiç iner, yüzeyde iz kalır ve tepsi çınlar; çınlarken titreşim deseni tepsinin üstünde parlar." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>BAKIRCILAR ÇARŞISI</h1>
+    <p>Döv, dinle, yine döv.</p>
+  </header>
+  <section class="panel" aria-label="Bakırcı tezgâhı">
+    <fieldset class="secim" id="bicim">
+      <legend>Kap</legend>
+      <button type="button" data-bicim="sini" aria-pressed="true">Sini</button>
+      <button type="button" data-bicim="lenger" aria-pressed="false">Lenger</button>
+      <button type="button" data-bicim="oval" aria-pressed="false">Oval</button>
+    </fieldset>
+    <fieldset class="secim" id="alet">
+      <legend>Alet</legend>
+      <button type="button" data-alet="tokmak" aria-pressed="false">Tokmak <kbd>1</kbd></button>
+      <button type="button" data-alet="cekic" aria-pressed="true">Çekiç <kbd>2</kbd></button>
+      <button type="button" data-alet="murc" aria-pressed="false">Murç <kbd>3</kbd></button>
+    </fieldset>
+    <p class="fine" id="alet-not"></p>
+    <label class="kaydir">Darbe gücü <input type="range" id="guc" min="0.2" max="1" step="0.05" value="0.75"></label>
+    <dl class="sayac" aria-live="off">
+      <div><dt>Darbe</dt><dd id="s-darbe">0</dd></div>
+      <div><dt>Temel</dt><dd id="s-temel">–</dd></div>
+      <div><dt>Vuruş</dt><dd id="s-vurus">–</dd></div>
+      <div><dt>Sertlik</dt><dd id="s-sertlik">0%</dd></div>
+    </dl>
+    <div class="actions iki">
+      <button type="button" id="usta" class="ana" aria-pressed="false">Usta dövsün <kbd>U</kbd></button>
+      <button type="button" id="sustur">Avuçla sustur <kbd>␣</kbd></button>
+    </div>
+    <div class="actions iki">
+      <button type="button" id="carsi" aria-pressed="false">Çarşı sesi <kbd>Ç</kbd></button>
+      <button type="button" id="yeni">Yeni kap <kbd>N</kbd></button>
+    </div>
+    <p class="fine" id="kbd-help">Kaba dokun: çekiç iner. Her iz tepsinin sesini biraz değiştirir; aynı yere vurdukça o bölgenin kipleri tizleşir, eş kipler ayrılır ve ses dalgalanır (vuruş). Klavyeyle: oklar hedefi taşır, Enter vurur; 1–3 alet, U usta, Boşluk sustur, Ç çarşı sesi, N yeni kap.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

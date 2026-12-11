@@ -1,0 +1,12 @@
+{
+  "title": "Bakırcılar Çarşısı",
+  "slug": "bakircilar",
+  "description": "Bakır tepsiyi döv: her çekiç darbesi yüzeyde iz bırakır, tepsi biçimine göre farklı çınlar. Ses kayıt değil, modal sentez: izler kiplerin frekansını kaydırır, eş kipler ayrılır ve kap dalgalanarak çınlar.",
+  "tags": ["ses", "modal sentez", "web audio", "canvas", "bakır"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#b5562a",
+  "permissions": [],
+  "created": "2026-12-11"
+}
