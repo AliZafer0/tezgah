@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kervan</title>
+  <meta name="description" content="İpek Yolu'nda prosedürel harita: kervansarayları bir günlük menzille diz, kervanı yola çıkar, günleri say.">
+  <meta name="theme-color" content="#1a140e">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" tabindex="0" role="img" aria-label="Tohumdan üretilmiş İpek Yolu haritası: batıda deniz, ortada iç deniz ve kuzey-güney uzanan dağ sırtı, doğuda çöl; şehirler, vahalar, ırmaklar, kervansaraylar ve kervanın yolu." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>KERVAN</h1>
+    <p>Menzil menzil, han han.</p>
+  </header>
+  <section class="panel" aria-label="Kervan ayarları">
+    <div class="rota">
+      <label>Çıkış <select id="cikis"></select></label>
+      <label>Varış <select id="varis"></select></label>
+    </div>
+    <div class="actions iki">
+      <button type="button" id="yola" class="ana">Yola çık <kbd>␣</kbd></button>
+      <button type="button" id="hiz">Hız 1× <kbd>F</kbd></button>
+    </div>
+    <div class="actions iki">
+      <button type="button" id="diz">Hanları diz <kbd>H</kbd></button>
+      <button type="button" id="sil">Hanları yık</button>
+    </div>
+    <dl class="sayac" aria-live="off">
+      <div><dt>Gün</dt><dd id="s-gun">0</dd></div>
+      <div><dt>Yol</dt><dd id="s-km">0 km</dd></div>
+      <div><dt>Handa</dt><dd id="s-han">0</dd></div>
+      <div><dt>Açıkta</dt><dd id="s-acik">0</dd></div>
+    </dl>
+    <div class="su" aria-label="Su"><span>Su</span><b id="s-su"><i></i></b><em id="s-susuz"></em></div>
+    <p class="fine plan" id="plan"></p>
+    <div class="kutular">
+      <label class="kutu"><input type="checkbox" id="menzil" checked> Menziller</label>
+      <label class="kutu"><input type="checkbox" id="izohips"> Eş süre</label>
+    </div>
+    <div class="actions iki">
+      <button type="button" id="ornek">Örnek</button>
+      <button type="button" id="yeni">Yeni harita <kbd>N</kbd></button>
+    </div>
+    <p class="fine" id="kbd-help">Haritada boş toprağa dokun: kervansaray kur; hana dokun: yık. Şehre dokun: varış (Shift ile çıkış). Boşluk yola çıkarır ya da durdurur, H hanları bir günlük arayla dizer, F hızı değiştirir, N yeni harita.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>

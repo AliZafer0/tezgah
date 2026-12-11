@@ -1,0 +1,12 @@
+{
+  "title": "Kervan",
+  "slug": "kervan",
+  "description": "İpek Yolu'nda prosedürel harita: kervansarayları bir günlük menzille diz, kervanı yola çıkar, günleri say. Kervan araziye göre en kısa süreli yolu yürür; hansız gecelerde açıkta kalır, suyu azalır.",
+  "tags": ["harita", "prosedürel", "canvas", "yol bulma", "simülasyon"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#a8482c",
+  "permissions": [],
+  "created": "2026-12-10"
+}

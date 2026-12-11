@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-40-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-41-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -309,6 +309,15 @@ Kasadan kurşun harf seç, çubukta satırı ters diz, merdaneyle mürekkeple ve
 <a href="https://py.execore.cloud/projects/cay-ocagi/">Canlı</a> · <a href="projects/cay-ocagi/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/kervan/"><img src="projects/kervan/cover.jpg" alt="Kervan"></a>
+<h3>🐪 Kervan</h3>
+İpek Yolu'nda tohumdan harita: kervansarayları bir günlük menzille diz, kervanı yola çıkar, handa ve açıkta geçen geceleri say.<br>
+<a href="https://py.execore.cloud/projects/kervan/">Canlı</a> · <a href="projects/kervan/">Kaynak</a>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ## Atölye
@@ -353,6 +362,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Yazma Baskı](projects/yazma-baski/) | İki yüzlü kalıp maskesi (dolgu + hat), boya ve vuruş gücüne bağlı eşikle gürültüden boya tutuşu, sabit tahta damarı, `multiply` ile örgülü kumaşa geçiş, tohumlu kayıttan yeniden basım |
 | [Hurufat](projects/hurufat/) | Aynalı kalıp ve dizgi (satır sağdan sola büyür), Türkçe harf sıklığıyla boyutlanan kasa gözleri, merdanenin geçtiği harfe sürdüğü mürekkep, gürültü eşiği + kenar ezilmesiyle tipo baskı, kâğıt kabartması, kalıp adreste |
 | [Çay Ocağı](projects/cay-ocagi/) | Hacim dilimli bardak profili, dairesel kesitte kiriş boyuyla Beer–Lambert rengi (`multiply` ile), akışın dalma derinliğiyle katmanlı karışım, m^⅔ şeker çözünmesi, hava sütununun çeyrek dalgasıyla dolan bardak sesi, Wood denklemiyle sıcak çikolata etkisi |
+| [Kervan](projects/kervan/) | Tohumlu fbm ile yükseklik ve nem alanları, taşma dolgusuyla deniz/göl ayrımı, en dik inişle ırmak, süre maliyetli A*, dokuz saatlik bütçeyle Dijkstra menzili, açık geceye han koyan açgözlü dizme, ince ızgarada eş süre çizgileri |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
