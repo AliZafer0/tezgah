@@ -1,0 +1,12 @@
+{
+  "title": "Okey",
+  "slug": "okey",
+  "description": "106 taşlık okey: ıstakanı diz, per ve seri ara. Eli bitiren dizilimi kendisi bulan bir çözücü, ve aynı çözücüyle oynayan üç rakip.",
+  "tags": ["oyun", "okey", "çözücü", "arama", "geleneksel"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#2f7a52",
+  "permissions": ["clipboard-write"],
+  "created": "2026-12-13"
+}

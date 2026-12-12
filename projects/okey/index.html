@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Okey</title>
+  <meta name="description" content="106 taşlık okey: ıstakanı diz, per ve seri ara; eli bitiren dizilimi kendisi bulan çözücü ve aynı çözücüyle oynayan üç rakip.">
+  <meta name="theme-color" content="#0f2a1e">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <main class="sahne">
+      <header class="head">
+        <h1>OKEY</h1>
+        <p>On dört taş, tek bir dizilim.</p>
+      </header>
+
+      <div class="masa">
+        <section class="rakipler" aria-label="Rakipler">
+          <div class="rakip" data-oyuncu="3"><b>Sol</b> <span class="adet">14 taş</span><span class="atti" aria-label="Sol'un attığı"></span></div>
+          <div class="rakip" data-oyuncu="2"><b>Karşı</b> <span class="adet">14 taş</span><span class="atti" aria-label="Karşı'nın attığı"></span></div>
+          <div class="rakip" data-oyuncu="1"><b>Sağ</b> <span class="adet">14 taş</span><span class="atti" aria-label="Sağ'ın attığı"></span></div>
+        </section>
+
+        <div class="orta">
+          <button type="button" id="deste" class="deste" aria-label="Desteden çek">
+            <span class="sirt" aria-hidden="true"></span><span class="kalan" id="deste-sayi">0</span>
+          </button>
+          <div class="gosterge-kutu">
+            <span class="etiket">Gösterge</span>
+            <span id="gosterge" class="tas-yeri"></span>
+          </div>
+          <div class="gosterge-kutu">
+            <span class="etiket">Okey</span>
+            <span id="okey" class="tas-yeri"></span>
+          </div>
+        </div>
+
+        <p class="durum" id="durum" aria-live="polite">&nbsp;</p>
+
+        <div class="istaka-satir">
+          <div class="yan" id="yan-kutu">
+            <span class="etiket">Yandan</span>
+            <button type="button" id="yan" class="tas-yeri bos" aria-label="Sol'un attığı taşı al" disabled></button>
+          </div>
+          <div class="istaka" id="istaka" role="grid" aria-label="Istaka: iki sıra, on beşer yuva" aria-describedby="kbd-help"></div>
+          <div class="yan" id="atik-kutu">
+            <span class="etiket">Attığın</span>
+            <button type="button" id="atik" class="tas-yeri bos" aria-label="Taş at: seçili taşı buraya bırak" disabled></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="panel" aria-label="Oyun">
+      <div class="actions">
+        <button type="button" id="yeni" class="primary">Yeni el <kbd>N</kbd></button>
+        <button type="button" id="at" disabled>At <kbd>A</kbd></button>
+        <button type="button" id="bitir" disabled>Bitir <kbd>B</kbd></button>
+        <button type="button" id="ipucu">İpucu <kbd>İ</kbd></button>
+      </div>
+      <fieldset>
+        <legend>Diz</legend>
+        <div class="diz">
+          <button type="button" id="seri-diz">Seri <kbd>1</kbd></button>
+          <button type="button" id="cift-diz">Çift <kbd>2</kbd></button>
+          <button type="button" id="cozucu-diz">Çözücü <kbd>3</kbd></button>
+        </div>
+      </fieldset>
+      <dl class="cozum" id="cozum">
+        <div><dt>Dizili</dt><dd id="c-dizili">–</dd></div>
+        <div><dt>Çift</dt><dd id="c-cift">–</dd></div>
+        <div><dt>Açıkta</dt><dd id="c-acik">–</dd></div>
+      </dl>
+      <p class="oneri" id="oneri">&nbsp;</p>
+      <div class="checks">
+        <label class="check"><input id="cozucu-goster" type="checkbox" checked> Çözücü sayacı</label>
+        <label class="check"><input id="acik-oyna" type="checkbox"> Rakipleri açık oyna</label>
+      </div>
+      <table class="skor" aria-label="Kazanılan eller">
+        <thead><tr><th>Sen</th><th>Sağ</th><th>Karşı</th><th>Sol</th><th>Berabere</th></tr></thead>
+        <tbody><tr><td id="sk-0">0</td><td id="sk-1">0</td><td id="sk-2">0</td><td id="sk-3">0</td><td id="sk-4">0</td></tr></tbody>
+      </table>
+      <div class="actions ikili">
+        <button type="button" id="kurallar">Kurallar</button>
+        <button type="button" id="share">Bağlantı</button>
+      </div>
+      <div class="sharebox" id="sharebox" hidden>
+        <label for="share-link" class="sr-only">Bu elin bağlantısı</label>
+        <input id="share-link" type="text" readonly>
+      </div>
+      <p class="fine" id="kbd-help">Taşa dokunup seç, sonra boş bir yuvaya ya da başka bir taşa dokun: taş oraya geçer. Sürükleyip de taşıyabilirsin. Desteye ya da yandaki taşa dokunarak çek, attığın yere sürükleyerek ya da A ile at. Klavye: oklar yuvalar arasında gezer, Enter taşı alır ve bırakır, D desteden çeker, Y yandan alır.</p>
+    </section>
+  </div>
+
+  <div class="bitis" id="bitis" hidden>
+    <div class="bitis-kart" role="dialog" aria-modal="false" aria-labelledby="bitis-baslik">
+      <h2 id="bitis-baslik"></h2>
+      <p id="bitis-metin"></p>
+      <div class="bitis-el" id="bitis-el"></div>
+      <button type="button" id="bitis-yeni" class="kapat">Yeni el</button>
+    </div>
+  </div>
+
+  <dialog id="kural-penceresi" aria-labelledby="kural-baslik">
+    <form method="dialog" class="kural">
+      <h2 id="kural-baslik">Kurallar</h2>
+      <ol>
+        <li>106 taş var: sarı, mavi, siyah ve kırmızı renkte 1'den 13'e ikişer takım, bir de iki <b>sahte okey</b>. Herkese 14 taş dağıtılır, başlayan 15 taş alır.</li>
+        <li>Ortada açılan taş <b>göstergedir</b>. Göstergenin aynı renkte bir üstü <b>okeydir</b> (13'ün üstü 1). Okey taşı her taşın yerine geçer. Sahte okey ise okeyin kendisi gibi sayılır.</li>
+        <li><b>Per:</b> aynı sayıdan, farklı renkte 3 ya da 4 taş. <b>Seri:</b> aynı renkte ardışık en az 3 taş. 12-13-1 olur, 13-1-2 olmaz.</li>
+        <li>Sıran gelince ortadaki desteden ya da solundaki oyuncunun attığı taştan birini alırsın, sonra bir taş atarsın. Elinde her zaman 14 taş kalır.</li>
+        <li>15. taşı aldığında kalan 14 taşın tamamı perlere ve serilere bölünüyorsa, ya da yedi çift oluyorsa, son taşı atarak eli bitirirsin.</li>
+        <li>Deste biterse el berabere biter.</li>
+      </ol>
+      <p class="fine">Puanlı oyun, çifte gitme ve işler taş gibi yöreden yöreye değişen kurallar burada yok: amaç eli bitirmek. Rakipler de senin çözücünle oynar: yandaki taş dizilimlerini iyileştiriyorsa alırlar, en yalnız taşı atarlar.</p>
+      <button type="submit" class="kapat">Tamam</button>
+    </form>
+  </dialog>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>
