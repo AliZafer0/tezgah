@@ -1,0 +1,12 @@
+{
+  "title": "Kar Tanesi",
+  "slug": "kar-tanesi",
+  "description": "Bir buz çekirdeği buharlı bulutta altı kollu bir taneye büyür. Sıcaklık ve nem biçimi seçer: levha, yıldız ya da eğrelti dendrit. Reiter'in altıgen hücresel modeli; 'Yolculuk'ta tane düşerken başka katmanlardan geçer, her tane başka olur.",
+  "tags": ["simülasyon", "hücresel otomat", "fizik", "canvas", "kış"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#5b8fd9",
+  "permissions": [],
+  "created": "2026-12-12"
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kar Tanesi</title>
+  <meta name="description" content="Altıgen buz kristali büyüt: sıcaklık ve neme göre dallanan, her biri başka bir bulut yolculuğundan geçen kar taneleri (Reiter modeli).">
+  <meta name="theme-color" content="#070b16">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" role="img" aria-label="Koyu mavi bir gökte büyüyen altı kollu bir kar tanesi." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>KAR TANESİ</h1>
+    <p>Her biri bir yolculuk.</p>
+  </header>
+  <section class="panel" aria-label="Bulut">
+    <fieldset class="secim" id="hava">
+      <legend>Hava</legend>
+      <button type="button" data-hava="yolculuk" aria-pressed="true">Yolculuk</button>
+      <button type="button" data-hava="dendrit" aria-pressed="false">Dendrit</button>
+      <button type="button" data-hava="sektor" aria-pressed="false">Sektörlü</button>
+      <button type="button" data-hava="levha" aria-pressed="false">Levha</button>
+    </fieldset>
+    <div class="nakaya">
+      <canvas id="nakaya" tabindex="0" role="slider" aria-label="Sıcaklık ve nem. Sola-sağa oklar sıcaklığı, yukarı-aşağı oklar nemi değiştirir." aria-valuetext=""></canvas>
+      <div class="eksen"><span>0 °C</span><span>sıcaklık</span><span>−25 °C</span></div>
+    </div>
+    <label class="kaydir">Sıcaklık <input type="range" id="sicaklik" min="-25" max="-1" step="0.5" value="-15"><output id="o-sicaklik">−15 °C</output></label>
+    <label class="kaydir">Nem <input type="range" id="nem" min="0" max="1" step="0.01" value="0.85"><output id="o-nem">%85</output></label>
+    <p class="bicim" id="bicim" aria-live="polite">eğrelti dendrit</p>
+    <dl class="sayac" aria-live="off">
+      <div><dt>Adım</dt><dd id="s-adim">0</dd></div>
+      <div><dt>Çap</dt><dd id="s-cap">–</dd></div>
+      <div><dt>Doluluk</dt><dd id="s-dolu">–</dd></div>
+      <div><dt>Süre</dt><dd id="s-sure">–</dd></div>
+    </dl>
+    <div class="actions iki">
+      <button type="button" id="yeni" class="ana">Yeni tane <kbd>N</kbd></button>
+      <button type="button" id="dur" aria-pressed="false">Duraklat <kbd>␣</kbd></button>
+    </div>
+    <div class="actions uc">
+      <button type="button" id="hiz">Hız 1× <kbd>H</kbd></button>
+      <button type="button" id="buhar" aria-pressed="false">Buhar <kbd>B</kbd></button>
+      <button type="button" id="kaydet">PNG <kbd>S</kbd></button>
+    </div>
+    <label class="anahtar"><input type="checkbox" id="yagsin" checked> Kar yağsın: tane bitince yenisi başlasın <kbd>Y</kbd></label>
+    <div class="koleksiyon" aria-label="Koleksiyon">
+      <p class="baslik-kucuk">Koleksiyon <span id="k-sayi"></span></p>
+      <ol id="koleksiyon"></ol>
+    </div>
+    <p class="fine" id="kbd-help">Bir tane, buhar dolu bir bulutta merkezdeki küçük bir buz çekirdeğinden büyür. Diyagrama dokunup sıcaklık ve nemi seç; "Yolculuk"ta tane düşerken başka katmanlardan geçer ve her tane başka olur. N yeni tane, Boşluk duraklat, H hız, B buharı göster, S PNG kaydet, Y kar yağsın.</p>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>
