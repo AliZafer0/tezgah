@@ -460,7 +460,7 @@ function arayuzYaz() {
 
 function havaSec(ad) {
   durum.hava = ad;
-  if (HAZIR[ad]) {
+  if (Object.hasOwn(HAZIR, ad)) {
     durum.t = HAZIR[ad].t;
     durum.nem = HAZIR[ad].nem;
   }
@@ -574,7 +574,7 @@ function adresYaz() {
 function adresOku() {
   const q = new URLSearchParams(location.hash.slice(1));
   if (q.has('y') && /^\d{1,9}$/.test(q.get('y'))) return { hava: 'yolculuk', tohum: Number(q.get('y')) };
-  if (q.has('h') && HAZIR[q.get('h')]) return { hava: q.get('h') };
+  if (q.has('h') && Object.hasOwn(HAZIR, q.get('h'))) return { hava: q.get('h') };
   const t = Number(q.get('t'));
   const n = Number(q.get('n'));
   if (q.has('t') && q.has('n') && Number.isFinite(t) && Number.isFinite(n)) return { hava: 'el', t, nem: n };
@@ -584,7 +584,7 @@ function adresOku() {
 // ---------- Başlangıç ----------
 const ilk = adresOku();
 durum.hava = ilk.hava;
-if (HAZIR[ilk.hava]) Object.assign(durum, HAZIR[ilk.hava]);
+if (Object.hasOwn(HAZIR, ilk.hava)) Object.assign(durum, HAZIR[ilk.hava]);
 if (ilk.hava === 'el') {
   durum.t = Math.max(SICAKLIK.min, Math.min(SICAKLIK.max, ilk.t));
   durum.nem = Math.max(0, Math.min(1, ilk.nem));
