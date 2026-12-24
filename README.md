@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-46-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-47-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -351,6 +351,15 @@ Yorgancı iğnesiyle atlas kumaşa dikiş deseni çiz; dikişler arasında dolgu
 <a href="https://py.execore.cloud/projects/yorgan/">Canlı</a> · <a href="projects/yorgan/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/saat-kulesi/"><img src="projects/saat-kulesi/cover.jpg" alt="Saat Kulesi"></a>
+<h3>🕰️ Saat Kulesi</h3>
+Kule saatinin içi: saniye sarkacı, Graham çapa eşapmanı ve dişli takımı. Ağırlık indikçe saat işler; somunla ayar yap, saati kur.<br>
+<a href="https://py.execore.cloud/projects/saat-kulesi/">Canlı</a> · <a href="projects/saat-kulesi/">Kaynak</a>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ## Atölye
@@ -401,6 +410,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Okey](projects/okey/) | 52 değer + okey sayısıyla durum, en küçük taşı açıkta bırak ya da onu içeren seri/pere sok diye notlu arama, okeyi yalnız boş yere koyan değiş tokuş savı, 12-13-1 pencereli seri denetimi, yedi çift sayımı, bitiren/kapsayan/yalnız taş sırasıyla atış seçimi, aynı çözücüyle oynayan üç rakip, tohumlu dağıtım |
 | [Kapadokya Balonları](projects/kapadokya/) | Sabit basınçlı açık zarfın ısı dengesi (`dT/dt = Q·R·T / P·V·c_p`), Arşimet kaldırması + içerideki hava ve eklenmiş kütleyle ivme, paraşüt valfi debisi, sabah terslenmesi, yedi katmanlı vektörel rüzgâr + vadide yokuş aşağı akıntı + termikler, histerezisli yakıcı pilotu, hayalet uçuşla ulaşılabilir hedef, iki halkalı ve zamana bölünmüş arazi üretimi, örneklemeli peri bacaları ve balonlar, küre kesişimiyle balon gölgesi |
 | [Yorgan](projects/yorgan/) | Dikişlere tam Öklid uzaklık dönüşümü (Felzenszwalb–Huttenlocher, iki geçişli), uzaklıktan parabolik yastık profili (dar şerit az, geniş alan dolgu kalınlığına kadar kabarır), dikiş yanında büzgü gürültüsü, yükseklik alanından normal + Lambert + Blinn–Phong saten parlaklığı + ortam kapatması, Chaikin düzleştirme, ayna/dört simetri, dikişleri 12 bitlik koordinatlarla adres satırına kodlama |
+| [Saat Kulesi](projects/saat-kulesi/) | Sönümlü doğrusal olmayan sarkaç (`φ'' = −g/L·sin φ − ω₀/Q·φ' + τ/I`), yarı örtük Euler ile 1 ms adım, Graham ölü vuruşlu eşapmanın kilit/darbe/düşme durum makinesi, darbe işinden sarkaç torku, durgun sürtünme eşiği, 720 oranlı dişli takımı ve tambur, aradeğerli vuruş zamanlamasıyla günlük sapma ölçümü, dairesel hata, Path2D önbellekli dişli profilleri, WebAudio tik-tak |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

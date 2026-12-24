@@ -1,0 +1,11 @@
+{
+  "title": "Saat Kulesi",
+  "slug": "saat-kulesi",
+  "description": "Kule saatinin içi: saniye sarkacı, Graham çapa eşapmanı ve dişli takımı. Ağırlık indikçe saat işler; somunla ayar yap, saati kur.",
+  "tags": ["fizik", "simülasyon", "mekanik", "canvas", "saat"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#d8a64a",
+  "created": "2026-12-24"
+}

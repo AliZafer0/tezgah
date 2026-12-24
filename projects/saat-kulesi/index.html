@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saat Kulesi</title>
+  <meta name="description" content="Kule saatinin içi: saniye sarkacı, Graham çapa eşapmanı ve dişli takımı. Ağırlık indikçe saat işler; somunla ayar yap, saati kur.">
+  <meta name="theme-color" content="#1a1714">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" role="img" aria-label="Kule saati mekanizması: sarkaç, kaçış çarkı, dişliler ve ağırlık"></canvas>
+
+  <header class="bas">
+    <h1>SAAT KULESİ</h1>
+    <p>Bir sarkaç, bir çapa, bir ağırlık.</p>
+  </header>
+
+  <section class="panel" aria-label="Saatin ayarları">
+    <div class="okuma" aria-live="off">
+      <div><span>Kadran</span><b id="o-kadran">–</b></div>
+      <div><span>Gerçek saat</span><b id="o-gercek">–</b></div>
+      <div><span>Fark</span><b id="o-fark">–</b></div>
+      <div><span>Günlük sapma</span><b id="o-sapma">ölçülüyor</b></div>
+      <div><span>Salınım</span><b id="o-genlik">–</b></div>
+      <div><span>Kurgu</span><b id="o-kurgu">–</b></div>
+    </div>
+
+    <div class="aralik">
+      <label for="kutle">Ağırlık</label><output id="kutle-cikti" for="kutle"></output>
+      <input id="kutle" type="range" min="0" max="20" step="0.5" value="9">
+    </div>
+    <div class="aralik">
+      <label for="ayar">Ayar somunu</label><output id="ayar-cikti" for="ayar"></output>
+      <input id="ayar" type="range" min="-3" max="3" step="0.02" value="0">
+    </div>
+
+    <fieldset>
+      <legend>Hız</legend>
+      <div class="secim">
+        <label><input type="radio" name="hiz" value="1" checked><span>1×</span></label>
+        <label><input type="radio" name="hiz" value="10"><span>10×</span></label>
+        <label><input type="radio" name="hiz" value="60"><span>60×</span></label>
+      </div>
+    </fieldset>
+
+    <div class="eylemler">
+      <button type="button" id="kur" title="Basılı tut: ağırlığı yukarı çek (K)">Kur</button>
+      <button type="button" id="it" title="Duran sarkaca yol ver (İ)">Sarkacı it</button>
+      <button type="button" id="durdur" aria-pressed="false" title="Sarkacı tut (Boşluk)">Sarkacı tut</button>
+      <button type="button" id="ses" aria-pressed="false" title="Tik-tak sesi (S)">Ses</button>
+    </div>
+    <p class="ipucu">Ağırlık tamburu döndürür, dişliler kaçış çarkına iletir; çapa her salınımda bir dişi bırakıp sarkaca küçük bir itiş verir. Somunu indirmek sarkacı uzatır, saat geri kalır.</p>
+  </section>
+
+  <p class="sr-only" id="durum" aria-live="polite"></p>
+</body>
+</html>
