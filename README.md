@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-49-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-50-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -373,6 +373,10 @@ Kireçli su yamaçtan iner, hızlandığı kenarlarda kalsit bırakır; setler y
 <a href="https://py.execore.cloud/projects/pamukkale/">Canlı</a> · <a href="projects/pamukkale/">Kaynak</a>
 </td>
 <td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/fener/"><img src="projects/fener/cover.jpg" alt="Fener"></a>
+<h3>🗼 Fener</h3>
+Türkiye kıyılarının 665 ışığı gece haritasında, fener listelerindeki gerçek çakış düzenleriyle yanıp söner. Bir fenere dokun: gösterimi, ritim şeridi, menzili ve sektörleri açılır.<br>
+<a href="https://py.execore.cloud/projects/fener/">Canlı</a> · <a href="projects/fener/">Kaynak</a>
 </td>
 </tr>
 </table>
@@ -428,6 +432,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Saat Kulesi](projects/saat-kulesi/) | Sönümlü doğrusal olmayan sarkaç (`φ'' = −g/L·sin φ − ω₀/Q·φ' + τ/I`), yarı örtük Euler ile 1 ms adım, Graham ölü vuruşlu eşapmanın kilit/darbe/düşme durum makinesi, darbe işinden sarkaç torku, durgun sürtünme eşiği, 720 oranlı dişli takımı ve tambur, aradeğerli vuruş zamanlamasıyla günlük sapma ölçümü, dairesel hata, Path2D önbellekli dişli profilleri, WebAudio tik-tak |
 | [Göktürk Yazıtı](projects/gokturk-yazit/) | Hece ünlüsüne göre kalın/ince ünsüz seçen Orhun çevirisi (beş K, bitişik nt/nç/ny/lt/ñ, yazıt usulü a/e düşürme), Noto Sans Old Turkic'in glyf tablosundan çıkarılmış dış hatlar (OFL), sağdan sola satır ve 90° yatırılmış sütun dizgisi, ikili aramayla sığdırma, harf içi uzaklık dönüşümünden V kesitli oluk, gürültüyle kemirilen aşınma, katmanlı gürültüyle granit/kireçtaşı/bazalt, yükseklik alanında ışığa yürüyerek öz gölge, imleçle eğik ışık |
 | [Pamukkale](projects/pamukkale/) | Sanal boru yöntemiyle sığ su akışı (dört yönlü akı, sönüm, açık kenarlar), akıyla taşınan çözünmüş kireç, hızın karesiyle artan çökelme (taşma kenarı büyür, havuz tabanı yavaş: kendiliğinden set ve havuz), derin havuzun dolması, buharlaşma; etekten bakan voksel uzayı çizimi (çift doğrusal yükseklik ve renk, set duvarlarının ayrı boyanması, ova ve pus), güneşin saate göre yolu |
+| [Fener](projects/fener/) | OSM seamark etiketlerinden ışık karakteri, grup, periyot ve ayrıntılı ritim (`1+(2)+1+(8)` ayrıştırma; ritim yoksa IALA önerisiyle süre, periyotla çelişen ritimde periyot esas); Natural Earth kıyısının Sutherland–Hodgman kırpması ve bölgeye göre değişen Douglas–Peucker sadeleştirmesi; Mercator gece haritası, ışık başına sabit faz, sektör kamaları ve menzil çemberi, ritmi izleyen ses |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

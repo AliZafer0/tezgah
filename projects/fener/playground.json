@@ -1,0 +1,11 @@
+{
+  "title": "Fener",
+  "slug": "fener",
+  "description": "Türkiye kıyılarının 665 ışığı gece haritasında, fener listelerindeki gerçek çakış düzenleriyle yanıp söner. Bir fenere dokun: Fl(2) W 10s gösterimi, ritim şeridi, menzil ve sektörleri açılır; ritmi dinleyebilirsin.",
+  "tags": ["harita", "veri", "fener", "openstreetmap", "canvas"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#ffcf7a",
+  "created": "2026-12-25"
+}

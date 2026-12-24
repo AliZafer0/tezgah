@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fener</title>
+  <meta name="description" content="Türkiye kıyılarının fenerleri ve liman ışıkları gece haritasında, fener listelerindeki gerçek çakış düzenleriyle yanıp söner.">
+  <meta name="theme-color" content="#050a14">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="harita" tabindex="0" role="application" aria-label="Türkiye kıyılarının gece haritası. Ok tuşları kaydırır, artı ve eksi yakınlaştırır, bir ışığa tıklamak ayrıntısını açar." aria-describedby="ipucu"></canvas>
+
+  <section class="panel" aria-label="Fener haritası">
+    <header class="bas">
+      <h1>FENER</h1>
+      <p>Türkiye kıyılarının ışıkları, gerçek çakış düzenleriyle.</p>
+    </header>
+
+    <dl class="sayac">
+      <div><dt>Görünen</dt><dd id="gorunen">0</dd></div>
+      <div><dt>Fener</dt><dd id="fener-sayi">0</dd></div>
+      <div><dt>Tam ritim</dt><dd id="kesin">0</dd></div>
+    </dl>
+
+    <fieldset>
+      <legend>Göster</legend>
+      <div class="secim">
+        <label><input type="radio" name="goster" value="tum" checked><span>Bütün ışıklar</span></label>
+        <label><input type="radio" name="goster" value="fener"><span>Yalnız fenerler</span></label>
+      </div>
+    </fieldset>
+
+    <div class="ara">
+      <label for="ara">Fener ara</label>
+      <input id="ara" type="search" list="adlar" placeholder="Ad ya da liste numarası (E 4902)" autocomplete="off" spellcheck="false">
+      <datalist id="adlar"></datalist>
+    </div>
+
+    <div class="eylemler">
+      <button type="button" id="dur" aria-pressed="false" title="Boşluk">Duraklat</button>
+      <button type="button" id="rastgele" aria-label="Rastgele bir fener seç">Rastgele</button>
+      <button type="button" id="yakin" aria-label="Yakınlaştır" title="+">+</button>
+      <button type="button" id="uzak" aria-label="Uzaklaştır" title="−">−</button>
+    </div>
+    <p class="ipucu" id="ipucu">Her ışık kendi ritminde, gerçek saniyelerle yanıp söner. Bir ışığa dokun: adı, fener listesi gösterimi ve ritim şeridi açılır. Sürükle, tekerlekle ya da iki parmakla yakınlaş.</p>
+  </section>
+
+  <aside class="kart" id="kart" hidden aria-labelledby="kart-ad">
+    <button type="button" class="kapat" id="kapat" aria-label="Kartı kapat">×</button>
+    <h2 id="kart-ad"></h2>
+    <p class="yer" id="kart-yer"></p>
+    <div id="kart-isiklar"></div>
+    <dl class="olgu" id="kart-olgu"></dl>
+    <p class="not" id="kart-not"></p>
+    <div class="kart-eylem">
+      <button type="button" id="dinle" aria-pressed="false">Ritmi dinle</button>
+      <a id="osm" target="_blank" rel="noopener">OpenStreetMap'te aç</a>
+    </div>
+  </aside>
+
+  <footer class="kunye">
+    Işıklar © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a> (ODbL) · Kara: Natural Earth · Seyirde kullanılmaz.
+  </footer>
+
+  <p class="sr-only" id="durum" aria-live="polite"></p>
+</body>
+</html>
