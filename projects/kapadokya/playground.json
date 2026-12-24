@@ -1,0 +1,11 @@
+{
+  "title": "Kapadokya Balonları",
+  "slug": "kapadokya",
+  "description": "Peri bacaları üstünde sıcak hava balonu: yakıcıyla yüksel, katman katman değişen rüzgârla yön bul, hedef haçına in. Dümen yok; yön, doğru irtifayı seçmekten gelir.",
+  "tags": ["3b", "fizik", "simülasyon", "webgl2", "rüzgâr"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#e8913a",
+  "created": "2026-12-24"
+}

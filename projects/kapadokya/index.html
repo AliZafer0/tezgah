@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kapadokya Balonları</title>
+  <meta name="description" content="Peri bacaları üstünde sıcak hava balonu: yakıcıyla yüksel, katman katman değişen rüzgârla yön bul, hedef haçına in.">
+  <meta name="theme-color" content="#120d0b">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="gok" tabindex="0" role="img" aria-label="Gün doğumunda Kapadokya: vadiler, peri bacaları ve havadaki balonlar. Sürükleyerek kamerayı balonun çevresinde döndür." aria-describedby="kbd-help"></canvas>
+  <header class="head">
+    <h1>KAPADOKYA</h1>
+    <p>Dümen yok; rüzgârın katları var.</p>
+  </header>
+  <section class="panel" aria-label="Balon pilotu">
+    <div class="olcu">
+      <output id="irtifa" aria-live="off">0 m</output>
+      <span id="irtifa-alt">yerden</span>
+    </div>
+    <dl class="sayilar">
+      <div><dt>Dikey</dt><dd id="vario">0 m/s</dd></div>
+      <div><dt>Zarf</dt><dd id="zarf">– °C</dd></div>
+      <div><dt>Hız km/sa</dt><dd id="hiz">–</dd></div>
+      <div><dt>Hedef</dt><dd id="hedef">–</dd></div>
+      <div><dt>Yakıt</dt><dd id="yakit">–</dd></div>
+      <div><dt>Saat</dt><dd id="saat">06:07</dd></div>
+    </dl>
+    <div class="cubuk"><label for="zarf-m">Zarf</label><meter id="zarf-m" min="0" max="130" low="100" high="118" optimum="80" value="80"></meter><span id="denge">denge –</span></div>
+    <div class="cubuk"><label for="yakit-m">Propan</label><meter id="yakit-m" min="0" max="1" low="0.15" high="0.5" optimum="1" value="1"></meter><span>5 tüp</span></div>
+    <div class="actions a2">
+      <button type="button" id="yakici" class="ana" aria-pressed="false">Yakıcı</button>
+      <button type="button" id="parasut" aria-pressed="false">Paraşüt valfi</button>
+    </div>
+    <div class="oto">
+      <button type="button" id="otopilot" aria-pressed="false">Otomatik pilot</button>
+      <label class="range"><span>Hedef</span><input type="range" id="hedef-irtifa" min="0" max="1900" step="10" value="400" aria-describedby="profil-not"><output id="hedef-irtifa-o">400 m</output></label>
+    </div>
+    <figure class="profil">
+      <canvas id="profil" aria-label="Rüzgâr profili: vadi tabanından yüksekliğe göre rüzgârın yönü ve hızı. Altın oklar hedefe doğru esiyor. Bir yüksekliğe dokununca otomatik pilot oraya çıkar."></canvas>
+      <figcaption id="profil-not">Rüzgâr profili (taban üstü m, m/s). <b>Altın</b> ok hedefe doğru eser; bir kata dokun, otomatik pilot oraya çıksın. Kırmızı çizgi sıcaklık.</figcaption>
+    </figure>
+    <fieldset>
+      <legend>Sepette</legend>
+      <div class="seg seg3" role="radiogroup" aria-label="Yolcu sayısı" id="yolcu-sec">
+        <label><input type="radio" name="yolcu" value="4"><span>4 yolcu</span></label>
+        <label><input type="radio" name="yolcu" value="12" checked><span>12 yolcu</span></label>
+        <label><input type="radio" name="yolcu" value="20"><span>20 yolcu</span></label>
+      </div>
+    </fieldset>
+    <div class="actions a5">
+      <button type="button" id="kamera">Takip</button>
+      <button type="button" id="hizli" aria-pressed="false">×8</button>
+      <button type="button" id="bastan">Baştan</button>
+      <button type="button" id="yeni">Yeni sabah</button>
+      <button type="button" id="indir">PNG</button>
+    </div>
+    <p class="sonuc" id="sonuc"></p>
+    <p class="fine" id="en-iyi"></p>
+    <p class="fine" id="kbd-help">Boşluk (basılı) yakıcı, V (basılı) paraşüt valfi, O otomatik pilot, ↑↓ hedef irtifa ±50 m, ←→ kamerayı çevir, + − yaklaş, C kamera, H hızlı, R baştan, N yeni sabah, S PNG.</p>
+    <p class="fine" id="ipucu"></p>
+  </section>
+  <canvas id="harita" aria-hidden="true"></canvas>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+  <p class="yok" id="yok" hidden>Bu tarayıcı WebGL2 desteklemiyor.</p>
+</body>
+</html>
