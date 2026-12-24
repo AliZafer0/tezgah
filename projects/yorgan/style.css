@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --zemin: #2a1d17;
+  --metin: #f3e7d3;
+  --soluk: #c2ad90;
+  --cizgi: rgba(243, 231, 211, 0.16);
+  --panel: rgba(36, 25, 20, 0.92);
+  --vurgu: #d9b45a;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--zemin); color: var(--metin); font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+#sahne { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#sahne:focus-visible { outline: 2px solid var(--vurgu); outline-offset: -4px; }
+
+.bas { position: fixed; top: calc(16px + var(--safe-t)); right: 24px; text-align: right; pointer-events: none; }
+.bas h1 { margin: 0; font: 400 1.6rem/1 'Iowan Old Style', Palatino, Georgia, serif; letter-spacing: 0.32em; color: #e8cf96; }
+.bas p { margin: 4px 0 0; color: var(--soluk); font: italic 0.9rem Georgia, serif; }
+
+.panel {
+  position: fixed; left: 16px; top: 16px; width: 290px; max-height: calc(100vh - 32px); overflow: auto;
+  padding: 14px; display: grid; gap: 12px;
+  background: var(--panel); border: 1px solid var(--cizgi); border-radius: 10px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4);
+}
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend, .aralik label { padding: 0; margin-bottom: 6px; font: 600 0.72rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soluk); }
+
+.renkler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.renkler label, .secim label { position: relative; }
+.renkler input, .secim input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.renkler span { display: grid; place-items: center; gap: 3px; padding: 6px 0 5px; border: 1px solid var(--cizgi); border-radius: 7px; font-size: 0.74rem; }
+.renkler span::before { content: ''; width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.renkler input:checked + span { border-color: var(--vurgu); box-shadow: inset 0 0 0 1px var(--vurgu); font-weight: 600; }
+.renkler input:focus-visible + span, .secim input:focus-visible + span { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+
+.secim { display: grid; gap: 5px; }
+.secim3 { grid-template-columns: repeat(3, 1fr); }
+.secim4 { grid-template-columns: repeat(2, 1fr); }
+.secim span { display: flex; align-items: center; justify-content: center; min-height: 34px; border: 1px solid var(--cizgi); border-radius: 7px; font-size: 0.88rem; }
+.secim input:checked + span { background: var(--metin); color: var(--zemin); border-color: var(--metin); font-weight: 600; }
+
+.aralik { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.aralik output { font: 0.8rem ui-monospace, Menlo, monospace; color: var(--soluk); }
+.aralik input { grid-column: 1 / -1; width: 100%; accent-color: var(--vurgu); }
+
+.eylemler { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.eylemler button { min-height: 38px; border: 1px solid var(--cizgi); border-radius: 7px; background: rgba(255, 255, 255, 0.05); cursor: pointer; }
+.eylemler button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.eylemler button:disabled { opacity: 0.45; cursor: default; }
+.eylemler button[aria-pressed='true'] { border-color: var(--vurgu); color: var(--vurgu); }
+.eylemler .ana { background: var(--vurgu); color: #2a1d17; border-color: var(--vurgu); font-weight: 600; }
+.eylemler .ana:hover { background: #e6c472; }
+.ipucu { margin: 0; color: var(--soluk); font-size: 0.82rem; }
+
+@media (max-width: 760px) {
+  .panel { left: 8px; right: 8px; top: auto; bottom: calc(8px + var(--safe-b)); width: auto; max-height: 44vh; }
+  .bas { top: calc(10px + var(--safe-t)); right: 14px; }
+  .bas h1 { font-size: 1.2rem; }
+  .bas p { display: none; }
+}
+@media (forced-colors: active) {
+  .renkler input:checked + span, .secim input:checked + span { outline: 2px solid CanvasText; }
+}

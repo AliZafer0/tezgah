@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yorgan</title>
+  <meta name="description" content="Yorgancı iğnesiyle atlas kumaşa dikiş deseni çiz; dikişler arasında dolgu kabarsın, ışık kabartmayı göstersin.">
+  <meta name="theme-color" content="#2a1d17">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" tabindex="0" role="img" aria-label="Atlas yorgan yüzü: dikiş çizme alanı" aria-describedby="ipucu"></canvas>
+
+  <header class="bas">
+    <h1>YORGAN</h1>
+    <p>İğne, iplik, bir kat pamuk.</p>
+  </header>
+
+  <section class="panel" id="panel" aria-label="Kumaş ve iğne">
+    <fieldset>
+      <legend>Kumaş</legend>
+      <div class="renkler" id="kumaslar"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Desen</legend>
+      <div class="secim secim4" id="desenler"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Simetri</legend>
+      <div class="secim secim3">
+        <label><input type="radio" name="simetri" value="yok"><span>Yok</span></label>
+        <label><input type="radio" name="simetri" value="ayna" checked><span>Ayna</span></label>
+        <label><input type="radio" name="simetri" value="dort"><span>Dört</span></label>
+      </div>
+    </fieldset>
+
+    <div class="aralik">
+      <label for="dolgu">Dolgu</label><output id="dolgu-cikti" for="dolgu"></output>
+      <input id="dolgu" type="range" min="4" max="30" value="14">
+    </div>
+    <div class="aralik">
+      <label for="isik">Işık yönü</label><output id="isik-cikti" for="isik"></output>
+      <input id="isik" type="range" min="0" max="359" value="225">
+    </div>
+    <div class="aralik">
+      <label for="yukseklik">Işık yüksekliği</label><output id="yukseklik-cikti" for="yukseklik"></output>
+      <input id="yukseklik" type="range" min="8" max="80" value="34">
+    </div>
+
+    <div class="eylemler">
+      <button type="button" id="gezdir" aria-pressed="false">Işığı gezdir</button>
+      <button type="button" id="geri" disabled>Geri al</button>
+      <button type="button" id="sil">Söküp temizle</button>
+      <button type="button" id="png" class="ana">PNG indir</button>
+    </div>
+    <p class="ipucu" id="ipucu">Kumaşa sürükleyerek dikiş çiz; bırakınca dolgu dikişler arasında kabarır. Klavyeyle: oklar iğneyi gezdirir (Shift ile hızlı), Boşluk dikişi başlatır ve bitirir, Esc vazgeçer, Z geri alır.</p>
+  </section>
+
+  <p class="sr-only" id="durum" aria-live="polite"></p>
+</body>
+</html>

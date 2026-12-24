@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-45-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-46-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -344,7 +344,12 @@ Buharlı bulutta bir buz çekirdeğini altı kollu bir taneye büyüt: sıcaklı
 Peri bacaları üstünde sıcak hava balonu: yakıcıyla yüksel, katman katman değişen rüzgârla yön bul, hedef haçına in. Dümen yok; yön, doğru irtifayı seçmekten gelir.<br>
 <a href="https://py.execore.cloud/projects/kapadokya/">Canlı</a> · <a href="projects/kapadokya/">Kaynak</a>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/yorgan/"><img src="projects/yorgan/cover.jpg" alt="Yorgan"></a>
+<h3>🪡 Yorgan</h3>
+Yorgancı iğnesiyle atlas kumaşa dikiş deseni çiz; dikişler arasında dolgu kabarsın, ışık kabartmayı göstersin. Göbek, baklava ve dalga desenleri hazır.<br>
+<a href="https://py.execore.cloud/projects/yorgan/">Canlı</a> · <a href="projects/yorgan/">Kaynak</a>
+</td>
 </tr>
 </table>
 
@@ -395,6 +400,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Kar Tanesi](projects/kar-tanesi/) | Reiter'in altıgen hücresel kar otomatı (alıcı hücreler, γ buhar ekleme, α ile yayılma, β sınır), Nakaya diyagramından esinli sıcaklık/nem → (β, γ) eşlemesi, tohumlu bulut yolculuğu ve büyüklüğe göre koşul geçişi, piksel→altıgen hücre haritası, kalınlık ve kabartmayla buz çizimi |
 | [Okey](projects/okey/) | 52 değer + okey sayısıyla durum, en küçük taşı açıkta bırak ya da onu içeren seri/pere sok diye notlu arama, okeyi yalnız boş yere koyan değiş tokuş savı, 12-13-1 pencereli seri denetimi, yedi çift sayımı, bitiren/kapsayan/yalnız taş sırasıyla atış seçimi, aynı çözücüyle oynayan üç rakip, tohumlu dağıtım |
 | [Kapadokya Balonları](projects/kapadokya/) | Sabit basınçlı açık zarfın ısı dengesi (`dT/dt = Q·R·T / P·V·c_p`), Arşimet kaldırması + içerideki hava ve eklenmiş kütleyle ivme, paraşüt valfi debisi, sabah terslenmesi, yedi katmanlı vektörel rüzgâr + vadide yokuş aşağı akıntı + termikler, histerezisli yakıcı pilotu, hayalet uçuşla ulaşılabilir hedef, iki halkalı ve zamana bölünmüş arazi üretimi, örneklemeli peri bacaları ve balonlar, küre kesişimiyle balon gölgesi |
+| [Yorgan](projects/yorgan/) | Dikişlere tam Öklid uzaklık dönüşümü (Felzenszwalb–Huttenlocher, iki geçişli), uzaklıktan parabolik yastık profili (dar şerit az, geniş alan dolgu kalınlığına kadar kabarır), dikiş yanında büzgü gürültüsü, yükseklik alanından normal + Lambert + Blinn–Phong saten parlaklığı + ortam kapatması, Chaikin düzleştirme, ayna/dört simetri, dikişleri 12 bitlik koordinatlarla adres satırına kodlama |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

@@ -1,0 +1,11 @@
+{
+  "title": "Yorgan",
+  "slug": "yorgan",
+  "description": "Yorgancı iğnesiyle atlas kumaşa dikiş deseni çiz; dikişler arasında dolgu kabarsın, ışık kabartmayı göstersin. Göbek, baklava ve dalga desenleri hazır.",
+  "tags": ["yaratıcı kodlama", "desen", "etkileşim", "canvas", "çizim"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#d9b45a",
+  "created": "2026-12-24"
+}
