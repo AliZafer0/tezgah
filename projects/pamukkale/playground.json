@@ -1,0 +1,11 @@
+{
+  "title": "Pamukkale",
+  "slug": "pamukkale",
+  "description": "Kaynaktan çıkan kireçli su yamaçtan iner; hızlandığı kenarlarda kalsit bırakır, setler yükselir, ardında turkuaz havuzlar kalır. Kaynak aç, set ör, kanal kaz; binlerce yılı birkaç dakikada izle.",
+  "tags": ["simülasyon", "akışkan", "jeoloji", "traverten", "canvas"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#3cb6bf",
+  "created": "2026-12-24"
+}

@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-48-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-49-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -365,6 +365,16 @@ Orhun yazısıyla yaz: Türkçe metni Göktürk harflerine çevir, taşa kazınm
 <a href="https://py.execore.cloud/projects/gokturk-yazit/">Canlı</a> · <a href="projects/gokturk-yazit/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/pamukkale/"><img src="projects/pamukkale/cover.jpg" alt="Pamukkale"></a>
+<h3>🏞️ Pamukkale</h3>
+Kireçli su yamaçtan iner, hızlandığı kenarlarda kalsit bırakır; setler yükselir, ardında turkuaz havuzlar kalır. Kaynak aç, set ör, kanal kaz; binlerce yılı dakikalar içinde izle.<br>
+<a href="https://py.execore.cloud/projects/pamukkale/">Canlı</a> · <a href="projects/pamukkale/">Kaynak</a>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
 </table>
 
 ## Atölye
@@ -417,6 +427,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Yorgan](projects/yorgan/) | Dikişlere tam Öklid uzaklık dönüşümü (Felzenszwalb–Huttenlocher, iki geçişli), uzaklıktan parabolik yastık profili (dar şerit az, geniş alan dolgu kalınlığına kadar kabarır), dikiş yanında büzgü gürültüsü, yükseklik alanından normal + Lambert + Blinn–Phong saten parlaklığı + ortam kapatması, Chaikin düzleştirme, ayna/dört simetri, dikişleri 12 bitlik koordinatlarla adres satırına kodlama |
 | [Saat Kulesi](projects/saat-kulesi/) | Sönümlü doğrusal olmayan sarkaç (`φ'' = −g/L·sin φ − ω₀/Q·φ' + τ/I`), yarı örtük Euler ile 1 ms adım, Graham ölü vuruşlu eşapmanın kilit/darbe/düşme durum makinesi, darbe işinden sarkaç torku, durgun sürtünme eşiği, 720 oranlı dişli takımı ve tambur, aradeğerli vuruş zamanlamasıyla günlük sapma ölçümü, dairesel hata, Path2D önbellekli dişli profilleri, WebAudio tik-tak |
 | [Göktürk Yazıtı](projects/gokturk-yazit/) | Hece ünlüsüne göre kalın/ince ünsüz seçen Orhun çevirisi (beş K, bitişik nt/nç/ny/lt/ñ, yazıt usulü a/e düşürme), Noto Sans Old Turkic'in glyf tablosundan çıkarılmış dış hatlar (OFL), sağdan sola satır ve 90° yatırılmış sütun dizgisi, ikili aramayla sığdırma, harf içi uzaklık dönüşümünden V kesitli oluk, gürültüyle kemirilen aşınma, katmanlı gürültüyle granit/kireçtaşı/bazalt, yükseklik alanında ışığa yürüyerek öz gölge, imleçle eğik ışık |
+| [Pamukkale](projects/pamukkale/) | Sanal boru yöntemiyle sığ su akışı (dört yönlü akı, sönüm, açık kenarlar), akıyla taşınan çözünmüş kireç, hızın karesiyle artan çökelme (taşma kenarı büyür, havuz tabanı yavaş: kendiliğinden set ve havuz), derin havuzun dolması, buharlaşma; etekten bakan voksel uzayı çizimi (çift doğrusal yükseklik ve renk, set duvarlarının ayrı boyanması, ova ve pus), güneşin saate göre yolu |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pamukkale</title>
+  <meta name="description" content="Akan kireçli su travertenleri biriktirir: havuzlar zamanla basamak basamak büyür.">
+  <meta name="theme-color" content="#dfe8ea">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" tabindex="0" role="img" aria-label="Yamaçta biriken traverten havuzları: kaynak eklemek ve set örmek için alan" aria-describedby="ipucu"></canvas>
+
+  <header class="bas">
+    <h1>PAMUKKALE</h1>
+    <p>Su akar, kireç kalır.</p>
+  </header>
+
+  <section class="panel" id="panel" aria-label="Kaynak ve yamaç">
+    <dl class="sayac" aria-live="off">
+      <div><dt>Zaman</dt><dd id="yil">0 yıl</dd></div>
+      <div><dt>Traverten</dt><dd id="hacim">0</dd></div>
+      <div><dt>Havuz</dt><dd id="havuz">%0</dd></div>
+    </dl>
+
+    <fieldset>
+      <legend>Araç</legend>
+      <div class="secim secim3">
+        <label><input type="radio" name="arac" value="kaynak" checked><span>Kaynak</span></label>
+        <label><input type="radio" name="arac" value="set"><span>Set ör</span></label>
+        <label><input type="radio" name="arac" value="kaz"><span>Kanal kaz</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bakış</legend>
+      <div class="secim secim3">
+        <label><input type="radio" name="bakis" value="etek" checked><span>Etekten</span></label>
+        <label><input type="radio" name="bakis" value="yan"><span>Yandan</span></label>
+        <label><input type="radio" name="bakis" value="ust"><span>Üstten</span></label>
+      </div>
+    </fieldset>
+
+    <div class="aralik">
+      <label for="debi">Kaynak debisi</label><output id="debi-cikti" for="debi"></output>
+      <input id="debi" type="range" min="0" max="40" value="20">
+    </div>
+    <div class="aralik">
+      <label for="kirec">Kireç doygunluğu</label><output id="kirec-cikti" for="kirec"></output>
+      <input id="kirec" type="range" min="0" max="15" value="10">
+    </div>
+    <div class="aralik">
+      <label for="hiz">Zaman hızı</label><output id="hiz-cikti" for="hiz"></output>
+      <input id="hiz" type="range" min="1" max="5" value="3">
+    </div>
+    <div class="aralik">
+      <label for="saat">Günün saati</label><output id="saat-cikti" for="saat"></output>
+      <input id="saat" type="range" min="7" max="19" step="0.25" value="16">
+    </div>
+
+    <div class="eylemler">
+      <button type="button" id="dur" aria-pressed="false">Duraklat</button>
+      <button type="button" id="ileri">1000 yıl ileri</button>
+      <button type="button" id="yeni">Yeni yamaç</button>
+      <button type="button" id="png" class="ana">PNG indir</button>
+    </div>
+    <p class="ipucu" id="ipucu">Tepeye tıkla, kaynak açılsın; kaynağa yeniden tıklarsan kapanır. Su yamaçtan iner, hızlandığı kenarlarda kireç bırakır; setler yükselir, ardında havuzlar kalır. "Set ör" ile suyu çevir, "Kanal kaz" ile yol aç. Klavye: Boşluk duraklatır, B bakışı değiştirir.</p>
+  </section>
+
+  <p class="sr-only" id="durum" aria-live="polite"></p>
+</body>
+</html>
