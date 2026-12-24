@@ -1,0 +1,12 @@
+{
+  "title": "Göktürk Yazıtı",
+  "slug": "gokturk-yazit",
+  "description": "Orhun yazısıyla yaz: Türkçe metni Göktürk harflerine çevir, taşa kazınmış gibi gölgele. Işığı imleçle tutup yazıtı eğik ışıkta oku.",
+  "tags": ["tipografi", "yazı", "canvas", "kültür", "gölgeleme"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#d8a855",
+  "permissions": ["clipboard-write"],
+  "created": "2026-12-24"
+}

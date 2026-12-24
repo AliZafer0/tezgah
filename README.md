@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-47-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-48-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -358,7 +358,12 @@ Yorgancı iğnesiyle atlas kumaşa dikiş deseni çiz; dikişler arasında dolgu
 Kule saatinin içi: saniye sarkacı, Graham çapa eşapmanı ve dişli takımı. Ağırlık indikçe saat işler; somunla ayar yap, saati kur.<br>
 <a href="https://py.execore.cloud/projects/saat-kulesi/">Canlı</a> · <a href="projects/saat-kulesi/">Kaynak</a>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/gokturk-yazit/"><img src="projects/gokturk-yazit/cover.jpg" alt="Göktürk Yazıtı"></a>
+<h3>🪨 Göktürk Yazıtı</h3>
+Orhun yazısıyla yaz: Türkçe metni Göktürk harflerine çevir, taşa kazınmış gibi gölgele. Işığı imleçle tutup yazıtı eğik ışıkta oku.<br>
+<a href="https://py.execore.cloud/projects/gokturk-yazit/">Canlı</a> · <a href="projects/gokturk-yazit/">Kaynak</a>
+</td>
 </tr>
 </table>
 
@@ -411,6 +416,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Kapadokya Balonları](projects/kapadokya/) | Sabit basınçlı açık zarfın ısı dengesi (`dT/dt = Q·R·T / P·V·c_p`), Arşimet kaldırması + içerideki hava ve eklenmiş kütleyle ivme, paraşüt valfi debisi, sabah terslenmesi, yedi katmanlı vektörel rüzgâr + vadide yokuş aşağı akıntı + termikler, histerezisli yakıcı pilotu, hayalet uçuşla ulaşılabilir hedef, iki halkalı ve zamana bölünmüş arazi üretimi, örneklemeli peri bacaları ve balonlar, küre kesişimiyle balon gölgesi |
 | [Yorgan](projects/yorgan/) | Dikişlere tam Öklid uzaklık dönüşümü (Felzenszwalb–Huttenlocher, iki geçişli), uzaklıktan parabolik yastık profili (dar şerit az, geniş alan dolgu kalınlığına kadar kabarır), dikiş yanında büzgü gürültüsü, yükseklik alanından normal + Lambert + Blinn–Phong saten parlaklığı + ortam kapatması, Chaikin düzleştirme, ayna/dört simetri, dikişleri 12 bitlik koordinatlarla adres satırına kodlama |
 | [Saat Kulesi](projects/saat-kulesi/) | Sönümlü doğrusal olmayan sarkaç (`φ'' = −g/L·sin φ − ω₀/Q·φ' + τ/I`), yarı örtük Euler ile 1 ms adım, Graham ölü vuruşlu eşapmanın kilit/darbe/düşme durum makinesi, darbe işinden sarkaç torku, durgun sürtünme eşiği, 720 oranlı dişli takımı ve tambur, aradeğerli vuruş zamanlamasıyla günlük sapma ölçümü, dairesel hata, Path2D önbellekli dişli profilleri, WebAudio tik-tak |
+| [Göktürk Yazıtı](projects/gokturk-yazit/) | Hece ünlüsüne göre kalın/ince ünsüz seçen Orhun çevirisi (beş K, bitişik nt/nç/ny/lt/ñ, yazıt usulü a/e düşürme), Noto Sans Old Turkic'in glyf tablosundan çıkarılmış dış hatlar (OFL), sağdan sola satır ve 90° yatırılmış sütun dizgisi, ikili aramayla sığdırma, harf içi uzaklık dönüşümünden V kesitli oluk, gürültüyle kemirilen aşınma, katmanlı gürültüyle granit/kireçtaşı/bazalt, yükseklik alanında ışığa yürüyerek öz gölge, imleçle eğik ışık |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

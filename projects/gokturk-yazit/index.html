@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Göktürk Yazıtı</title>
+  <meta name="description" content="Orhun yazısıyla yaz: Türkçe metni Göktürk harflerine çevir, taşa kazınmış gibi gölgele.">
+  <meta name="theme-color" content="#14171a">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sahne" tabindex="0" role="img" aria-label="Taşa kazınmış Göktürk yazıtı" aria-describedby="ipucu"></canvas>
+
+  <header class="bas">
+    <h1>GÖKTÜRK YAZITI</h1>
+    <p lang="otk" dir="rtl" class="otk" aria-hidden="true">𐱅𐰇𐰼𐰜⁚𐰉𐰆𐰑𐰆𐰣</p>
+  </header>
+
+  <section class="panel" id="panel" aria-label="Yazıt">
+    <fieldset>
+      <legend><label for="metin">Metin</label></legend>
+      <textarea id="metin" rows="3" maxlength="400" spellcheck="false" autocomplete="off" aria-describedby="atlanan"></textarea>
+      <div class="ornekler" id="ornekler" aria-label="Örnekler"></div>
+      <p class="not" id="atlanan" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ünlüler</legend>
+      <div class="secim secim2">
+        <label><input type="radio" name="unluler" value="yazit" checked><span>Yazıt usulü</span></label>
+        <label><input type="radio" name="unluler" value="hepsi"><span>Hepsini yaz</span></label>
+      </div>
+      <label class="kutu"><input type="checkbox" id="bitisik" checked> Bitişik harfler (nt, nç, ny, lt)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Taş</legend>
+      <div class="secim secim3" id="taslar"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Satırlar</legend>
+      <div class="secim secim2">
+        <label><input type="radio" name="yon" value="yatay" checked><span>Yatay</span></label>
+        <label><input type="radio" name="yon" value="dikey"><span>Dikey sütun</span></label>
+      </div>
+    </fieldset>
+
+    <div class="aralik">
+      <label for="isik">Işık yönü</label><output id="isik-cikti" for="isik"></output>
+      <input id="isik" type="range" min="0" max="359" value="215">
+    </div>
+    <div class="aralik">
+      <label for="yukseklik">Işık yüksekliği</label><output id="yukseklik-cikti" for="yukseklik"></output>
+      <input id="yukseklik" type="range" min="6" max="75" value="24">
+    </div>
+    <div class="aralik">
+      <label for="asinma">Aşınma</label><output id="asinma-cikti" for="asinma"></output>
+      <input id="asinma" type="range" min="0" max="100" value="25">
+    </div>
+    <label class="kutu"><input type="checkbox" id="fener" checked> Işığı imleçle tut (eğik ışık)</label>
+
+    <div class="eylemler">
+      <button type="button" id="kopyala">Unicode kopyala</button>
+      <button type="button" id="png" class="ana">PNG indir</button>
+    </div>
+
+    <details class="dokum" open>
+      <summary>Harf harf <span class="sag">sağdan sola</span></summary>
+      <p class="otk cikti" id="unicode" lang="otk" dir="rtl"></p>
+      <div class="cipler" id="cipler" dir="rtl"></div>
+    </details>
+
+    <details class="abece">
+      <summary>Abece</summary>
+      <div class="tablo" id="abece"></div>
+    </details>
+
+    <p class="ipucu" id="ipucu">Yaz; harfler taşa kazınsın. İmleci taşın üstünde gezdirince ışık o yandan, kenara yaklaştıkça daha yatık vurur: aşınmış yazıtları epigraflar da böyle okur. Bir harfin üstüne gelince adı görünür. Taşa odaklanınca oklar ışığı çevirir.</p>
+  </section>
+
+  <div class="balon" id="balon" hidden></div>
+  <p class="sr-only" id="durum" aria-live="polite"></p>
+</body>
+</html>
