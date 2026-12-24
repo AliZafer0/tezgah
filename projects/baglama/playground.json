@@ -1,0 +1,12 @@
+{
+  "title": "Bağlama",
+  "slug": "baglama",
+  "description": "Saz sapında perdeye bas, teli tezeneyle çek. Bir oktavda 17 perdelik bağlama düzeni, Hicaz'dan Uşşak'a dizilerin perdeleri, gitarın 12 eşit perdesiyle karşılaştırma ve Karplus–Strong telli çalgı sentezi.",
+  "tags": ["müzik", "web audio", "sentez", "etkileşim", "canvas"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#e9b768",
+  "permissions": ["autoplay"],
+  "created": "2026-12-25"
+}

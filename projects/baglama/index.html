@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bağlama</title>
+  <meta name="description" content="Bağlama sapında perdelere bas, teli tezeneyle çek: bir oktavda 17 perdelik bağlama düzeni ve Karplus–Strong telli çalgı sentezi.">
+  <meta name="theme-color" content="#140d08">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bas">
+    <h1>BAĞLAMA</h1>
+    <p>Perdeye bas, teli çek. Bir oktavda on yedi perde.</p>
+  </header>
+
+  <main>
+    <canvas id="saz" tabindex="0" role="application"
+      aria-label="Bağlama sapı. Sapa dokununca o teldeki perdeye basılır ve tel çalınır; gövdede parmağını teller üstünden geçirince tezene vurulur. Klavyede sol ve sağ ok perde, yukarı ve aşağı ok tel seçer, boşluk çalar, T bütün telleri çalar, Escape susturur."
+      aria-describedby="ipucu"></canvas>
+    <p id="durum" class="durum" aria-live="polite">Sapta bir perdeye dokun.</p>
+  </main>
+
+  <section class="denetim" aria-label="Ayarlar">
+    <div class="kume">
+      <label for="dizi">Dizi</label>
+      <div class="satir">
+        <select id="dizi">
+          <option value="">Yok</option>
+        </select>
+        <button id="dizi-cal" type="button" disabled>Diziyi çal</button>
+      </div>
+      <p id="dizi-not" class="not"></p>
+    </div>
+
+    <div class="kume">
+      <span class="etiket" id="gorunum-etiket">Görünüm</span>
+      <div class="satir" role="group" aria-labelledby="gorunum-etiket">
+        <select id="yazi" aria-label="Perde yazısı">
+          <option value="ad">Nota adı</option>
+          <option value="sent">Sent</option>
+          <option value="koma">Koma</option>
+        </select>
+        <button id="esit" type="button" aria-pressed="false" title="Gitarın 12 eşit perdesini kesik çizgiyle göster">12 eşit perde</button>
+      </div>
+    </div>
+
+    <div class="kume kaydiraclar">
+      <label>Tını süresi <output id="sure-o">4 s</output><input id="sure" type="range" min="1" max="9" step="0.5" value="4"></label>
+      <label>Parlaklık <output id="parlak-o">%60</output><input id="parlak" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+      <label>Tezene yeri <output id="tezene-o">köprüye yakın</output><input id="tezene" type="range" min="0.04" max="0.45" step="0.01" value="0.12"></label>
+      <label>Oda <output id="oda-o">%20</output><input id="oda" type="range" min="0" max="0.6" step="0.05" value="0.2"></label>
+    </div>
+
+    <div class="kume eylemler">
+      <button id="tezene-vur" type="button" title="Klavye: T">Tezene vur</button>
+      <button id="bosalt" type="button" title="Klavye: Escape">Boşa al</button>
+    </div>
+  </section>
+
+  <p id="ipucu" class="ipucu">Sapın başındaki burgulara dokunmak boş teli çalar. Basılı perde, başka bir perdeye basana ya da "Boşa al"a dek kalır; gövdede parmağını tellerin üstünden geçirince basılı perdelerle tezene vurulur. Parmağını sapta kaydırırsan tel yeniden çekilmeden ses değişir.</p>
+</body>
+</html>
