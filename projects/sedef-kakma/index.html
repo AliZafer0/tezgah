@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sedef Kakma</title>
+  <meta name="description" content="Ceviz panoya kakılmış sedef: ince katman girişimiyle bakış açısına göre renk değiştiren parçalar. Panoyu eğ, lambayı taşı, parçanın yansıma tayfını gör.">
+  <meta name="theme-color" content="#0d0907">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bas">
+    <h1>SEDEF KAKMA</h1>
+    <p>Rengi boyadan değil, yarım mikronluk katmanlardan.</p>
+  </header>
+
+  <main>
+    <canvas id="pano" tabindex="0" role="img" aria-label="Ceviz panoya kakılmış sedef deseni. Sürükleyince pano eğilir, Shift ile sürükleyince lamba taşınır. Klavyede oklar panoyu, Shift ve oklar lambayı oynatır." aria-describedby="ipucu"></canvas>
+    <p id="durum" class="durum" aria-live="polite">Panoyu sürükleyerek eğ.</p>
+  </main>
+
+  <section class="denetim" aria-label="Ayarlar">
+    <div class="kume">
+      <label for="desen">Desen</label>
+      <select id="desen"></select>
+      <label for="sedef">Sedef</label>
+      <select id="sedef"></select>
+      <p class="not"><span id="parca-sayi">0</span> sedef parçası; her biri kabuğun başka yerinden.</p>
+    </div>
+    <div class="kume kaydiraclar">
+      <label>Tablet kalınlığı <output id="kalin-o"></output><input id="kalin" type="range" min="300" max="620" step="5"></label>
+      <label>Parçalar arası fark <output id="yayil-o"></output><input id="yayil" type="range" min="0" max="0.8" step="0.02"></label>
+      <label>Parça eğimi <output id="egim-o"></output><input id="egim" type="range" min="0" max="0.8" step="0.02"></label>
+      <div class="eylemler">
+        <button id="isik" type="button" aria-pressed="false" title="Açıkken sürüklemek lambayı taşır (ya da Shift ile sürükle)">Lambayı taşı</button>
+        <button id="telefon" type="button" aria-pressed="false" hidden>Telefonu eğ</button>
+        <button id="sifirla" type="button">Sıfırla</button>
+      </div>
+    </div>
+    <figure class="kume tayf">
+      <figcaption>İmlecin altındaki parçanın yansıma tayfı</figcaption>
+      <canvas id="tayf" width="320" height="96" aria-hidden="true"></canvas>
+      <p id="tayf-bilgi" class="not" aria-live="polite"></p>
+    </figure>
+  </section>
+
+  <p id="ipucu" class="ipucu">Sedefte boya yoktur. Kabuk, yarım mikron kalınlığında aragonit tabletlerinin ince zarlarla üst üste dizilmesinden oluşur. Her sınırda yansıyan ışık dalgaları bazı renklerde güçlenir, bazılarında söner. Bakış açısı değişince yol farkı da değişir, renk kayar. Kakmacı her parçayı kabuğun başka yerinden keser; bu yüzden pano eğildikçe parçalar teker teker parlar.</p>
+</body>
+</html>

@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-51-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-52-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -387,6 +387,10 @@ Saz sapında perdeye bas, teli tezeneyle çek. Bir oktavda 17 perde: Hicaz'dan U
 <a href="https://py.execore.cloud/projects/baglama/">Canlı</a> · <a href="projects/baglama/">Kaynak</a>
 </td>
 <td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/sedef-kakma/"><img src="projects/sedef-kakma/cover.jpg" alt="Sedef Kakma"></a>
+<h3>🐚 Sedef Kakma</h3>
+Ceviz panoya kakılmış sedef, ince katman girişimiyle bakış açısına göre renk değiştirir. Panoyu eğ, lambayı taşı; imlecin altındaki parçanın yansıma tayfı canlı çizilir.<br>
+<a href="https://py.execore.cloud/projects/sedef-kakma/">Canlı</a> · <a href="projects/sedef-kakma/">Kaynak</a>
 </td>
 </tr>
 </table>
@@ -444,6 +448,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Pamukkale](projects/pamukkale/) | Sanal boru yöntemiyle sığ su akışı (dört yönlü akı, sönüm, açık kenarlar), akıyla taşınan çözünmüş kireç, hızın karesiyle artan çökelme (taşma kenarı büyür, havuz tabanı yavaş: kendiliğinden set ve havuz), derin havuzun dolması, buharlaşma; etekten bakan voksel uzayı çizimi (çift doğrusal yükseklik ve renk, set duvarlarının ayrı boyanması, ova ve pus), güneşin saate göre yolu |
 | [Fener](projects/fener/) | OSM seamark etiketlerinden ışık karakteri, grup, periyot ve ayrıntılı ritim (`1+(2)+1+(8)` ayrıştırma; ritim yoksa IALA önerisiyle süre, periyotla çelişen ritimde periyot esas); Natural Earth kıyısının Sutherland–Hodgman kırpması ve bölgeye göre değişen Douglas–Peucker sadeleştirmesi; Mercator gece haritası, ışık başına sabit faz, sektör kamaları ve menzil çemberi, ritmi izleyen ses |
 | [Bağlama](projects/baglama/) | 53 komalık ızgarada bir oktavda 17 perde, `1 − 2^(−sent/1200)` ile perde yeri; Karplus–Strong tel (kayıp süzgeci + kesirli gecikme için tüm-geçiren, T60'tan tur kazancı, tezene yeri tarağı), çift tel korosu ve bam teli, kaydırınca yeniden çekmeden perde değişimi; dizi seslerinin koma sınıfıyla üç telde işaretlenmesi |
+| [Sedef Kakma](projects/sedef-kakma/) | Aragonit–organik çok katmanlısının aktarım matrisiyle yansıtırlığı (s/p ortalaması), CIE 1931 Gauss yaklaşımıyla tayftan sRGB; açılışta hesaplanan açı × kalınlık arama dokusu; parça başına eğim ve kalınlık tablosu, `L·H` ile geliş açısı, iki tonlu oda yansıması; ekrandan panoya ışınla imleç altındaki parçanın tayfı |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

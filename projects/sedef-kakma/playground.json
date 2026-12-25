@@ -1,0 +1,11 @@
+{
+  "title": "Sedef Kakma",
+  "slug": "sedef-kakma",
+  "description": "Ceviz panoya kakılmış sedef, ince katman girişimiyle bakış açısına göre renk değiştirir. Panoyu eğ, lambayı taşı; her parça kabuğun başka yerinden kesildiği için ayrı ayrı parlar. İmlecin altındaki parçanın yansıma tayfı canlı çizilir.",
+  "tags": ["ışık", "fizik", "webgl", "zanaat", "etkileşim"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#bfe3e0",
+  "created": "2026-12-25"
+}
