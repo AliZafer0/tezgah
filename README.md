@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-53-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-54-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -401,6 +401,10 @@ Altınlardan biri sahte: iki kefeli terazide en az tartıyla bul. Kiriş bıçak
 <a href="https://py.execore.cloud/projects/kuyumcu-terazisi/">Canlı</a> · <a href="projects/kuyumcu-terazisi/">Kaynak</a>
 </td>
 <td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/petek/"><img src="projects/petek/cover.jpg" alt="Petek"></a>
+<h3>🐝 Petek</h3>
+Arılar hücreyi yuvarlak örer; balmumu 45 °C'de akınca yüzey gerilimi daireleri altıgene çevirir. Arıları yönet, mumu ısıt ama 62 °C'yi geçirme: mum erir ve damlar.<br>
+<a href="https://py.execore.cloud/projects/petek/">Canlı</a> · <a href="projects/petek/">Kaynak</a>
 </td>
 </tr>
 </table>
@@ -460,6 +464,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Bağlama](projects/baglama/) | 53 komalık ızgarada bir oktavda 17 perde, `1 − 2^(−sent/1200)` ile perde yeri; Karplus–Strong tel (kayıp süzgeci + kesirli gecikme için tüm-geçiren, T60'tan tur kazancı, tezene yeri tarağı), çift tel korosu ve bam teli, kaydırınca yeniden çekmeden perde değişimi; dizi seslerinin koma sınıfıyla üç telde işaretlenmesi |
 | [Sedef Kakma](projects/sedef-kakma/) | Aragonit–organik çok katmanlısının aktarım matrisiyle yansıtırlığı (s/p ortalaması), CIE 1931 Gauss yaklaşımıyla tayftan sRGB; açılışta hesaplanan açı × kalınlık arama dokusu; parça başına eğim ve kalınlık tablosu, `L·H` ile geliş açısı, iki tonlu oda yansıması; ekrandan panoya ışınla imleç altındaki parçanın tayfı |
 | [Kuyumcu Terazisi](projects/kuyumcu-terazisi/) | Mesnet bıçağında kiriş: `I θ̈ = Δm g L cos θ − M g d sin θ − c θ̇`, dayanağa çarpma, kefeler ivmeyle sallanan sarkaç; olasılık kümesini en büyük parçada tutan kurnaz terazi; sınıf sayıları (ağır/hafif/bilinmeyen/gerçek) üstünde not tutan özyinelemeli çözücü, 12/13/39 sınırlarını doğrular |
+| [Petek](projects/petek/) | Kutupsal hücre halkaları (48 yön), komşu duvar düzlemleriyle sınırlanan yarıçap, akışkanlığa bağlı basınç + kutupsal Laplace yüzey gerilimi; kavşak mumunun duvarlara akması, ısı dengesi ve 62 °C erime; kendini düzenleyen arılar (ısıt, serinlet, ör) ya da imleci izleyen küme; altıgenlik ve mum tasarrufu ölçüsü |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

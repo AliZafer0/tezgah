@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Petek</title>
+  <meta name="description" content="Arılar hücreyi yuvarlak örer; balmumu ısınınca yüzey gerilimiyle altıgene döner. Arıları yönlendir, mumu 45 °C'ye ısıt ama 62 °C'yi geçirme: mum erir.">
+  <meta name="theme-color" content="#140c05">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bas">
+    <h1>PETEK</h1>
+    <p>Arı yuvarlak örer; altıgeni sıcak mum kendisi bulur.</p>
+  </header>
+
+  <main>
+    <canvas id="sahne" role="img" aria-label="Çıtadan sarkan petek, hücreler ve arılar" aria-describedby="durum"></canvas>
+    <p id="durum" class="durum" aria-live="polite"></p>
+  </main>
+
+  <aside class="yan" aria-label="Denetimler ve ölçüler">
+    <div class="kip" role="radiogroup" aria-label="Arıları kim yönetsin?">
+      <label><input type="radio" name="kip" value="dogal" checked> Arılar karar versin</label>
+      <label><input type="radio" name="kip" value="elle"> Arıları ben yöneteyim</label>
+    </div>
+    <p class="aciklama" id="kip-aciklama"></p>
+
+    <dl class="olcu">
+      <div><dt>Altıgen hücre</dt><dd id="o-altigen">0</dd></div>
+      <div><dt>Mum tasarrufu</dt><dd id="o-mum">%0</dd></div>
+      <div><dt>Ortalama sıcaklık</dt><dd id="o-sicak">35 °C</dd></div>
+      <div><dt>En sıcak hücre</dt><dd id="o-ensicak">35 °C</dd></div>
+      <div><dt>Eriyen hücre</dt><dd id="o-erimis">0</dd></div>
+      <div><dt>Bal</dt><dd id="o-bal">0 hücre</dd></div>
+    </dl>
+
+    <div class="olcek" aria-hidden="true">
+      <span style="--t:35">35</span><span style="--t:45">45 akar</span><span style="--t:62">62 erir</span>
+    </div>
+
+    <div class="dugmeler">
+      <label class="anahtar"><input type="checkbox" id="isi-katmani"> Isı haritası <kbd>H</kbd></label>
+      <label class="anahtar"><input type="checkbox" id="hizli"> 3× hız</label>
+      <button type="button" id="dur" aria-pressed="false">Duraklat <kbd>Boşluk</kbd></button>
+      <button type="button" id="yeni">Yeni petek <kbd>R</kbd></button>
+    </div>
+
+    <details class="bilgi">
+      <summary>Neden altıgen?</summary>
+      <p>İşçi arılar hücreyi ağızlarıyla, kendi gövdelerini kalıp gibi kullanarak <b>yuvarlak</b> örer. Yeni örülmüş peteğin kesitinde hücreler daireye yakındır; üç dairenin buluştuğu kavşaklarda kalın mum birikir.</p>
+      <p>Arılar uçuş kaslarını titreterek peteği ısıtır. Karihaloo ve arkadaşları (2013) balmumunun yaklaşık 45 °C'de akan bir sıvı gibi davrandığını, bu sıcaklıkta yüzey geriliminin kavşaklardaki mumu duvarlara çektiğini ve daireleri <b>köşeleri yuvarlak altıgenlere</b> çevirdiğini gösterdi. İki eşit basınçlı hücre arasındaki duvar düz durur: altıgen kendiliğinden çıkar.</p>
+      <p>Altıgen ızgara, düzlemi eşit alanlı hücrelere en kısa toplam duvarla bölen biçimdir (Hales, 1999). Aynı balı daha az mumla tutar; burada yuvarlak örülmüş aynı peteğe göre duvar ve kavşaklarda kalan mumun ne kadar azaldığı ölçülür.</p>
+      <p>Konu tartışmalı: başka araştırmacılar (Bauer ve Bienefeld, 2013) altıgeni arıların doğrudan biçimlendirdiğini savunur. Bu simülasyon akış açıklamasını canlandırır.</p>
+      <p>Balmumu 62–64 °C'de erir. Arılar peteği kendiliğinden 35 °C dolayında tutar, yapım sırasında ısıtır, aşırı ısınınca kanatlarıyla serinletir. Elle yönetirken arıları tek bir yerde fazla tutarsan mum erir ve damlar.</p>
+    </details>
+  </aside>
+
+  <p class="ipucu" id="ipucu"></p>
+</body>
+</html>

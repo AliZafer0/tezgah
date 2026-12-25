@@ -1,0 +1,11 @@
+{
+  "title": "Petek",
+  "slug": "petek",
+  "description": "Arılar hücreyi yuvarlak örer; balmumu 45 °C'de akınca yüzey gerilimi daireleri altıgene çevirir. Arıları yönet, mumu ısıt ama 62 °C'yi geçirme: mum erir ve damlar. Altıgenlik ve mum tasarrufu ölçülür.",
+  "tags": ["doğa", "fizik", "simülasyon", "arı", "oyun"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#eebe58",
+  "created": "2026-12-25"
+}
