@@ -1,0 +1,11 @@
+{
+  "title": "Kuyumcu Terazisi",
+  "slug": "kuyumcu-terazisi",
+  "description": "İki kefeli kuyumcu terazisinde en az tartıyla sahte altını bul. Kiriş bıçak üstünde gerçek denge fiziğiyle sallanır; kurnaz terazi sahteyi son ana kadar seçmez, şansla değil doğru yolla kazanılır. Çözücü işe yarayan tartıyı önerir.",
+  "tags": ["oyun", "bulmaca", "fizik", "mantık", "zanaat"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#f2c45a",
+  "created": "2026-12-25"
+}

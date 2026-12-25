@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kuyumcu Terazisi</title>
+  <meta name="description" content="İki kefeli kuyumcu terazisinde en az tartıyla sahte altını bul. Kiriş gerçek denge fiziğiyle sallanır; kurnaz terazi sahteyi son ana kadar seçmez, şansla değil ancak doğru yolla kazanılır.">
+  <meta name="theme-color" content="#120d0a">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bas">
+    <h1>KUYUMCU TERAZİSİ</h1>
+    <p>Altınlardan biri sahte. Terazi yalan söylemez, ama her şeyi de söylemez.</p>
+  </header>
+
+  <main>
+    <canvas id="sahne" role="img" aria-label="İki kefeli kuyumcu terazisi" aria-describedby="durum"></canvas>
+    <p id="durum" class="durum" aria-live="polite"></p>
+  </main>
+
+  <section class="tezgah" aria-label="Altınlar ve kefeler">
+    <div class="bolge" data-yer="sol">
+      <h2 id="sol-baslik">Sol kefe <span class="sayi" data-sayi="sol"></span></h2>
+      <div class="altinlar" data-liste="sol" role="group" aria-labelledby="sol-baslik"></div>
+    </div>
+    <div class="bolge masa" data-yer="masa">
+      <h2 id="masa-baslik">Masa <span class="sayi" data-sayi="masa"></span></h2>
+      <div class="altinlar" data-liste="masa" role="group" aria-labelledby="masa-baslik"></div>
+    </div>
+    <div class="bolge" data-yer="sag">
+      <h2 id="sag-baslik">Sağ kefe <span class="sayi" data-sayi="sag"></span></h2>
+      <div class="altinlar" data-liste="sag" role="group" aria-labelledby="sag-baslik"></div>
+    </div>
+    <div class="eylemler" role="toolbar" aria-label="İşlemler">
+      <button type="button" data-tasi="sol" title="Seçili altınları sol kefeye koy (A)">← Sola</button>
+      <button type="button" data-tasi="masa" title="Seçili altınları masaya al (S)">Masaya</button>
+      <button type="button" data-tasi="sag" title="Seçili altınları sağ kefeye koy (D)">Sağa →</button>
+      <span class="ara"></span>
+      <button type="button" id="tart" class="ana" title="Kilidi aç ve tart (T ya da Enter)">Tart</button>
+      <button type="button" id="isaret" title="Seçili altınlara not düş: gerçek, ağır olabilir, hafif olabilir (M)">İşaret</button>
+      <button type="button" id="ipucu" title="Kalan tartılarla her durumda sonuca götüren bir tartı öner">İpucu</button>
+      <button type="button" id="goster" title="Sahte olduğunu düşündüğün altını seç">Sahteyi göster</button>
+    </div>
+    <div class="secim" id="yon-sec" hidden>
+      <span id="yon-soru"></span>
+      <button type="button" data-yon="1">Ağır</button>
+      <button type="button" data-yon="-1">Hafif</button>
+      <button type="button" data-yon="0">Vazgeç</button>
+    </div>
+  </section>
+
+  <section class="yan" aria-label="Oyun">
+    <div class="kume">
+      <label for="seviye">Seviye</label>
+      <select id="seviye"></select>
+      <p class="not" id="seviye-not"></p>
+    </div>
+    <div class="kume">
+      <label for="kip">Terazi</label>
+      <select id="kip">
+        <option value="kurnaz">Kurnaz: sahteyi son ana kadar seçmez</option>
+        <option value="durust">Dürüst: sahte baştan bellidir</option>
+      </select>
+      <p class="not" id="olasilik"></p>
+      <div class="eylemler"><button type="button" id="yeni">Yeni oyun</button></div>
+    </div>
+    <div class="kume defter">
+      <label id="defter-baslik">Tartı defteri</label>
+      <ol id="defter" aria-labelledby="defter-baslik"></ol>
+    </div>
+  </section>
+
+  <p class="ipucu">
+    Altına dokunup seç, sonra <b>Sola</b>, <b>Sağa</b> ya da <b>Masaya</b>; ya da sürükleyip bırak.
+    <b>Tart</b> kirişin kilidini açar, kiriş bıçak üstünde sallanıp durur. Sahte altın bir Cumhuriyet altınından
+    0,35 gram ağır ya da hafiftir; kefedeki altın sayıları eşit değilse terazi yalnız çok olan tarafı gösterir.
+    Kurnaz terazi sahteyi baştan seçmez: her tartıda en çok olasılığı açık bırakan sonucu verir. Bu yüzden şans yok;
+    her sonuçta sana yetecek bir tartı bulman gerek. Klavye: oklarla altınlar arasında gez, <kbd>Boşluk</kbd> seç,
+    <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> taşı, <kbd>T</kbd> tart, <kbd>M</kbd> işaret.
+  </p>
+</body>
+</html>
