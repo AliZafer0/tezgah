@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Çömlek</title>
+  <meta name="description" content="Avanos çarkında kil: dönen topağı ortala, aç, duvarı çekip biçimlendir; kurut, sırla ve fırına ver. Fazla su çökertir, kuru el yırtar, hızlı çark yayvan ağzı savurur.">
+  <meta name="theme-color" content="#1b120d">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-asama="cark">
+  <header class="bas">
+    <h1>ÇÖMLEK</h1>
+    <p>Kızılırmak'ın kızıl kili, ayakla dönen çark, avuçta biçim.</p>
+  </header>
+
+  <main>
+    <div class="sahne-kap">
+      <canvas id="sahne" tabindex="0" role="img" aria-label="Çömlek çarkı ve üstündeki kil" aria-describedby="durum"></canvas>
+      <canvas id="el" aria-hidden="true"></canvas>
+      <p id="yok" class="yok" hidden>Bu tarayıcı WebGL2 desteklemiyor; çark çizilemiyor.</p>
+    </div>
+    <p id="durum" class="durum" aria-live="polite"></p>
+  </main>
+
+  <aside class="yan" aria-label="Denetimler">
+    <ol class="adimlar" aria-label="Aşamalar">
+      <li data-a="cark">Çark</li>
+      <li data-a="kuruyor">Kurut</li>
+      <li data-a="sir">Sır</li>
+      <li data-a="firin">Fırın</li>
+    </ol>
+
+    <section class="bolum" data-bolum="cark" aria-label="Çark">
+      <div class="araclar" role="radiogroup" aria-label="El">
+        <label><input type="radio" name="arac" value="dis" checked><span><b>Dış el</b> sık, ortala, daralt</span><kbd>1</kbd></label>
+        <label><input type="radio" name="arac" value="ic"><span><b>İç el</b> ortadan aç, genişlet</span><kbd>2</kbd></label>
+        <label><input type="radio" name="arac" value="cek"><span><b>Çek</b> duvarı incelt, yükselt</span><kbd>3</kbd></label>
+        <label><input type="radio" name="arac" value="igne"><span><b>İğne</b> ağzı düz kes</span><kbd>4</kbd></label>
+      </div>
+      <label class="pedal">
+        <span>Ayak pedalı <output id="rpm-yaz">0 devir/dk</output></span>
+        <input type="range" id="pedal" min="0" max="240" step="5" value="0" aria-describedby="pedal-not">
+        <small id="pedal-not">Ortalarken hızlı, yayvan biçimde yavaş. <kbd>+</kbd> <kbd>−</kbd> <kbd>Boşluk</kbd></small>
+      </label>
+      <div class="dugmeler">
+        <button type="button" id="su">Su ver <kbd>S</kbd></button>
+        <button type="button" id="topla">Yeniden topla</button>
+      </div>
+      <dl class="olcu">
+        <div><dt>Nem</dt><dd><span id="o-nem">%55</span><i class="cubuk"><b id="c-nem"></b></i></dd></div>
+        <div><dt>Duvar yükü</dt><dd><span id="o-yuk">%0</span><i class="cubuk"><b id="c-yuk"></b></i></dd></div>
+        <div><dt>Merkezden kaçık</dt><dd id="o-merkez">10 mm</dd></div>
+        <div><dt>Biçim</dt><dd id="o-form">Topak</dd></div>
+        <div><dt>Yükseklik</dt><dd id="o-yuks">7 cm</dd></div>
+        <div><dt>En geniş çap</dt><dd id="o-cap">11 cm</dd></div>
+        <div><dt>Et kalınlığı</dt><dd id="o-et">–</dd></div>
+        <div><dt>Dip</dt><dd id="o-dip">–</dd></div>
+      </dl>
+      <button type="button" class="ileri" id="carktan-al">Tel ile kes, çarktan al →</button>
+    </section>
+
+    <section class="bolum" data-bolum="kuruyor" aria-label="Kurutma">
+      <p class="aciklama">Yaş parça önce deri sertliğine, sonra kemik kuruya iner. Kururken %5 çeker; ince yerler kalınlardan önce kurur.</p>
+      <div class="dugmeler dikey">
+        <button type="button" id="kurut-yavas"><b>Naylon altında yavaş</b> iki gün, eşit kurur</button>
+        <button type="button" id="kurut-hizli"><b>Güneşte hızlı</b> yarım gün, ağız önce kurur</button>
+        <button type="button" id="kurutmadan">Beklemeden fırına ver</button>
+      </div>
+      <dl class="olcu tek">
+        <div><dt>Nem</dt><dd><span id="o-nem2">%55</span><i class="cubuk"><b id="c-nem2"></b></i></dd></div>
+      </dl>
+    </section>
+
+    <section class="bolum" data-bolum="sir" aria-label="Sır">
+      <p class="aciklama">Parça tornette yavaşça döner. Sırı seç, parçanın üstünde sürükleyerek bant bant sür. Sır fırından önce tebeşir gibi soluk görünür.</p>
+      <div class="sirlar" role="radiogroup" aria-label="Sır" id="sirlar"></div>
+      <label class="anahtar"><input type="checkbox" id="ic-yuz"> İç yüze sür</label>
+      <div class="dugmeler">
+        <button type="button" id="daldir">Daldır <kbd>D</kbd></button>
+        <button type="button" id="sir-sil">Sırı sil</button>
+      </div>
+      <button type="button" class="ileri" id="firina">Fırına ver →</button>
+    </section>
+
+    <section class="bolum" data-bolum="firin" aria-label="Fırın">
+      <p class="sicaklik"><output id="o-T">20</output> °C</p>
+      <canvas id="egri" width="280" height="90" aria-hidden="true"></canvas>
+      <ol class="olaylar" id="olaylar" aria-live="polite"></ol>
+    </section>
+
+    <section class="bolum" data-bolum="bitti" aria-label="Karne">
+      <h2 id="k-baslik">Çömlek</h2>
+      <dl class="olcu" id="karne"></dl>
+      <ul class="notlar" id="k-notlar"></ul>
+      <button type="button" class="ileri" id="yeni-kil">Yeni kil al</button>
+    </section>
+
+    <details class="bilgi">
+      <summary>Çarkta neler oluyor?</summary>
+      <p><b>Ortalama.</b> Çarka atılan topak eksende değildir, her turda sallanır. Islak elle, çark hızlıyken dıştan bastırınca kil eksene oturur. Ortalanmamış kilden çekilen duvar eğri yükselir, ağzı dalgalanır.</p>
+      <p><b>Açma ve çekme.</b> Başparmaklar ortadan dibe iner, dipte bir parmak kalınlık bırakılır. Çekerken iki parmak duvarı sıkar; incelen kil yukarı kaçar, parça yükselir. Hacim korunur: çömlekçi kil eklemez, yalnız yerini değiştirir.</p>
+      <p><b>Su.</b> Su kili kaydırır. Az su olursa el yapışır, kil yırtılır; çok su olursa kil çamura döner ve kendi ağırlığını taşıyamaz.</p>
+      <p><b>Çökme.</b> Her yükseklikte duvar üstündeki kilin ağırlığını taşır. Dışa açılan duvarda ağırlık kaldıraçla büyür; hızlı dönen çarkta merkezkaç kuvveti ağzı dışa savurur. Bu yüzden tabak ve kâse yavaş çarkta çekilir.</p>
+      <p><b>Kurutma ve fırın.</b> Kil kururken ve pişerken toplam %10 kadar çeker. İçinde su kalan parça 100 °C'de buharla patlar. 573 °C'de kuvars kristali birden genleşir. 900 °C'de kil taşa döner; 1000 °C dolayında sır erir ve cama dönüşür.</p>
+      <p>Avanos'ta Kızılırmak'ın demirli kızıl kili binlerce yıldır ayakla döndürülen çarkta çekilir. Pişince kiremit kızılı olur.</p>
+    </details>
+  </aside>
+
+  <p class="ipucu" id="ipucu"></p>
+</body>
+</html>

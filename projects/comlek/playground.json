@@ -1,0 +1,11 @@
+{
+  "title": "Çömlek",
+  "slug": "comlek",
+  "description": "Avanos çarkında kızıl kil: sallanan topağı ortala, ortadan aç, duvarı çekip biçimlendir; kurut, sırla, fırına ver. Az su yırtar, çok su çökertir, hızlı çark yayvan ağzı savurur, yaş parça fırında patlar.",
+  "tags": ["3b", "fizik", "simülasyon", "webgl2", "zanaat"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#c7663c",
+  "created": "2026-12-25"
+}
