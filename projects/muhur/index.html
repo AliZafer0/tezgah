@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mühür</title>
+  <meta name="description" content="Baş harflerinden mühür kazı, kırmızı mumu zarfa damlat, doğru anda bastır: mum harflere dolar, kenarda kabarır. Erken basan taşırır, geç basan çatlatır, erken kaldıran yapıştırır.">
+  <meta name="theme-color" content="#1d1410">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-asama="tasarim">
+  <header class="bas">
+    <h1>MÜHÜR</h1>
+    <p>Baş harfler pirince ters kazınır, kırmızı mumda düz kabarır.</p>
+  </header>
+
+  <main>
+    <div class="masa">
+      <canvas id="kagit" tabindex="0" role="img" aria-label="Zarfın arkası ve mühür mumu" aria-describedby="durum"></canvas>
+    </div>
+    <p id="durum" class="durum" aria-live="polite"></p>
+    <dl class="olcer" aria-label="Ölçüler">
+      <div><dt>Mum ısısı</dt><dd><output id="o-isi">22 °C</output><i class="serit" aria-hidden="true"><b id="c-isi"></b></i></dd></div>
+      <div><dt>Mum</dt><dd><output id="o-mum">0,00 g</output><i class="serit hedef" aria-hidden="true"><b id="c-mum"></b></i></dd></div>
+      <div><dt>Mühür</dt><dd><output id="o-muhur">yukarıda</output></dd></div>
+    </dl>
+  </main>
+
+  <aside class="yan" aria-label="Denetimler">
+    <ol class="adimlar" aria-label="Aşamalar">
+      <li data-a="tasarim">Kazı</li>
+      <li data-a="mum">Mum</li>
+      <li data-a="bas">Bas</li>
+      <li data-a="karne">Karne</li>
+    </ol>
+
+    <section class="bolum" data-bolum="tasarim" aria-label="Mühür tasarımı">
+      <label class="alan">Baş harfler
+        <input id="harfler" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="3" value="AZK" aria-describedby="harf-not">
+      </label>
+      <p class="not" id="harf-not">Bir, iki ya da üç harf. Klasik düzende üçüncü harf soyadınındır ve ortada büyük durur.</p>
+      <fieldset class="secim"><legend>Düzen</legend><div id="duzenler" class="radyolar"></div></fieldset>
+      <fieldset class="secim"><legend>Çerçeve</legend><div id="cerceveler" class="radyolar"></div></fieldset>
+      <label class="alan">Kenar yazısı <span class="not">(isteğe bağlı)</span>
+        <input id="kenar" type="text" autocomplete="off" spellcheck="false" maxlength="18" placeholder="örneğin İSTANBUL 2026">
+      </label>
+      <div class="yuzler">
+        <figure><canvas id="yuz" width="260" height="260" aria-label="Pirinç mühürün yüzü, ters kazınmış"></canvas><figcaption>Mühür yüzü (ters)</figcaption></figure>
+        <figure><canvas id="iz" width="260" height="260" aria-label="Mumda bırakacağı iz"></canvas><figcaption>Mumdaki iz</figcaption></figure>
+      </div>
+      <fieldset class="secim"><legend>Mum</legend><div id="renkler" class="radyolar"></div></fieldset>
+      <button type="button" class="ileri" id="git-mum">Mumu erit →</button>
+    </section>
+
+    <section class="bolum" data-bolum="mum" aria-label="Mum damlatma">
+      <p class="aciklama">Mum çubuğunu alevde tut: kâğıda basılı tuttuğun yerde uç erir ve damlar. Mühürün oturacağı yere küçük daireler çizerek bir gölet yap. 26 mm'lik mühür için 0,7–1,3 g yeter.</p>
+      <p class="aciklama"><kbd>Boşluk</kbd> basılı: damlat · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>: çubuğu taşı</p>
+      <p class="uyari" id="alev-uyari" hidden>Çubuk alev aldı! Bırakıp söndür; is mumun içine karışıyor.</p>
+      <div class="dugmeler">
+        <button type="button" id="mum-sil">Kâğıdı değiştir</button>
+      </div>
+      <button type="button" class="ileri" id="git-bas" disabled>Mühürü al →</button>
+    </section>
+
+    <section class="bolum" data-bolum="bas" aria-label="Mühür basma">
+      <p class="aciklama">Mum ıslak parlaklığını kaybedip saten görünmeye başlayınca mühürü göletin ortasına bastır ve <b>basılı tut</b>. Pirinç mumun ısısını çeker. Mum tutunca bırak, mühür kalkar.</p>
+      <p class="aciklama"><kbd>Boşluk</kbd> basılı: bastır · ok tuşları: nişan</p>
+      <label class="anahtar"><input type="checkbox" id="yag" checked> Mühürü yağla <span class="not">(yapışmayı azaltır)</span></label>
+      <button type="button" id="geri-mum">← Biraz daha mum</button>
+    </section>
+
+    <section class="bolum" data-bolum="karne" aria-label="Karne">
+      <p class="puan"><output id="k-puan">0</output><span>/100</span></p>
+      <h2 id="k-unvan">Mühür</h2>
+      <dl class="olcu" id="karne"></dl>
+      <ul class="notlar" id="k-notlar"></ul>
+      <div class="dugmeler">
+        <button type="button" id="indir">Resmini indir</button>
+        <button type="button" id="tasarima">Mühürü değiştir</button>
+      </div>
+      <button type="button" class="ileri" id="yeni-zarf">Yeni zarf</button>
+    </section>
+
+    <label class="anahtar"><input type="checkbox" id="isi-haritasi"> Isı haritası</label>
+
+    <details class="bilgi">
+      <summary>Mumda neler oluyor?</summary>
+      <p><b>Ters kazıma.</b> Mühürün yüzüne harfler aynalı ve oyuk kazınır. Mum oyuklara dolar; kalkınca harfler mumda düz okunur ve kabarık durur. Oyuklar V kesimlidir, bu yüzden harflerin yanları ışığı yakalar.</p>
+      <p><b>Sıcaklık.</b> Mühür mumu 50 °C dolayında yumuşar, 100 °C'de akar. Çubuktan 100 °C'nin üstünde damlar, ince kenar kalın ortadan önce donar. Pirinç mühür değdiği yerden ısı çeker.</p>
+      <p><b>Doğru an.</b> Çok sıcak mum mühürün altından fışkırır, ince bir pul kalır. Fazla bekleyen mumun harflere dolacak akışkanlığı kalmaz; katılaşmış muma bastırmak onu çatlatır. Mum hâlâ akarken kaldırılan mühür yüzeyi koparır; bu yüzden mühür yağlanır ya da nemlendirilir.</p>
+      <p><b>Kabarma.</b> Mühür inerken altındaki fazla mum kenara itilir. Akışkan mum uzağa yayılır; soğumaya başlamış mum mühürün dibinde kabarık bir sırt yapar. Güzel bir mühürde iz, kabarık bir kenarla çevrilidir.</p>
+      <p><b>Is.</b> Çubuk alevde fazla kalırsa tutuşur ve mumun içine kurum karışır. Ustalar çubuğu alevin üstünde döndürür, uzun süre tutmaz.</p>
+      <p>Avrupa’da siyah mum yas mektuplarında kullanılırdı; kırmızı mum resmî yazışmanın rengiydi.</p>
+    </details>
+  </aside>
+
+  <p class="ipucu" id="ipucu"></p>
+</body>
+</html>

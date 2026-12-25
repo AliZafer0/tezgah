@@ -1,0 +1,11 @@
+{
+  "title": "Mühür",
+  "slug": "muhur",
+  "description": "Baş harflerinden pirince ters kazınmış bir mühür: kırmızı mumu zarfa damlat, saten parlaklığı yakala ve bastır. Mum harflere dolar, kenarda kabarır; erken basan taşırır, geç basan çatlatır, erken kaldıran yapıştırır.",
+  "tags": ["fizik", "simülasyon", "tipografi", "canvas", "zanaat"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#b0181e",
+  "created": "2026-12-25"
+}
