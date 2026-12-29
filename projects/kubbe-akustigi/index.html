@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kubbe Akustiği</title>
+  <meta name="description" content="Büyük bir kubbenin yankısı: el çırp ya da konuş, oda yanıtıyla evrişimli yankıyı duy. Işın izleme, yankı süresi, netlik ve kubbenin odakladığı yansımalar.">
+  <meta name="theme-color" content="#14110c">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="ust">
+    <h1>KUBBE AKUSTİĞİ</h1>
+    <p>Taş kubbenin altında bir ses: ne kadar sürer, nereye toplanır, söz anlaşılır mı?</p>
+  </header>
+
+  <main class="duzen">
+    <section class="sahne" aria-label="Kubbenin kesiti">
+      <div class="tuval-kap">
+        <canvas id="kesit" role="img" aria-label="Kubbenin kesiti, kaynak ve dinleyici" aria-describedby="kesit-not"></canvas>
+        <div class="ilerleme" id="ilerleme" hidden><i></i><span>Işınlar izleniyor…</span></div>
+      </div>
+      <p class="not" id="kesit-not">Kesit: döşeme, kasnak (silindir duvar) ve kubbe. Turuncu nokta kaynak, turkuaz nokta dinleyici; sürükle ya da seçip ok tuşlarıyla taşı.</p>
+      <div class="konum" role="group" aria-label="Konumlar">
+        <button type="button" class="isaret-dugme" id="sec-kaynak" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"><i class="nokta kaynak"></i>Kaynak <output id="o-kaynak">–</output></button>
+        <button type="button" class="isaret-dugme" id="sec-dinleyici" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"><i class="nokta dinleyici"></i>Dinleyici <output id="o-dinleyici">–</output></button>
+        <button type="button" id="isinlar">Işınları göster</button>
+      </div>
+
+      <div class="sesler" role="group" aria-label="Sesler">
+        <button type="button" data-ses="alkis" aria-keyshortcuts="Space">El çırp</button>
+        <button type="button" data-ses="tik">Tık</button>
+        <button type="button" data-ses="insan">Ses: “Huuu… aaa”</button>
+        <button type="button" data-ses="ezgi">Ezgi</button>
+        <button type="button" data-ses="darbuka">Darbuka</button>
+        <label class="dosya">Kendi sesin…<input type="file" id="dosya" accept="audio/*"></label>
+        <button type="button" id="mik" aria-pressed="false">Mikrofon</button>
+      </div>
+      <div class="dinle" role="radiogroup" aria-label="Nasıl dinlensin">
+        <label><input type="radio" name="dinle" value="oda" checked> Kubbenin altında</label>
+        <label><input type="radio" name="dinle" value="kuru"> Kuru (yankısız)</label>
+      </div>
+      <p class="not" id="mik-not">Mikrofonda kulaklık tak; hoparlörden çıkan yankı mikrofona dönerse çınlar.</p>
+    </section>
+
+    <aside class="panel" aria-label="Yapı ve malzeme">
+      <fieldset class="hazir">
+        <legend>Hazır yapılar</legend>
+        <button type="button" data-hazir="bos">Boş taş kubbe</button>
+        <button type="button" data-hazir="cemaat">Halı ve cemaat</button>
+        <button type="button" data-hazir="kucuk">Küçük basık kubbe</button>
+        <button type="button" data-hazir="kasnaksiz">Kasnaksız yarım küre</button>
+      </fieldset>
+      <fieldset>
+        <legend>Boyut</legend>
+        <label class="kaydir">Kubbe çapı <output id="o-cap"></output><input type="range" id="cap" min="8" max="40" step="1"></label>
+        <label class="kaydir">Kasnak yüksekliği <output id="o-kasnak"></output><input type="range" id="kasnak" min="0" max="20" step="0.5"></label>
+        <label class="kaydir">Kubbe yüksekliği <output id="o-basiklik"></output><input type="range" id="basiklik" min="0.35" max="1" step="0.05"></label>
+        <label class="kaydir">Kasnakta pencere <output id="o-pencere"></output><input type="range" id="pencere" min="0" max="0.4" step="0.05"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Malzeme</legend>
+        <label class="secim">Duvar ve kubbe
+          <select id="duvar"><option value="tas">Kesme taş</option><option value="siva">Kireç sıva</option><option value="ahsap">Ahşap kaplama</option></select>
+        </label>
+        <label class="secim">Döşeme
+          <select id="zemin"><option value="mermer">Mermer</option><option value="hali">Kalın halı</option><option value="doseme">Ahşap döşeme</option></select>
+        </label>
+        <label class="kaydir">İnsanlar <output id="o-kisi"></output><input type="range" id="kisi" min="0" max="2000" step="20"></label>
+      </fieldset>
+    </aside>
+
+    <section class="sonuc" aria-label="Ölçümler">
+      <div class="olcum" aria-live="polite">
+        <div><span>Yankı süresi</span><b id="m-rt">–</b><small id="m-rt-not"></small></div>
+        <div><span>Erken sönüm</span><b id="m-edt">–</b><small>ilk 10 dB’den</small></div>
+        <div><span>Söz netliği (C50)</span><b id="m-c50">–</b><small id="m-c50-not"></small></div>
+        <div><span>Müzik netliği (C80)</span><b id="m-c80">–</b><small id="m-c80-not"></small></div>
+        <div><span>Anlaşılırlık (D50)</span><b id="m-d50">–</b><small>ilk 50 ms’nin payı</small></div>
+        <div><span>Hacim</span><b id="m-hacim">–</b><small id="m-alan"></small></div>
+        <div class="genis"><span>Yankılar (eko)</span><b id="m-yanki">–</b><small id="m-yanki-not"></small></div>
+      </div>
+      <figure class="grafik">
+        <figcaption>Dinleyiciye varan ses <span class="pencere" role="radiogroup" aria-label="Zaman aralığı"><label><input type="radio" name="pencere" value="1" checked> 1 s</label><label><input type="radio" name="pencere" value="tum"> tümü</label></span></figcaption>
+        <canvas id="ekogram" role="img" aria-label="Ekogram: dinleyiciye ulaşan yansımaların zamana göre düzeyi ve sönüm eğrisi"></canvas>
+      </figure>
+      <figure class="grafik kucuk">
+        <figcaption><span>Bantlara göre yankı süresi (s)</span><span><i class="cerceve"></i> Sabine <i class="dolu"></i> ışınlar</span></figcaption>
+        <canvas id="rt" role="img" aria-label="Oktav bantlarına göre yankı süresi"></canvas>
+      </figure>
+    </section>
+  </main>
+  <p class="durum" id="durum" role="status" aria-live="polite"></p>
+</body>
+</html>

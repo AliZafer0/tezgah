@@ -1,0 +1,11 @@
+{
+  "title": "Kubbe Akustiği",
+  "slug": "kubbe-akustigi",
+  "description": "Taş kubbenin altında el çırp, konuş ya da kendi sesini yükle: ışın izlemeyle bulunan oda yanıtı sesi gerçek zamanlı yankılandırır. Yankı süresi, söz netliği ve kubbenin odakladığı yankılar.",
+  "tags": ["akustik", "ses", "web audio", "ışın izleme", "mimari", "fizik", "canvas"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#ffb347",
+  "created": "2026-12-29"
+}
