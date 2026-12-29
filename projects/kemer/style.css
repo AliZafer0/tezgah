@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+  --zemin: #151a24;
+  --panel: #1d2431;
+  --cizgi: #344056;
+  --yazi: #eef0f4;
+  --soluk: #a9b2c2;
+  --vurgu: #f0a35e;
+  --iyi: #8fd6a8;
+  --kotu: #ff8a8a;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--yazi); min-height: 100vh; }
+.ust { padding: 18px 24px 6px; }
+.ust h1 { margin: 0; font-size: 22px; letter-spacing: 0.4em; color: var(--vurgu); }
+.ust p { margin: 4px 0 0; color: var(--soluk); max-width: 70ch; }
+.duzen { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; padding: 12px 24px 24px; align-items: start; }
+.sahne { min-width: 0; }
+#tuval { width: 100%; aspect-ratio: 16 / 10; display: block; border-radius: 12px; cursor: pointer; touch-action: manipulation; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+button { font: inherit; font-size: 14px; color: var(--yazi); background: var(--panel); border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--soluk); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.vurgu { background: #5a3a1d; border-color: var(--vurgu); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.not { color: var(--soluk); font-size: 13px; margin: 6px 0; }
+.not.kucuk { font-size: 12px; }
+kbd { font: 12px ui-monospace, monospace; background: #2a3344; border: 1px solid var(--cizgi); border-radius: 4px; padding: 1px 5px; }
+.panel { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 12px; padding: 14px; display: grid; gap: 16px; }
+.durum { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; background: #252e3e; border-left: 4px solid var(--soluk); }
+.durum b { font-size: 17px; }
+.durum span { color: var(--soluk); font-size: 13px; }
+.durum.ayakta { border-left-color: var(--iyi); }
+.durum.yikildi { border-left-color: var(--kotu); }
+.olcum h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soluk); margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
+.anahtar { text-transform: none; letter-spacing: 0; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; color: var(--yazi); cursor: pointer; }
+.olcum p { margin: 0 0 8px; font-size: 14px; }
+.olcum p.iyi { color: var(--iyi); }
+.olcum p.kotu { color: var(--kotu); }
+dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+dl div { background: #252e3e; border-radius: 8px; padding: 6px 9px; }
+dt { font-size: 12px; color: var(--soluk); }
+dd { margin: 2px 0 0; font-size: 16px; font-variant-numeric: tabular-nums; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soluk); margin-bottom: 6px; }
+.bicimler { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.bicimler label { display: flex; gap: 6px; align-items: center; font-size: 14px; cursor: pointer; padding: 6px 8px; border: 1px solid var(--cizgi); border-radius: 8px; }
+.bicimler label:has(input:checked) { border-color: var(--vurgu); background: #2c2a26; }
+.kaydir { display: block; font-size: 14px; margin: 10px 0; }
+.kaydir output { float: right; color: var(--vurgu); font-variant-numeric: tabular-nums; }
+.kaydir input { width: 100%; margin-top: 6px; accent-color: var(--vurgu); }
+@media (max-width: 920px) {
+  .duzen { grid-template-columns: 1fr; padding: 10px 12px 20px; }
+  .ust { padding: 14px 14px 0; }
+}

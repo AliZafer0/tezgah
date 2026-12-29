@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kemer</title>
+  <meta name="description" content="Taş kemer kur: taşları kalıbın üstüne diz, kilit taşını koy, kalıbı sök. İtki çizgisi taşların içinde kalırsa kemer durur, dışına çıkarsa yıkılır.">
+  <meta name="theme-color" content="#24324a">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="ust">
+    <h1>KEMER</h1>
+    <p>Taşları kalıbın üstüne diz, kilit taşını koy, kalıbı sök. Kemer harçla değil, taşların birbirine bastırmasıyla durur.</p>
+  </header>
+  <main class="duzen">
+    <section class="sahne" aria-label="Kemer">
+      <canvas id="tuval" role="img" aria-label="Kemer, ayaklar ve kalıp" aria-describedby="durum-metin"></canvas>
+      <div class="dugmeler" role="group" aria-label="Kurulum">
+        <button type="button" id="sirali" aria-keyshortcuts="T">Taş koy</button>
+        <button type="button" id="kilit" aria-keyshortcuts="K">Kilit taşını koy</button>
+        <button type="button" id="hepsi">Hepsini diz</button>
+        <button type="button" id="sok" class="vurgu" aria-keyshortcuts="S">Kalıbı sök</button>
+        <button type="button" id="yeniden" aria-keyshortcuts="R">Yeniden kur</button>
+      </div>
+      <p class="not">Boş yuvaya tıklayarak da taş koyabilirsin. Kısayollar: <kbd>T</kbd> taş, <kbd>K</kbd> kilit taşı, <kbd>S</kbd> kalıbı sök, <kbd>R</kbd> yeniden.</p>
+    </section>
+
+    <aside class="panel" aria-label="Ayarlar ve sonuç">
+      <div class="durum" aria-live="polite">
+        <b id="durum-baslik">Kalıp üstünde</b>
+        <span id="durum-metin">Taşları kalıbın üstüne diz.</span>
+      </div>
+
+      <section class="olcum" aria-label="İtki çizgisi">
+        <h2>İtki çizgisi <label class="anahtar"><input type="checkbox" id="itki-goster" checked> göster</label></h2>
+        <p id="itki-yorum">Kemer tamamlanınca hesaplanır.</p>
+        <dl>
+          <div><dt>Geometrik güvenlik</dt><dd id="m-guvenlik">–</dd></div>
+          <div><dt>Ayaktaki yatay itki</dt><dd id="m-itki">–</dd></div>
+          <div><dt>Derzde kayma oranı</dt><dd id="m-kayma">–</dd></div>
+          <div><dt>Kemerin ağırlığı</dt><dd id="m-agirlik">–</dd></div>
+        </dl>
+      </section>
+
+      <fieldset>
+        <legend>Kemer</legend>
+        <div class="bicimler" role="radiogroup" aria-label="Biçim">
+          <label><input type="radio" name="bicim" value="yarim" checked> Yarım daire</label>
+          <label><input type="radio" name="bicim" value="sivri"> Sivri</label>
+          <label><input type="radio" name="bicim" value="basik"> Basık</label>
+          <label><input type="radio" name="bicim" value="katener"> Zincir eğrisi</label>
+        </div>
+        <label class="kaydir">Taş kalınlığı <output id="o-kalinlik"></output><input type="range" id="kalinlik" min="0.25" max="1.2" step="0.05"></label>
+        <label class="kaydir">Taş sayısı <output id="o-tas"></output><input type="range" id="tas" min="5" max="17" step="2"></label>
+        <p class="not kucuk">Biçim ya da boyut değişince kemer yeniden kurulur.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Yük</legend>
+        <label class="kaydir">Yükün yeri <output id="o-yer"></output><input type="range" id="yer" min="1" max="9" step="1"></label>
+        <label class="kaydir">Ağırlığı <output id="o-yuk"></output><input type="range" id="yuk" min="10" max="400" step="10"></label>
+        <div class="dugmeler">
+          <button type="button" id="yuk-koy" aria-keyshortcuts="Y">Yükü koy</button>
+          <button type="button" id="yuk-kaldir" disabled>Yükü kaldır</button>
+        </div>
+        <p class="not kucuk">Kaydırırken itki çizgisi yük konmuş gibi hesaplanır; yükü koyunca benzetim sınar.</p>
+      </fieldset>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "title": "Kemer",
+  "slug": "kemer",
+  "description": "Taşları kalıbın üstüne diz, kilit taşını koy, kalıbı sök: kemer ya durur ya çöker. İtki çizgisi taşın içinde kaldıkça ayakta; yük koy, biçimi ve kalınlığı değiştir, katı cisim benzetimiyle sına.",
+  "tags": ["fizik", "statik", "mimari", "katı cisim", "itki çizgisi", "canvas"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#e8a86a",
+  "created": "2026-12-29"
+}
