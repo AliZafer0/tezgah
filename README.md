@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-56-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-57-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -421,6 +421,15 @@ Baş harflerini pirince ters kazı, kırmızı mumu zarfa damlat, saten parlakl�
 <a href="https://py.execore.cloud/projects/muhur/">Canlı</a> · <a href="projects/muhur/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/dolmus-hatti/"><img src="projects/dolmus-hatti/cover.jpg" alt="Dolmuş Hattı"></a>
+<h3>🚐 Dolmuş Hattı</h3>
+Eşit aralıkla çıkan dolmuşlar neden ikişer üçer gelir? Halka hatta yolcu, kapı ve trafik simülasyonu: kümelenmeyi zaman–uzay çizelgesinde izle, bir dolmuşu geciktir, aralık tutmayı dene.<br>
+<a href="https://py.execore.cloud/projects/dolmus-hatti/">Canlı</a> · <a href="projects/dolmus-hatti/">Kaynak</a>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ## Atölye
@@ -481,6 +490,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Petek](projects/petek/) | Kutupsal hücre halkaları (48 yön), komşu duvar düzlemleriyle sınırlanan yarıçap, akışkanlığa bağlı basınç + kutupsal Laplace yüzey gerilimi; kavşak mumunun duvarlara akması, ısı dengesi ve 62 °C erime; kendini düzenleyen arılar (ısıt, serinlet, ör) ya da imleci izleyen küme; altıgenlik ve mum tasarrufu ölçüsü |
 | [Çömlek](projects/comlek/) | Hacmi korunan Lagrange kil profili (96 düğüm, dış/iç yarıçap); parmak dairesiyle dış el, iç el (açma, kesit koruyan genişletme) ve çekiş başına sınırlı inceltme; nemle ortalama, kaldıraç + burkulma + merkezkaç duvar yükü ve çökme; kurutma çatlakları, sır dokusu, fırın eğrisi; WebGL2 torna ağı |
 | [Mühür](projects/muhur/) | Isıya bağlı ince film akışı (akışkanlık · h², sonlu hızlı cephe) ve ısı taşınımı; kalınlığa bağlı soğuma; harf maskesinden chamfer uzaklık dönüşümüyle V kesimli kazıma; mühür altında içten dışa sıkışma, oyuklara dolum ve kenarda kabarma; çatlak, yapışma, is; Canvas 2D yükseklik alanı ışıklandırması |
+| [Dolmuş Hattı](projects/dolmus-hatti/) | Halka hatta ayrık zamanlı olay simülasyonu: Poisson yolcu gelişi, yolcu başına biniş/iniş süresi, hız dalgalanması; kalkış anında ölçülen aralıklar, aralık değişkenliği ve bekleme formülü E[W] = E[H]/2 · (1 + CV²); aralık tutma ve dolmadan kalkmama önlemleri; Canvas 2D zaman–uzay (Marey) çizelgesi |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dolmuş Hattı</title>
+  <meta name="description" content="Halka bir dolmuş hattı: yolcular durağa gelir, biner, iner. Araçlar neden ikişer üçer gelir, aralık tutmak beklemeyi nasıl yarıya indirir; zaman–uzay çizelgesinde kümelenmeyi izle.">
+  <meta name="theme-color" content="#14181d">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bas">
+    <h1>DOLMUŞ HATTI</h1>
+    <p>Eşit aralıkla yola çıkan dolmuşlar bir süre sonra ikişer üçer gelir. Neden?</p>
+  </header>
+
+  <main>
+    <div class="harita">
+      <canvas id="halka" role="img" aria-label="Halka dolmuş hattı: duraklar, bekleyen yolcular ve araçlar" aria-describedby="durum"></canvas>
+    </div>
+    <p id="durum" class="durum" aria-live="polite"></p>
+    <figure class="cizelge">
+      <canvas id="marey" role="img" aria-label="Zaman–uzay çizelgesi: her aracın son 45 dakikadaki konumu"></canvas>
+      <figcaption>Zaman–uzay çizelgesi: her çizgi bir dolmuş. Çizgiler birbirine yaklaşıp tek demet olursa araçlar kümelenmiştir; aradaki boşluk, durakta beklenen süredir.</figcaption>
+    </figure>
+  </main>
+
+  <aside class="yan" aria-label="Denetimler">
+    <div class="oynat">
+      <button type="button" id="oynat" class="ana" aria-keyshortcuts="Space">Duraklat</button>
+      <div class="hiz" role="radiogroup" aria-label="Benzetim hızı">
+        <button type="button" role="radio" data-hiz="5" aria-checked="false">5×</button>
+        <button type="button" role="radio" data-hiz="20" aria-checked="false">20×</button>
+        <button type="button" role="radio" data-hiz="60" aria-checked="true">60×</button>
+        <button type="button" role="radio" data-hiz="180" aria-checked="false">180×</button>
+      </div>
+      <output id="saat" class="saat" aria-label="Benzetim saati">07:00</output>
+    </div>
+
+    <fieldset class="bolum">
+      <legend>Önlem</legend>
+      <label class="secim"><input type="radio" name="onlem" value="yok" checked> <span><b>Önlem yok</b> Her dolmuş yolcusunu alıp hemen kalkar.</span></label>
+      <label class="secim"><input type="radio" name="onlem" value="aralik"> <span><b>Aralık tut</b> Garaj, Lise ve Üniversite duraklarında öndeki araçla arası açılana dek bekler (en çok 2 dk).</span></label>
+      <label class="secim"><input type="radio" name="onlem" value="dolmus"> <span><b>Dolmadan kalkmaz</b> Garajda 14 koltuk dolana dek bekler (en çok 4 dk).</span></label>
+    </fieldset>
+
+    <fieldset class="bolum">
+      <legend>Hat</legend>
+      <label class="kaydir">Araç sayısı <output id="o-arac">7</output>
+        <input id="arac" type="range" min="2" max="12" step="1" value="7" aria-describedby="arac-not">
+      </label>
+      <p class="not" id="arac-not">Değişince araçlar eşit aralıkla yeniden dizilir.</p>
+      <label class="kaydir">Yolcu yoğunluğu <output id="o-yogunluk">0,45 / dk / durak</output>
+        <input id="yogunluk" type="range" min="0.1" max="1.2" step="0.05" value="0.45">
+      </label>
+      <label class="kaydir">Biniş süresi <output id="o-binis">3,5 sn / yolcu</output>
+        <input id="binis" type="range" min="1" max="7" step="0.5" value="3.5">
+      </label>
+      <label class="kaydir">Trafik dalgalanması <output id="o-trafik">%15</output>
+        <input id="trafik" type="range" min="0" max="0.4" step="0.05" value="0.15">
+      </label>
+      <label class="anahtar"><input type="checkbox" id="sollama" checked> Araçlar birbirini sollayabilir</label>
+      <label class="anahtar"><input type="checkbox" id="inecek" checked> “İnecek var!”: yolcu durak beklemeden iner</label>
+    </fieldset>
+
+    <div class="dugmeler">
+      <button type="button" id="geciktir" aria-keyshortcuts="G">Bir dolmuşu 1 dk geciktir</button>
+      <button type="button" id="diz">Eşit aralıkla diz</button>
+      <button type="button" id="sifirla">Baştan başlat</button>
+    </div>
+
+    <section class="olcum" aria-labelledby="olcum-baslik">
+      <h2 id="olcum-baslik">Son bir saat</h2>
+      <dl>
+        <div><dt>Ortalama aralık</dt><dd id="m-aralik">–</dd></div>
+        <div><dt>Aralık değişkenliği</dt><dd id="m-cv">–</dd></div>
+        <div><dt>Kümelenme</dt><dd id="m-kume">–</dd></div>
+        <div><dt>Ortalama bekleme</dt><dd id="m-bekleme">–</dd></div>
+        <div><dt>Durakta bekleyen</dt><dd id="m-bekleyen">–</dd></div>
+        <div><dt>Doluluk</dt><dd id="m-doluluk">–</dd></div>
+      </dl>
+      <p class="formul" id="m-formul">Rastgele gelen yolcunun beklemesi: aralık ÷ 2 × (1 + değişkenlik²).</p>
+    </section>
+    <p class="ipucu">Bir dolmuşa tıkla: çizelgede izini vurgular, “Geciktir” onu durdurur. Boşluk: duraklat · G: geciktir.</p>
+  </aside>
+</body>
+</html>
