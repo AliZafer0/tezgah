@@ -1,0 +1,11 @@
+{
+  "title": "Rüzgâr Gülü",
+  "slug": "ruzgar-gulu",
+  "description": "Poyraz, lodos, karayel, keşişleme…: Türkiye rüzgârlarının adları ve geldikleri yönler. Bir rüzgâr seç, haritada parçacıklarla akışını, kıyıda sapmasını ve etkili olduğu yerleri izle.",
+  "tags": ["hava", "rüzgâr", "harita", "coğrafya", "parçacık", "canvas"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#7fd3e8",
+  "created": "2026-12-29"
+}

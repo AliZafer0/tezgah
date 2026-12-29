@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-59-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-60-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -442,7 +442,12 @@ Taş kubbenin altında el çırp, konuş ya da kendi sesini yükle: ışın izle
 Taşları kalıbın üstüne diz, kilit taşını koy, kalıbı sök: kemer ya durur ya çöker. İtki çizgisi taşın içinde kaldıkça ayakta; yük koy, biçimi ve kalınlığı değiştir.<br>
 <a href="https://py.execore.cloud/projects/kemer/">Canlı</a> · <a href="projects/kemer/">Kaynak</a>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/ruzgar-gulu/"><img src="projects/ruzgar-gulu/cover.jpg" alt="Rüzgâr Gülü"></a>
+<h3>🧭 Rüzgâr Gülü</h3>
+Poyraz, lodos, karayel, keşişleme…: Türkiye rüzgârlarının adları ve geldikleri yönler. Bir rüzgâr seç, haritada parçacıklarla akışını ve kıyıda nasıl saptığını izle.<br>
+<a href="https://py.execore.cloud/projects/ruzgar-gulu/">Canlı</a> · <a href="projects/ruzgar-gulu/">Kaynak</a>
+</td>
 </tr>
 </table>
 
@@ -507,6 +512,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Dolmuş Hattı](projects/dolmus-hatti/) | Halka hatta ayrık zamanlı olay simülasyonu: Poisson yolcu gelişi, yolcu başına biniş/iniş süresi, hız dalgalanması; kalkış anında ölçülen aralıklar, aralık değişkenliği ve bekleme formülü E[W] = E[H]/2 · (1 + CV²); aralık tutma ve dolmadan kalkmama önlemleri; Canvas 2D zaman–uzay (Marey) çizelgesi |
 | [Kubbe Akustiği](projects/kubbe-akustigi/) | Geometrik akustik: silindir kasnak + elipsoit kubbede altı oktav bantlı ışın izleme (sönüm, Lambert saçılması, hava sönümü), hacimsel dinleyici küresiyle ekogram; Schroeder geri tümlevinden EDT/T20/T30, C50/C80/D50, odaklanan yankıların bulunması; ekogramdan iki kanallı dürtü yanıtı ve Web Audio ConvolverNode ile gerçek zamanlı evrişim; sentezlenen örnek sesler |
 | [Kemer](projects/kemer/) | Dışbükey çokgen katı cisimler: ayırıcı eksen sınaması + kenar kırpmayla temas, kimlikli temas eşleme, Box2D v3 tarzı yumuşak kısıtlı ardışık itki çözücü (alt adım, ısıtma, gevşetme); kinematik kalıp; kemer derzlerinden kapalı biçimde itki çizgisi ve ızgara taramasıyla Heyman geometrik güvenliği, tekil yükle asimetrik denge; statik ile benzetim 18 durumda uyumlu |
+| [Rüzgâr Gülü](projects/ruzgar-gulu/) | OSM tabanlı il sınırlarından Douglas–Peucker ile sadeleştirilmiş, fark kodlu kıyı halkaları; ızgaraya çizilip bulanıklaştırılan kara maskesi ve gradyanı; düzgün akış + karada sürtünme + deniz tarafında hız korunarak kıyı boyunca döndürme + sinüs akım fonksiyonundan diverjanssız girdap; orta nokta yöntemiyle parçacık izleri; Türkçe yön adları ve ünlü uyumlu ekler |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

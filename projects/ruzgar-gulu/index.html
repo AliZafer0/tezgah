@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rüzgâr Gülü</title>
+  <meta name="description" content="Poyraz, lodos, karayel, keşişleme… Türkiye'de rüzgârların adları, geldikleri yönler ve haritada akışları.">
+  <meta name="theme-color" content="#0f1c26">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="ust">
+    <h1>RÜZGÂR GÜLÜ</h1>
+    <p>Rüzgârın adı geldiği yöndür: poyraz kuzeydoğudan, lodos güneybatıdan eser. Bir rüzgâr seç, haritada nasıl aktığını izle.</p>
+  </header>
+  <main class="duzen">
+    <section class="sahne" aria-label="Harita">
+      <div class="harita" id="harita">
+        <canvas id="zemin" aria-hidden="true"></canvas>
+        <canvas id="akis" role="img" aria-describedby="ruzgar-metin" aria-label="Türkiye haritası üzerinde rüzgâr akışı"></canvas>
+      </div>
+      <div class="harita-alt">
+        <button type="button" id="durdur" aria-pressed="false" aria-keyshortcuts="Space">Durdur</button>
+        <label class="kutu"><input type="checkbox" id="bolge-goster" checked> Etkili olduğu yerler</label>
+        <p class="kaynak">Kıyılar: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları (geoBoundaries). Komşu kıyılar kaba çizimdir.</p>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Rüzgârlar">
+      <h2 class="baslik">Sekiz yön</h2>
+      <div class="gul" id="gul" role="radiogroup" aria-label="Rüzgâr gülü: ana rüzgârlar">
+        <svg class="gul-cizim" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle r="62" class="halka"/>
+          <circle r="36" class="halka ince"/>
+          <g class="yildiz">
+            <path d="M0-60 9-9 60 0 9 9 0 60-9 9-60 0-9-9z"/>
+            <path class="ara" d="M0-38 5-5 38 0 5 5 0 38-5 5-38 0-5-5z" transform="rotate(45)"/>
+          </g>
+          <g id="ok" class="ok"><path d="M0 46-7 30h4v-58h6v58h4z"/></g>
+        </svg>
+      </div>
+      <h2 class="baslik">Yerel rüzgârlar</h2>
+      <div class="yerel" id="yerel" role="radiogroup" aria-label="Yerel rüzgârlar"></div>
+
+      <section class="bilgi" aria-labelledby="ruzgar-ad">
+        <h2 id="ruzgar-ad" class="ruzgar-ad">Poyraz</h2>
+        <p class="yon" id="ruzgar-yon"></p>
+        <ul class="nitelik" id="ruzgar-nitelik" aria-label="Nitelik"></ul>
+        <p id="ruzgar-metin"></p>
+        <p class="nerede"><strong>Nerede:</strong> <span id="ruzgar-nerede"></span></p>
+      </section>
+
+      <div class="ayar">
+        <label for="bofor">Kuvvet <output id="bofor-cikti" for="bofor"></output></label>
+        <input type="range" id="bofor" min="1" max="10" step="1" value="6">
+        <p class="not" id="bofor-hiz"></p>
+      </div>
+      <p class="not">Ok tuşlarıyla gül üzerinde dolaşılır. Harita bir hava tahmini değildir: düzgün bir akış, karada sürtünme, kıyıda sapma ve girdaplar.</p>
+      <p id="duyuru" class="gizli" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+</body>
+</html>
