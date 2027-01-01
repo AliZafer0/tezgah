@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tezgâh — Türk sanatlarından yaratıcı kod</title>
-  <meta name="description" content="CSS animasyonları, yaratıcı kodlama, 3D sahneler ve küçük araçlar için deney galerisi.">
+  <meta name="description" content="Türk sanatlarını ve gündelik kültürü koda döken etkileşimli web deneyleri: kilim, girih, makam, hat, bağlama, Kapalıçarşı… Her gün yeni bir deney.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050608">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,18 @@
     <div class="lab-content">
       <section class="intro" aria-labelledby="intro-title">
         <h1 id="intro-title" class="intro-title">Kod, ışık ve biçim üzerine küçük deneyler</h1>
-        <p class="intro-lede">CSS animasyonları, yaratıcı kodlama, 3D sahneler ve küçük araçlar. Bir deneyi seç, burada dene ya da kendi adresinde aç.</p>
+        <p class="intro-lede">Kilimden girihe, makamdan Kapalıçarşı'ya: Türk sanatlarını ve gündelik kültürü koda döken etkileşimli deneyler. Her gün bir yenisi eklenir. Bir deneyi seç, burada dene, nasıl çalıştığını oku.</p>
+      </section>
+
+      <section class="yeni" aria-labelledby="yeni-baslik" data-yeni hidden>
+        <h2 id="yeni-baslik" class="bolum-etiket">Yeni eklenenler</h2>
+        <ul class="yeni-liste" role="list" data-yeni-liste></ul>
+      </section>
+
+      <section class="seri" aria-labelledby="seri-baslik" data-seri hidden>
+        <h2 id="seri-baslik" class="bolum-etiket" data-seri-baslik></h2>
+        <p class="seri-aciklama" data-seri-aciklama></p>
+        <ol class="seri-liste" data-seri-liste></ol>
       </section>
 
       <section class="gallery" id="galeri" aria-labelledby="gallery-title" tabindex="-1">
@@ -44,12 +55,30 @@
         </div>
 
         <div class="controls" data-controls hidden>
-          <label class="search">
-            <span class="visually-hidden">Başlık veya açıklamada ara</span>
-            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
-            <input type="search" id="search" name="q" placeholder="Başlık veya açıklamada ara" autocomplete="off" spellcheck="false" enterkeyhint="search">
-          </label>
-          <div class="tags" role="group" aria-label="Etikete göre filtrele" data-tags></div>
+          <div class="kategoriler" role="group" aria-label="Kategori" data-kategoriler></div>
+          <div class="suzgec-satir">
+            <label class="search">
+              <span class="visually-hidden">Başlık, açıklama, etiket ya da teknikte ara</span>
+              <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
+              <input type="search" id="search" name="q" placeholder="Ara: ebru, makam, WebGL…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+            </label>
+            <label class="secici">
+              <span class="visually-hidden">Tekniğe göre süz</span>
+              <select id="teknik"></select>
+            </label>
+            <label class="secici">
+              <span class="visually-hidden">Sıralama</span>
+              <select id="siralama">
+                <option value="yeni">En yeni önce</option>
+                <option value="eski">En eski önce</option>
+                <option value="ad">Ada göre (A–Z)</option>
+              </select>
+            </label>
+          </div>
+          <details class="etiketler" data-tags-wrap>
+            <summary>Etiketler <span class="etiket-secili" data-tag-count></span></summary>
+            <div class="tags" role="group" aria-label="Etikete göre filtrele" data-tags></div>
+          </details>
         </div>
 
         <details class="issues" data-issues hidden>
@@ -82,7 +111,7 @@
       </section>
 
       <footer class="foot">
-        <p>projects/ klasörüne eklenen her deney burada görünür.</p>
+        <p>Her deney kendi adresinde bağımsız çalışır. Kaynak kodu: <a href="https://github.com/AliZafer0/tezgah" rel="noopener noreferrer">github.com/AliZafer0/tezgah</a></p>
       </footer>
     </div>
 
@@ -125,6 +154,16 @@
       </div>
     </aside>
   </main>
+
+  <dialog class="detay" aria-labelledby="detay-baslik" data-detay-pencere>
+    <div class="detay-cubuk">
+      <button type="button" class="chamber-back" data-action="close-detail">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+        Galeriye dön
+      </button>
+    </div>
+    <div class="detay-icerik" data-detay-icerik></div>
+  </dialog>
 
   <dialog class="chamber" aria-labelledby="chamber-title" data-chamber>
     <div class="chamber-bar">

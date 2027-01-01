@@ -7,6 +7,7 @@ export async function fetchManifest() {
   return {
     projects: Array.isArray(data.projects) ? data.projects : [],
     issues: Array.isArray(data.issues) ? data.issues : [],
+    kategoriler: Array.isArray(data.kategoriler) ? data.kategoriler : [],
   };
 }
 

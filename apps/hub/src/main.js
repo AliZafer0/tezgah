@@ -3,13 +3,16 @@ import '@fontsource-variable/jetbrains-mono/index.css';
 import './styles/base.css';
 import './styles/hub.css';
 import './styles/chamber.css';
+import './styles/katalog.css';
 
 import { fetchManifest } from './data.js';
 import { createGallery } from './gallery.js';
 import { createPreview } from './preview.js';
+import { createDetail } from './detay.js';
 import { createStage } from './stage.js';
 
 const PREVIEW_HASH = '#/onizleme/';
+const DETAIL_HASH = '#/deney/';
 
 const params = new URLSearchParams(location.search);
 const stage = createStage(document.querySelector('[data-stage]'), { forceStatic: params.has('static') });
@@ -17,13 +20,57 @@ const stage = createStage(document.querySelector('[data-stage]'), { forceStatic:
 let loaded = false;
 let pushedHash = false;
 let closingFromHistory = false;
+let pushedDetail = false;
+let detaydanOnizlemeye = false;
 
 const gallery = createGallery(document.querySelector('#galeri'), {
   onOpen: (slug, card) => openPreview(slug, card),
   onFocusProject: (project) => {
     if (!preview.current) stage.focus(project);
   },
+  onDetail: (slug) => openDetail(slug),
 });
+
+const detail = createDetail(document.querySelector('[data-detay-pencere]'), {
+  kategoriAdi: (id) => gallery.kategoriAdi(id),
+  projeler: () => gallery.projects(),
+  onDetail: (slug) => openDetail(slug),
+  onPreview(slug) {
+    // Ayrıntıdan önizlemeye: geçmişte ayrıntının yerini önizleme alır.
+    detaydanOnizlemeye = true;
+    history.replaceState(null, '', PREVIEW_HASH + encodeURIComponent(slug));
+    pushedHash = pushedDetail;
+    pushedDetail = false;
+    detail.close();
+    detaydanOnizlemeye = false;
+    openPreview(slug, gallery.cardFor(slug));
+  },
+  onClose() {
+    if (closingFromHistory || detaydanOnizlemeye) return;
+    if (pushedDetail) {
+      pushedDetail = false;
+      history.back();
+    } else if (location.hash.startsWith(DETAIL_HASH)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  },
+});
+
+function openDetail(slug) {
+  const project = gallery.project(slug);
+  if (!project) return false;
+  const hash = DETAIL_HASH + encodeURIComponent(slug);
+  if (location.hash !== hash) {
+    if (detail.current) history.replaceState(null, '', hash);
+    else {
+      history.pushState(null, '', hash);
+      pushedDetail = true;
+    }
+  }
+  stage.focus(project);
+  detail.open(project);
+  return true;
+}
 
 const preview = createPreview(document.querySelector('[data-chamber]'), {
   getOrigin: () => location.origin,
@@ -60,8 +107,29 @@ function openPreview(slug, card) {
 function slugFromHash() {
   return location.hash.startsWith(PREVIEW_HASH) ? decodeURIComponent(location.hash.slice(PREVIEW_HASH.length)) : null;
 }
+function detailSlugFromHash() {
+  return location.hash.startsWith(DETAIL_HASH) ? decodeURIComponent(location.hash.slice(DETAIL_HASH.length)) : null;
+}
 
 async function syncFromHash() {
+  const detaySlug = detailSlugFromHash();
+  if (detaySlug && loaded) {
+    if (preview.current) {
+      closingFromHistory = true;
+      pushedHash = false;
+      await preview.close();
+      closingFromHistory = false;
+    }
+    if (detail.current?.slug === detaySlug) return;
+    if (!openDetail(detaySlug)) history.replaceState(null, '', location.pathname + location.search);
+    return;
+  }
+  if (!detaySlug && detail.current) {
+    closingFromHistory = true;
+    pushedDetail = false;
+    detail.close();
+    closingFromHistory = false;
+  }
   const slug = slugFromHash();
   if (slug && loaded) {
     if (preview.current?.slug === slug) return;
@@ -118,7 +186,7 @@ document.addEventListener('click', async (e) => {
 
 // "/" ile arama
 document.addEventListener('keydown', (e) => {
-  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || preview.current) return;
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || preview.current || detail.current) return;
   const t = e.target;
   if (t.closest?.('input, textarea, select, [contenteditable="true"]')) return;
   const search = document.querySelector('#search');
@@ -131,7 +199,7 @@ document.addEventListener('keydown', (e) => {
 // İmza: galeride klavyeden yazılan küçük bir sözcük
 let typed = '';
 document.addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || preview.current || e.key.length !== 1) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || preview.current || detail.current || e.key.length !== 1) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
   typed = (typed + e.key.toLocaleLowerCase('tr')).slice(-4);
   if (typed === 'saye') { typed = ''; stage.spell('SAYE'); }

@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { DIST_DIR, HUB_DIR, PROJECTS_DIR, serverAddress } from './lib/config.mjs';
 import { buildManifest, discoverProjects } from './lib/projects.mjs';
+import { deneyDetayi } from './lib/katalog.mjs';
 import { resolveInside } from './lib/safe-path.mjs';
 import {
   decodePathname, hubHeaders, projectHeaders, redirect, sendFile, sendJson, sendText,
@@ -39,6 +40,11 @@ function createDevSource() {
     async root(slug) {
       const { projects } = await this.get();
       return projects.find((p) => p.slug === slug)?.servedRoot ?? null;
+    },
+    async detail(slug) {
+      const { projects } = await this.get();
+      const project = projects.find((p) => p.slug === slug);
+      return project ? deneyDetayi(project) : null;
     },
   };
 }
@@ -104,6 +110,12 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, await source.manifest(), hubHeaders({ dev }));
     }
     if (pathname === '/projects') return redirect(res, '/');
+    // Geliştirmede detay özeti anında üretilir; üretimde dist/katalog/ altındaki dosya sunulur.
+    const katalog = /^\/katalog\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/.exec(pathname);
+    if (katalog && dev) {
+      const detay = await source.detail(katalog[1]);
+      return detay ? sendJson(res, 200, detay, hubHeaders({ dev })) : sendText(res, 404, 'Bulunamadı.');
+    }
     // Kendi ikonu olmayan projelerde tarayıcının otomatik isteği galeri ikonuna düşer.
     if (pathname === '/favicon.ico') return redirect(res, '/favicon.svg');
     if (pathname.startsWith('/projects/')) return await handleProject(req, res, pathname);

@@ -590,3 +590,12 @@ Node.js 22 veya üstü gerekir. Galeri, metadata, önizleme güvenliği ve yayı
    │  Sahne Atölye Yapı Emek   │
    └───────────────────────────┘
 -->
+
+## Katalog alanları (isteğe bağlı)
+
+Galeri kategori ve teknikleri kendisi çıkarır; deneyin `playground.json` dosyasına dokunmak gerekmez.
+
+- **Kategori** (Sanat, Müzik, Geometri, Fizik, Bilim, Kültür) etiketlerden çıkarılır. Ezmek için: `"kategori": "muzik"`.
+- **Teknikler** (Canvas 2D, WebGL, Web Audio, SVG, Mikrofon, Web Worker…) derlemede deneyin kaynak kodundan okunur.
+- **Ayrıntı sayfası** (`/#/deney/<slug>`) README'deki `## Ne yapar?`, `## Kontroller` ve `## Nasıl çalışır?` bölümlerinden üretilir (`dist/katalog/<slug>.json`). Yalnız metin alınır; bağlantılardan yalnız `https` olanlar korunur.
+- **Seri**: `"seri": { "id": "hikayeler-2027", "bolum": 1 }`. Ayrıntı: [docs/HIKAYELER.md](docs/HIKAYELER.md).

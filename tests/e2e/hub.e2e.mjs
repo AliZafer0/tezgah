@@ -153,6 +153,8 @@ async function functionalSuite() {
   });
 
   await check('etiket filtresi', async () => {
+    // Etiketler katlanır alanda: önce aç.
+    if (!(await page.locator('[data-tags-wrap]').evaluate((d) => d.open))) await page.click('[data-tags-wrap] summary');
     const tag = page.locator('.tag[data-tag="css"]');
     await tag.click();
     assert(await tag.getAttribute('aria-pressed') === 'true', 'aria-pressed');

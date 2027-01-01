@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { PROJECTS_DIR, ROOT } from './config.mjs';
 import { extensionOf, resolveInside, splitRelative } from './safe-path.mjs';
+import { KATEGORILER, KATEGORI_IDLERI, kategoriBul, teknikBul } from './katalog.mjs';
 
 export const METADATA_FILE = 'playground.json';
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -17,7 +18,7 @@ export const PERMISSIONS = [
 const COVER_EXTENSIONS = new Set(['svg', 'png', 'jpg', 'jpeg', 'webp', 'avif', 'gif']);
 const KNOWN_FIELDS = new Set([
   'title', 'slug', 'description', 'tags', 'status', 'cover', 'entry', 'type',
-  'build', 'accent', 'permissions', 'created',
+  'build', 'accent', 'permissions', 'created', 'kategori', 'seri',
 ]);
 
 /** Slug hatasını Türkçe döner; geçerliyse null. */
@@ -152,6 +153,21 @@ export function validateMetadata(raw) {
     else warnings.push('"created" YYYY-AA-GG biçiminde olmalı; yok sayıldı.');
   }
 
+  // İsteğe bağlı: etiketlerden çıkarılan kategoriyi ezer.
+  let kategori = null;
+  if (raw.kategori !== undefined) {
+    if (KATEGORI_IDLERI.includes(raw.kategori)) kategori = raw.kategori;
+    else warnings.push(`"kategori" şunlardan biri olmalı: ${KATEGORI_IDLERI.join(', ')}; etiketlerden çıkarılacak.`);
+  }
+
+  // İsteğe bağlı: bir seriye (ör. Tezgâh Hikâyeleri) bağlı bölüm. { "id": "hikayeler-2027", "bolum": 1 }
+  let seri = null;
+  if (raw.seri !== undefined) {
+    const s = raw.seri;
+    if (isPlainObject(s) && typeof s.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s.id) && Number.isInteger(s.bolum) && s.bolum >= 1 && s.bolum <= 99) seri = { id: s.id, bolum: s.bolum };
+    else warnings.push('"seri" { "id": "hikayeler-2027", "bolum": 1 } biçiminde olmalı; yok sayıldı.');
+  }
+
   for (const key of Object.keys(raw)) {
     if (!KNOWN_FIELDS.has(key)) warnings.push(`Bilinmeyen alan yok sayıldı: "${key}".`);
   }
@@ -159,7 +175,7 @@ export function validateMetadata(raw) {
   if (errors.length) return { errors, warnings, data: null };
   return {
     errors, warnings,
-    data: { title, slug, description, tags, status, type, buildOutput, entry, cover, accent, permissions, created },
+    data: { title, slug, description, tags, status, type, buildOutput, entry, cover, accent, permissions, created, kategori, seri },
   };
 }
 
@@ -217,9 +233,11 @@ export async function inspectProject(dir) {
   }
 
   if (errors.length) return { errors, warnings, project: null };
+  const { kategori, kategoriler } = kategoriBul(meta.tags, meta.kategori);
+  const teknikler = await teknikBul(meta.tags, servedRoot);
   return {
     errors, warnings,
-    project: { ...meta, cover, dir, servedRoot },
+    project: { ...meta, cover, dir, servedRoot, kategori, kategoriler, teknikler },
   };
 }
 
@@ -289,12 +307,17 @@ export function toPublic(project) {
     accent: project.accent,
     permissions: project.permissions,
     created: project.created,
+    kategori: project.kategori,
+    kategoriler: project.kategoriler,
+    teknikler: project.teknikler,
+    seri: project.seri,
   };
 }
 
 export function buildManifest({ projects, issues }, { includeIssues }) {
   return {
     generatedAt: new Date().toISOString(),
+    kategoriler: KATEGORILER,
     projects: projects.map(toPublic),
     issues: includeIssues ? issues : [],
   };

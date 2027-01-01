@@ -10,6 +10,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { DIST_DIR, HUB_DIR, PROJECTS_DIR, ROOT } from './lib/config.mjs';
 import { METADATA_FILE, buildManifest, discoverProjects, isIgnoredDir } from './lib/projects.mjs';
+import { deneyDetayi } from './lib/katalog.mjs';
 import { isInside, isPublishable } from './lib/safe-path.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -88,6 +89,11 @@ for (const project of discovery.projects) {
   const { copied, skipped } = await copyPublishable(project.servedRoot, path.join(DIST_DIR, 'projects', project.slug));
   console.log(`✓ ${project.slug}: ${copied} dosya`);
   for (const s of skipped) console.warn(`  atlandı: ${s}`);
+}
+// Galeri detay sayfaları için README özetleri: dist/katalog/<slug>.json (yalnız açılınca yüklenir).
+await fs.mkdir(path.join(DIST_DIR, 'katalog'), { recursive: true });
+for (const project of discovery.projects) {
+  await fs.writeFile(path.join(DIST_DIR, 'katalog', `${project.slug}.json`), JSON.stringify(await deneyDetayi(project)));
 }
 await fs.writeFile(
   path.join(DIST_DIR, 'projects.json'),
