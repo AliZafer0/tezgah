@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Takvim Yaprağı</title>
+  <meta name="description" content="Günlük takvim yaprağı: miladi, hicri ve rumi tarih, Hızır ve Kasım günleri, gün doğumu ve batımı, ay evresi, günün sözü. Yaprağı çekip kopar.">
+  <meta name="theme-color" content="#2c2520">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="duzen">
+    <section class="duvar" aria-label="Takvim">
+      <div class="blok">
+        <div class="baslik-karton" aria-hidden="true"><span class="delik"></span><span class="karton-yazi" id="karton-yil"></span><span class="delik"></span></div>
+        <div class="deste" id="deste">
+          <article class="yaprak" id="yaprak" aria-labelledby="y-tarih" aria-describedby="y-ayrinti">
+            <header class="y-ust">
+              <span id="y-ay" class="y-ay"></span>
+              <span id="y-hafta" class="y-hafta"></span>
+            </header>
+            <h1 class="y-gun" id="y-tarih"><span class="gizli" id="y-tam"></span><span id="y-sayi" aria-hidden="true"></span></h1>
+            <p class="y-haftagunu" id="y-haftagunu" aria-hidden="true"></p>
+            <div id="y-ayrinti">
+              <dl class="y-takvimler">
+                <div><dt>Hicri</dt><dd id="y-hicri"></dd></div>
+                <div><dt>Rumi</dt><dd id="y-rumi"></dd></div>
+                <div><dt id="y-hk-ad">Kasım</dt><dd id="y-hk"></dd></div>
+              </dl>
+              <dl class="y-gunes">
+                <div><dt>Gün doğumu</dt><dd id="y-dogum"></dd></div>
+                <div><dt>Öğle</dt><dd id="y-ogle"></dd></div>
+                <div><dt>Gün batımı</dt><dd id="y-batim"></dd></div>
+              </dl>
+              <p class="y-sehir" id="y-sehir"></p>
+              <div class="y-ay-evresi">
+                <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10" class="ay-karanlik"/><path id="ay-aydinlik" class="ay-aydinlik"/></svg>
+                <p id="y-ay-evresi"></p>
+              </div>
+              <blockquote class="y-soz"><p id="y-soz"></p></blockquote>
+              <p class="y-kalan" id="y-kalan"></p>
+            </div>
+            <button type="button" class="kulakcik" id="kulakcik" aria-label="Çek, kopar: sonraki güne geç">çek, kopar</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Takvim ayarları">
+      <h2 class="p-baslik">TAKVİM YAPRAĞI</h2>
+      <p class="p-aciklama">Her sabah bir yaprak kopar. Üstünde üç takvimin tarihi, güneşin doğup battığı saat, ayın evresi ve bir atasözü yazar.</p>
+      <div class="dugmeler">
+        <button type="button" id="onceki" aria-keyshortcuts="ArrowLeft">← Önceki</button>
+        <button type="button" id="kopar" class="ana" aria-keyshortcuts="ArrowRight Space">Kopar →</button>
+      </div>
+      <button type="button" id="bugun" aria-keyshortcuts="T">Bugüne dön</button>
+      <label class="alan">Tarih
+        <input type="date" id="tarih" min="1900-03-01" max="2099-12-31" required>
+      </label>
+      <label class="alan">Şehir
+        <select id="sehir"></select>
+      </label>
+      <p class="durum gizli" id="duyuru" role="status" aria-live="polite"></p>
+      <details class="nasil">
+        <summary>Nasıl hesaplanıyor</summary>
+        <p><b>Miladi ve Jülyen.</b> Her tarih Jülyen gün sayısına çevrilir (Fliegel ve Van Flandern). Haftanın günü bu sayının 7'ye bölümünden kalandır. Jülyen takvimi 1900–2100 arasında miladiden 13 gün geridir.</p>
+        <p><b>Rumi.</b> Osmanlı mali takvimi Jülyen günlerini kullanır, yıl Mart'ta başlar. Yıl, Jülyen yılından Mart–Aralık'ta 584, Ocak–Şubat'ta 585 çıkarılarak bulunur. Ay adları: Kânunusani, Şubat, Mart … Teşrinievvel, Teşrinisani, Kânunuevvel.</p>
+        <p><b>Hicri.</b> Aritmetik hicri takvim: 30 yıllık döngüde 11 artık yıl, aylar sırayla 30 ve 29 gün, başlangıç 16 Temmuz 622. Diyanet'in ilan ettiği tarih gökyüzü hesabına dayanır; bir gün sapabilir.</p>
+        <p><b>Hızır ve Kasım.</b> Halk takviminde yıl ikiye ayrılır: Hızır günleri 6 Mayıs'ta, Kasım günleri 8 Kasım'da başlar. Yaprak, içinde bulunulan yarının kaçıncı günü olduğunu yazar.</p>
+        <p><b>Güneş.</b> NOAA'nın güneş hesabı: güneşin dik açıklığı ve zaman denklemi yüzyıl cinsinden zamanla bulunur. Doğum ve batım, diskin üst kenarının ufku geçtiği an (kırılmayla −0,833°), Türkiye saati (UTC+3). Rakım ve dağlar hesaba girmez.</p>
+        <p><b>Ay.</b> 6 Ocak 2000'deki yeni aydan bu yana geçen süre, ortalama ay uzunluğuna (29,53 gün) bölünür. Gerçek yeni ay ortalamadan yarım güne kadar sapabilir.</p>
+      </details>
+      <p class="kisayol"><kbd>→</kbd> kopar · <kbd>←</kbd> önceki · <kbd>T</kbd> bugün</p>
+    </aside>
+  </main>
+</body>
+</html>

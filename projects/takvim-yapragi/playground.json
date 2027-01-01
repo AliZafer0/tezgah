@@ -1,0 +1,11 @@
+{
+  "title": "Takvim Yaprağı",
+  "slug": "takvim-yapragi",
+  "description": "Günlük takvim yaprağı: miladi, hicri ve rumi tarih, Hızır ve Kasım günleri, şehrine göre gün doğumu ve batımı, ay evresi, günün sözü. Yaprağı çek, kopar.",
+  "tags": ["takvim", "hicri", "rumi", "güneş", "ay evresi", "araç"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#b3261e",
+  "created": "2027-01-01"
+}

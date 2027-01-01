@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-62-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-63-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -463,6 +463,14 @@ Gece göğüne havai fişek at: kabuk hava direncine karşı yükselir, tepede p
 <a href="https://py.execore.cloud/projects/fisek/">Canlı</a> · <a href="projects/fisek/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/takvim-yapragi/"><img src="projects/takvim-yapragi/cover.jpg" alt="Takvim Yaprağı"></a>
+<h3>📅 Takvim Yaprağı</h3>
+Günlük takvim yaprağı: miladi, hicri ve rumi tarih, Hızır ve Kasım günleri, şehrine göre gün doğumu ve batımı, ay evresi, günün sözü. Yaprağı çek, kopar.<br>
+<a href="https://py.execore.cloud/projects/takvim-yapragi/">Canlı</a> · <a href="projects/takvim-yapragi/">Kaynak</a>
+</td>
+</tr>
 </table>
 
 ## Atölye
@@ -529,6 +537,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Rüzgâr Gülü](projects/ruzgar-gulu/) | OSM tabanlı il sınırlarından Douglas–Peucker ile sadeleştirilmiş, fark kodlu kıyı halkaları; ızgaraya çizilip bulanıklaştırılan kara maskesi ve gradyanı; düzgün akış + karada sürtünme + deniz tarafında hız korunarak kıyı boyunca döndürme + sinüs akım fonksiyonundan diverjanssız girdap; orta nokta yöntemiyle parçacık izleri; Türkçe yön adları ve ünlü uyumlu ekler |
 | [Bulmaca](projects/bulmaca/) | Tohumlu mulberry32 ile karıştırılan 419 sözcüklük sözlükten serbest yerleşim: harf dizinli aday arama, önü/arkası boş, yanı boş ve en az bir kesişme kuralları, en çok kesişeni seçen açgözlü tur; 24 denemeden doluluk + kesişme puanıyla seçim, kırpma ve gazete numaralaması; 450 bulmacada istenmeyen sözcük, parçalanma ve belirlenimsizlik denetimi; `toLocaleUpperCase('tr')` ile harf harf giriş, durum adreste tek karakterlik harf koduyla |
 | [Yılbaşı Fişekleri](projects/fisek/) | Karesel sürüklemeli kabuk balistiği (k = ½ρC<sub>d</sub>A/m, yarı örtük Euler), ikiye bölmeyle istenen tepeye çıkış hızı ve fitil süresi; Arşimet yöntemiyle küreye düzgün yıldız yönleri ve dik izdüşüm, eğik halka; yalnız sürüklemeden kapalı biçimli patlama hızı v₀ = (e<sup>kR</sup> − 1)/(kT); benzetim zamanında √(dx² + h² + D²)/343 gecikmeyle çalınan Web Audio sesleri (1/r düzey, uzaklıkla düşen kesim); `destination-out` izli, `lighter` toplamalı Canvas 2D, boşta duran döngü |
+| [Takvim Yaprağı](projects/takvim-yapragi/) | Fliegel–Van Flandern Jülyen gün sayısı üzerinden miladi, Jülyen, rumi (Mart başlangıçlı, −584/−585) ve aritmetik hicri (30 yılda 11 artık yıl, sivil başlangıç) dönüşümleri, 72.990 günde `Intl` islamic-civil ile birebir; Hızır/Kasım günleri, ISO 8601 hafta; NOAA güneş hesabıyla (zaman denklemi, dik açıklık, −0,833° ufuk, iki kez yineleme) doğum, öğle ve batım; ortalama kavuşumdan ay yaşı, aydınlık oran ve elips terminatörlü SVG ay; `clip-path` yırtık kenarlı düşen yaprak |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
