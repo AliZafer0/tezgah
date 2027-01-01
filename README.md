@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-61-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-62-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -456,6 +456,12 @@ Poyraz, lodos, karayel, keşişleme…: Türkiye rüzgârlarının adları ve ge
 Türkçe kare bulmaca üreteci: her seferinde yeni bir ızgara kurulur. Tanımları çöz, harf harf ilerle; takılınca harf aç, bitirince süreni gör.<br>
 <a href="https://py.execore.cloud/projects/bulmaca/">Canlı</a> · <a href="projects/bulmaca/">Kaynak</a>
 </td>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/fisek/"><img src="projects/fisek/cover.jpg" alt="Yılbaşı Fişekleri"></a>
+<h3>🎆 Yılbaşı Fişekleri</h3>
+Gece göğüne havai fişek at: kabuk hava direncine karşı yükselir, tepede patlar, yıldızlar yavaşlayıp söner. Işık hemen gelir, ses uzaklığın kadar gecikir.<br>
+<a href="https://py.execore.cloud/projects/fisek/">Canlı</a> · <a href="projects/fisek/">Kaynak</a>
+</td>
 </tr>
 </table>
 
@@ -522,6 +528,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Kemer](projects/kemer/) | Dışbükey çokgen katı cisimler: ayırıcı eksen sınaması + kenar kırpmayla temas, kimlikli temas eşleme, Box2D v3 tarzı yumuşak kısıtlı ardışık itki çözücü (alt adım, ısıtma, gevşetme); kinematik kalıp; kemer derzlerinden kapalı biçimde itki çizgisi ve ızgara taramasıyla Heyman geometrik güvenliği, tekil yükle asimetrik denge; statik ile benzetim 18 durumda uyumlu |
 | [Rüzgâr Gülü](projects/ruzgar-gulu/) | OSM tabanlı il sınırlarından Douglas–Peucker ile sadeleştirilmiş, fark kodlu kıyı halkaları; ızgaraya çizilip bulanıklaştırılan kara maskesi ve gradyanı; düzgün akış + karada sürtünme + deniz tarafında hız korunarak kıyı boyunca döndürme + sinüs akım fonksiyonundan diverjanssız girdap; orta nokta yöntemiyle parçacık izleri; Türkçe yön adları ve ünlü uyumlu ekler |
 | [Bulmaca](projects/bulmaca/) | Tohumlu mulberry32 ile karıştırılan 419 sözcüklük sözlükten serbest yerleşim: harf dizinli aday arama, önü/arkası boş, yanı boş ve en az bir kesişme kuralları, en çok kesişeni seçen açgözlü tur; 24 denemeden doluluk + kesişme puanıyla seçim, kırpma ve gazete numaralaması; 450 bulmacada istenmeyen sözcük, parçalanma ve belirlenimsizlik denetimi; `toLocaleUpperCase('tr')` ile harf harf giriş, durum adreste tek karakterlik harf koduyla |
+| [Yılbaşı Fişekleri](projects/fisek/) | Karesel sürüklemeli kabuk balistiği (k = ½ρC<sub>d</sub>A/m, yarı örtük Euler), ikiye bölmeyle istenen tepeye çıkış hızı ve fitil süresi; Arşimet yöntemiyle küreye düzgün yıldız yönleri ve dik izdüşüm, eğik halka; yalnız sürüklemeden kapalı biçimli patlama hızı v₀ = (e<sup>kR</sup> − 1)/(kT); benzetim zamanında √(dx² + h² + D²)/343 gecikmeyle çalınan Web Audio sesleri (1/r düzey, uzaklıkla düşen kesim); `destination-out` izli, `lighter` toplamalı Canvas 2D, boşta duran döngü |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yılbaşı Fişekleri</title>
+  <meta name="description" content="Gece göğüne havai fişek at: kabuğun balistik yükselişi, patlama kabuğu, hava direnciyle yavaşlayan ve sönen yıldızlar, uzaklığa göre gecikmeli gelen ses.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="duzen">
+    <section class="sahne" aria-label="Gece göğü">
+      <canvas id="zemin" aria-hidden="true"></canvas>
+      <canvas id="isik" tabindex="0" role="img" aria-label="Gece göğü ve kent silueti. Göğe tıkla ya da Boşluk'a bas: fişek o noktanın altından atılır." aria-describedby="son-atis"></canvas>
+      <canvas id="yansima" aria-hidden="true"></canvas>
+      <header class="ust">
+        <h1>YILBAŞI FİŞEKLERİ</h1>
+        <p>Göğe tıkla: kabuk havanın direncine karşı yükselir, tepede patlar, yıldızlar yavaşlayıp söner. Işık hemen gelir, ses uzaklığın kadar gecikir.</p>
+      </header>
+      <p class="ipucu" id="ipucu">Göğe tıkla ya da <kbd>Boşluk</kbd></p>
+    </section>
+
+    <aside class="panel" aria-label="Fişek ayarları">
+      <div class="satir dugmeler">
+        <button type="button" id="ses" aria-pressed="false">Sesi aç</button>
+        <button type="button" id="oto" aria-pressed="false" aria-keyshortcuts="A">Gösteri</button>
+        <button type="button" id="ates" aria-keyshortcuts="Space">Ateşle</button>
+      </div>
+
+      <fieldset>
+        <legend>Kabuk</legend>
+        <div class="secenekler" id="turler" role="radiogroup" aria-label="Kabuk türü"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Renk: hangi tuz yanıyor</legend>
+        <div class="renkler" id="renkler" role="radiogroup" aria-label="Yıldız rengi"></div>
+        <p class="not" id="renk-not"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kalibre</legend>
+        <div class="secenekler yatay" id="kalibreler" role="radiogroup" aria-label="Kabuk kalibresi"></div>
+      </fieldset>
+
+      <div class="kaydirac">
+        <span><label for="uzaklik">Senin uzaklığın</label> <output id="uzaklik-cikti" for="uzaklik">800 m</output></span>
+        <input type="range" id="uzaklik" min="200" max="3000" step="50" value="800" aria-describedby="uzaklik-cikti">
+      </div>
+
+      <section class="olcum" aria-labelledby="olcum-baslik">
+        <h2 id="olcum-baslik">Son atış</h2>
+        <dl id="olcum">
+          <div><dt>Çıkış hızı</dt><dd id="o-cikis">–</dd></div>
+          <div><dt>Yükselme</dt><dd id="o-sure">–</dd></div>
+          <div><dt>Patlama yüksekliği</dt><dd id="o-yukseklik">–</dd></div>
+          <div><dt>Yıldız hızı</dt><dd id="o-yildiz">–</dd></div>
+          <div><dt>Uzaklık</dt><dd id="o-uzaklik">–</dd></div>
+          <div><dt>Ses gecikmesi</dt><dd id="o-gecikme">–</dd></div>
+        </dl>
+        <div class="gecikme" aria-hidden="true"><span id="gecikme-cubuk"></span></div>
+        <p class="not" id="son-atis" role="status" aria-live="polite"></p>
+      </section>
+
+      <details class="nasil">
+        <summary>Nasıl hesaplanıyor</summary>
+        <p><b>Yükseliş.</b> Kabuk havan borusundan atılır; yerçekimi ve hava direnci (<i>a = −g − k·|v|·v</i>, <i>k = ½ρC<sub>d</sub>A/m</i>) yavaşlatır. Tepeye çıkması için gereken hız ikiye bölmeyle bulunur; dirençsiz havada gereken √(2gh)'nin yaklaşık 1,4 katıdır. Fitil, yükselme süresi kadar yanar ve kabuk tepede patlar.</p>
+        <p><b>Patlama.</b> Yıldızlar küre yüzeyine düzgün dağılmış yönlerde fırlar (halkada eğik bir çember, gözüne elips görünür). Hafif yıldızların direnci büyüktür: hız <i>v₀ = (e<sup>kR</sup> − 1)/(kT)</i> ile seçilir ki T saniyede R yarıçapa varsınlar; sonra son hızlarına inip süzülürler.</p>
+        <p><b>Ses.</b> Işık anında gelir, ses saniyede 343 m gider. Gecikme = √(dx² + h² + D²) / 343. Uzaklık arttıkça ses kısılır (1/r) ve tizler yutulur; uzakta yalnız boğuk bir gümleme kalır. Şimşekteki kural burada da geçer: saniyeyi üçe böl, kilometreyi bul.</p>
+        <p class="not">Renkler metal tuzlarının alev renkleridir; ekrandaki renk yaklaşıktır.</p>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>

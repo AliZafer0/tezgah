@@ -1,0 +1,11 @@
+{
+  "title": "Yılbaşı Fişekleri",
+  "slug": "fisek",
+  "description": "Gece göğüne havai fişek at: kabuk havanın direncine karşı yükselir, tepede patlar, yıldızlar yavaşlayıp söner. Işık hemen gelir, ses uzaklığın kadar gecikir.",
+  "tags": ["fizik", "balistik", "havai fişek", "ses", "web audio", "canvas"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#ffcf5a",
+  "created": "2026-12-31"
+}
