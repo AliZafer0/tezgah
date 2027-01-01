@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bulmaca</title>
+  <meta name="description" content="Türkçe kare bulmaca üreteci: her seferinde yeni bir ızgara, tanımları çöz, harf harf ilerle.">
+  <meta name="theme-color" content="#efe8d8">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="ust">
+    <div class="kunye">
+      <h1>BULMACA</h1>
+      <p>Sözlükten her seferinde yeni bir ızgara kurulur. Bir kareye dokun, yaz; harf harf ilerler.</p>
+    </div>
+    <div class="araclar" role="group" aria-label="Bulmaca ayarları">
+      <label class="boyut"><span>Boyut</span>
+        <select id="boyut">
+          <option value="9">Küçük · 9×9</option>
+          <option value="11" selected>Orta · 11×11</option>
+          <option value="13">Büyük · 13×13</option>
+        </select>
+      </label>
+      <button type="button" id="yeni">Yeni bulmaca</button>
+      <span class="sure" id="sure" aria-label="Geçen süre">0:00</span>
+    </div>
+  </header>
+
+  <main class="duzen">
+    <section class="sayfa" aria-label="Izgara">
+      <p class="simdiki" id="simdiki" aria-hidden="true"><b id="simdiki-no"></b> <span id="simdiki-tanim"></span></p>
+      <div class="izgara-kutu">
+        <div class="izgara" id="izgara" aria-hidden="true"></div>
+        <!-- Klavye girdisi tek bir gizli kutudan alınır: telefon klavyesini de açar; ekran okuyucu bu kutunun adından
+             o anki tanımı ve kareyi duyar. -->
+        <input id="giris" class="giris" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters"
+               spellcheck="false" enterkeyhint="next" aria-describedby="yardim" aria-keyshortcuts="Tab Shift+Tab Space">
+      </div>
+      <div class="turkce" role="group" aria-label="Türkçe harfler">
+        <button type="button" data-harf="Ç">Ç</button><button type="button" data-harf="Ğ">Ğ</button><button type="button" data-harf="I">I</button><button type="button" data-harf="İ">İ</button><button type="button" data-harf="Ö">Ö</button><button type="button" data-harf="Ş">Ş</button><button type="button" data-harf="Ü">Ü</button>
+      </div>
+      <div class="eylemler">
+        <button type="button" id="harf-ac">Harf aç</button>
+        <button type="button" id="sozcuk-ac">Sözcüğü aç</button>
+        <button type="button" id="denetle">Denetle</button>
+        <button type="button" id="temizle">Temizle</button>
+      </div>
+      <p id="yardim" class="not">Yazınca bir sonraki kareye geçer, sözcük bitince sıradaki tanıma. Oklar kareler arasında, <kbd>Tab</kbd> tanımlar arasında gezer; <kbd>Boşluk</kbd> yönü değiştirir, <kbd>⌫</kbd> siler.</p>
+    </section>
+
+    <aside class="tanimlar" aria-label="Tanımlar">
+      <section>
+        <h2>Soldan sağa</h2>
+        <ol id="yatay" class="liste"></ol>
+      </section>
+      <section>
+        <h2>Yukarıdan aşağıya</h2>
+        <ol id="dikey" class="liste"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div class="bitti" id="bitti" hidden>
+    <p class="bitti-baslik">Tamamlandı</p>
+    <p id="bitti-metin"></p>
+    <div class="bitti-dugmeler"><button type="button" id="bitti-yeni">Yeni bulmaca</button><button type="button" id="bitti-kapat">Izgaraya bak</button></div>
+  </div>
+  <p id="duyuru" class="gizli" role="status" aria-live="polite"></p>
+</body>
+</html>

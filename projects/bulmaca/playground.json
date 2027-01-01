@@ -1,0 +1,11 @@
+{
+  "title": "Bulmaca",
+  "slug": "bulmaca",
+  "description": "Türkçe kare bulmaca üreteci: her seferinde yeni bir ızgara kurulur. Tanımları çöz, harf harf ilerle; takılınca harf aç, bitirince süreni gör.",
+  "tags": ["oyun", "bulmaca", "sözcük", "türkçe", "üreteç"],
+  "status": "ready",
+  "cover": "cover.jpg",
+  "entry": "index.html",
+  "accent": "#e2a93b",
+  "created": "2026-12-30"
+}

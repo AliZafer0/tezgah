@@ -8,7 +8,7 @@
 Kilim, girih, makam, hat, ebru… Canvas, WebGL ve Web Audio ile, bağımlılıksız.
 
 [![Canlı galeri](https://img.shields.io/badge/canl%C4%B1-galeri-d6a756?style=flat-square)](https://py.execore.cloud/)
-[![Projeler](https://img.shields.io/badge/proje-60-9b2a22?style=flat-square)](#sahne)
+[![Projeler](https://img.shields.io/badge/proje-61-9b2a22?style=flat-square)](#sahne)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-263b5e?style=flat-square)](LICENSE)
 [![Bağımlılık](https://img.shields.io/badge/projelerde%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-55703f?style=flat-square)](#yapı)
 
@@ -449,6 +449,14 @@ Poyraz, lodos, karayel, keşişleme…: Türkiye rüzgârlarının adları ve ge
 <a href="https://py.execore.cloud/projects/ruzgar-gulu/">Canlı</a> · <a href="projects/ruzgar-gulu/">Kaynak</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://py.execore.cloud/projects/bulmaca/"><img src="projects/bulmaca/cover.jpg" alt="Bulmaca"></a>
+<h3>✏️ Bulmaca</h3>
+Türkçe kare bulmaca üreteci: her seferinde yeni bir ızgara kurulur. Tanımları çöz, harf harf ilerle; takılınca harf aç, bitirince süreni gör.<br>
+<a href="https://py.execore.cloud/projects/bulmaca/">Canlı</a> · <a href="projects/bulmaca/">Kaynak</a>
+</td>
+</tr>
 </table>
 
 ## Atölye
@@ -513,6 +521,7 @@ Projelerin arkasındaki fikirler. Ayrıntılar her projenin kendi README'sinde.
 | [Kubbe Akustiği](projects/kubbe-akustigi/) | Geometrik akustik: silindir kasnak + elipsoit kubbede altı oktav bantlı ışın izleme (sönüm, Lambert saçılması, hava sönümü), hacimsel dinleyici küresiyle ekogram; Schroeder geri tümlevinden EDT/T20/T30, C50/C80/D50, odaklanan yankıların bulunması; ekogramdan iki kanallı dürtü yanıtı ve Web Audio ConvolverNode ile gerçek zamanlı evrişim; sentezlenen örnek sesler |
 | [Kemer](projects/kemer/) | Dışbükey çokgen katı cisimler: ayırıcı eksen sınaması + kenar kırpmayla temas, kimlikli temas eşleme, Box2D v3 tarzı yumuşak kısıtlı ardışık itki çözücü (alt adım, ısıtma, gevşetme); kinematik kalıp; kemer derzlerinden kapalı biçimde itki çizgisi ve ızgara taramasıyla Heyman geometrik güvenliği, tekil yükle asimetrik denge; statik ile benzetim 18 durumda uyumlu |
 | [Rüzgâr Gülü](projects/ruzgar-gulu/) | OSM tabanlı il sınırlarından Douglas–Peucker ile sadeleştirilmiş, fark kodlu kıyı halkaları; ızgaraya çizilip bulanıklaştırılan kara maskesi ve gradyanı; düzgün akış + karada sürtünme + deniz tarafında hız korunarak kıyı boyunca döndürme + sinüs akım fonksiyonundan diverjanssız girdap; orta nokta yöntemiyle parçacık izleri; Türkçe yön adları ve ünlü uyumlu ekler |
+| [Bulmaca](projects/bulmaca/) | Tohumlu mulberry32 ile karıştırılan 419 sözcüklük sözlükten serbest yerleşim: harf dizinli aday arama, önü/arkası boş, yanı boş ve en az bir kesişme kuralları, en çok kesişeni seçen açgözlü tur; 24 denemeden doluluk + kesişme puanıyla seçim, kırpma ve gazete numaralaması; 450 bulmacada istenmeyen sözcük, parçalanma ve belirlenimsizlik denetimi; `toLocaleUpperCase('tr')` ile harf harf giriş, durum adreste tek karakterlik harf koduyla |
 | [Nazar Boncuğu](projects/nazar-boncugu/) | VFT akmazlığıyla ölçeklenen biçim değişimi, 3×3 biçim matrisi + dönen çerçevede sarkma, SDF ışın yürütme, analitik kalınlıkla Beer–Lambert, kara cisim ışıması, gerinim aralığında ısıl gerilim ve Voronoi çatlak |
 | [Impossible Room](projects/impossible-room/) | Ortografik izdüşümde derinlik boyunca kaydırılan parçalar, histerezisli çözüm algılama |
 
