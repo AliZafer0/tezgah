@@ -398,7 +398,7 @@ function olculeriYaz() {
   $('#o-et').textContent = o.acik ? `${(o.et * 10).toFixed(0)} mm` : '–';
   $('#o-dip').textContent = o.acik ? `${(o.dip * 10).toFixed(0)} mm` : '–';
   $('#rpm-yaz').textContent = `${Math.round(P.asama === 'cark' ? P.rpm : 0)} devir/dk`;
-  $('#carktan-al').disabled = !!P.cokme;
+  $('#carktan-al').disabled = !R || !!P.cokme;
 }
 
 function karneGoster() {
@@ -453,3 +453,6 @@ globalThis.comlek = {
 
 yeniKil();
 requestAnimationFrame(kare);
+
+// WebGL2 yok: çark görünmez, denetimler de işe yaramaz; yedek mesajı kalır, bütün denetimler (sonradan üretilen sır düğmeleri dahil) kapanır
+if (!R) for (const e of document.querySelectorAll('button, input, select, textarea')) e.disabled = true;
