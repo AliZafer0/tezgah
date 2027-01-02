@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, arayuz-2027]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: denetim, birim ve model testleri, derleme (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Bağımlılık güvenliği
+        run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  tarayici:
+    name: gerçek tarayıcı turu (63 çalışma × masaüstü, telefon, WebGL'siz)
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Chromium turu
+        env:
+          CHROME_BIN: google-chrome
+          EKRAN_DIZINI: ${{ runner.temp }}/ekran
+        run: |
+          google-chrome --version
+          npm run test:smoke
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran-goruntuleri
+          path: ${{ runner.temp }}/ekran
+          if-no-files-found: ignore
