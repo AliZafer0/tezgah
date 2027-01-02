@@ -9,7 +9,13 @@ const ipucu = (m) => { $('#ipucu').textContent = m; };
 const azalt = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const gl = cv.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
-if (!gl) { $('#yok').hidden = false; throw new Error('WebGL2 yok'); }
+if (!gl) {
+  $('#yok').hidden = false;
+  // WebGL yoksa sahne kurulamaz: yedek mesaj görünür kalır, çalışmayan denetimler kapatılır ve modül burada
+  // bekler. (Önceden hata fırlatılıyordu; konsolda yakalanmamış hata kalıyor, denetimler etkin görünüyordu.)
+  for (const e of document.querySelectorAll('button, input, select, textarea')) e.disabled = true;
+  await new Promise(() => {});
+}
 
 // ── Gölgelendirici ──
 function derle(tur, kaynak) {

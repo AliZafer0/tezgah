@@ -11,7 +11,13 @@ const azalt = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sayi = (v, b = 0) => v.toLocaleString('tr-TR', { minimumFractionDigits: b, maximumFractionDigits: b });
 
 const gl = cv.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
-if (!gl) { $('#yok').hidden = false; throw new Error('WebGL2 yok'); }
+if (!gl) {
+  $('#yok').hidden = false;
+  // WebGL yoksa sahne kurulamaz: yedek mesaj görünür kalır, çalışmayan denetimler kapatılır ve modül burada
+  // bekler. (Önceden hata fırlatılıyordu; konsolda yakalanmamış hata kalıyor, denetimler etkin görünüyordu.)
+  for (const e of document.querySelectorAll('button, input, select, textarea')) e.disabled = true;
+  await new Promise(() => {});
+}
 const R = kur(gl);
 
 // ── Durum ──

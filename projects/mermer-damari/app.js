@@ -14,7 +14,10 @@ const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: false
 if (!gl || !gl.getExtension('EXT_color_buffer_float')) {
   $('#nogl').hidden = false;
   say('Bu tarayıcıda WebGL2 kayan noktalı çizim yok.');
-  throw new Error('WebGL2 / EXT_color_buffer_float yok');
+  // WebGL yoksa sahne kurulamaz: yedek mesaj görünür kalır, çalışmayan denetimler kapatılır ve modül burada
+  // bekler. (Önceden hata fırlatılıyordu; konsolda yakalanmamış hata kalıyor, denetimler etkin görünüyordu.)
+  for (const e of document.querySelectorAll('button, input, select, textarea')) e.disabled = true;
+  await new Promise(() => {});
 }
 function program(fs) {
   const derle = (tur, kaynak) => {

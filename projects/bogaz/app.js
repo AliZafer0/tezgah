@@ -27,7 +27,10 @@ const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: false
 if (!gl) {
   document.body.classList.add('nogl');
   $('#nogl').hidden = false;
-  throw new Error('WebGL2 yok');
+  // WebGL yoksa sahne kurulamaz: yedek mesaj görünür kalır, çalışmayan denetimler kapatılır ve modül burada
+  // bekler. (Önceden hata fırlatılıyordu; konsolda yakalanmamış hata kalıyor, denetimler etkin görünüyordu.)
+  for (const e of document.querySelectorAll('button, input, select, textarea')) e.disabled = true;
+  await new Promise(() => {});
 }
 function shader(type, src) {
   const s = gl.createShader(type);

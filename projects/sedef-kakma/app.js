@@ -22,7 +22,10 @@ let maskeTuval = null;
 
 if (!gl) {
   durumEl.textContent = 'Bu tarayıcı WebGL desteklemiyor; sedef çizilemiyor.';
-  throw new Error('webgl yok');
+  // WebGL yoksa sahne kurulamaz: yedek mesaj görünür kalır, çalışmayan denetimler kapatılır ve modül burada
+  // bekler. (Önceden hata fırlatılıyordu; konsolda yakalanmamış hata kalıyor, denetimler etkin görünüyordu.)
+  for (const e of document.querySelectorAll('button, input, select, textarea')) e.disabled = true;
+  await new Promise(() => {});
 }
 
 // ---------- gölgelendirici ----------
