@@ -38,7 +38,7 @@ for (let i = 0; i < 100; i++) {
 }
 
 const t = calistirici();
-const D2 = ['bogaz', 'mermer-damari', 'nazar-boncugu', 'kapadokya', 'sedef-kakma'];
+const D2 = ['bogaz', 'mermer-damari', 'nazar-boncugu', 'kapadokya', 'sedef-kakma', 'comlek'];
 const DURUM = `JSON.stringify({
   metin: (document.body?.innerText || '').trim().length,
   oge: document.querySelectorAll('body *').length,
@@ -86,7 +86,7 @@ await tur('telefon', { ekArg: ['--enable-unsafe-swiftshader', '--use-angle=swift
 // (3) WebGL kapalı: çalışmalar hata fırlatmadan yedek mesaj göstermeli; WebGL isteyenlerde denetimler kapalı
 const gpusuz = await tur('webglsiz', { ekArg: ['--disable-3d-apis'] }, { genislik: 1280, yukseklik: 800 }, (slug, d) => {
   esit(d.webgl2, false, 'WebGL kapatılamadı');
-  // D2 (2027-01-02 denetimi): bu beşi WebGL yokken hata fırlatıyor, denetimleri etkin bırakıyordu
+  // D2 (2027-01-02 denetimi): ilk beşi WebGL yokken hata fırlatıyor, Çömlek denetimleri etkin bırakıyordu
   if (D2.includes(slug) || d.yedek) {
     esit(d.etkinDenetim, 0, 'WebGL yokken etkin denetim');
     dogru(/webgl/i.test(d.yedekMetin), `WebGL mesajı görünmüyor: "${d.yedekMetin}"`);
