@@ -21,7 +21,7 @@ tezgah/
     create-project.mjs   yeni proje komutu
     check.mjs            metadata doğrulaması
     lib/                 keşif, doğrulama, güvenli yol çözümleme
-  tests/                 birim testleri ve tarayıcı testi (tests/e2e/)
+  tests/                 birim ve model testleri, tarayıcı testleri (tests/e2e/, tests/tarayici/)
   deploy/apache/         örnek Apache yapılandırması (statik yayın)
   docs/                  bu rehber
   package.json, package-lock.json, .gitignore
@@ -164,7 +164,14 @@ Tezgâh tek bir Git reposudur. Projeler ayrı repo veya submodule değildir; alt
 | `npm run build:projects` | Yalnızca `"type": "build"` projeleri derler |
 | `npm start` | `dist/` çıktısını aynı güvenlik kurallarıyla sunar |
 | `npm run check` | Tüm metadata'yı doğrular; hata varsa çıkış kodu 1 |
-| `npm test` | Birim testleri: slug/metadata doğrulaması, keşif, yol güvenliği, proje oluşturma |
+| `npm test` | Birim testleri: slug/metadata doğrulaması, keşif, yol güvenliği, proje oluşturma; **model doğrulamaları** (`tests/modeller.test.mjs`): Takvim Yaprağı (1900–2099 her gün JS Date ve ICU hicri takvimiyle, ISO hafta, Jülyen/rumi çapalar, tutulmalarda ay evresi, USNO gün doğumu), Fişek (analitik sürüklemeli atış), Saat Kulesi (büyük genlik sarkaç serisi), İstanbul Saati |
+| `npm run test:smoke` | Gerçek tarayıcı turu (`npm run build` sonrası, `CHROME_BIN=/yol/chrome`): bütün çalışmalar masaüstü, telefon (390 px) ve WebGL kapalı olarak açılır; yakalanmamış hata, konsol hatası, başarısız istek ve yatay taşma aranır. WebGL isteyen çalışma WebGL yokken yedek mesajı göstermeli ve denetimlerini kapatmalı. `SMOKE_FILTRE=bogaz,kilim-loom` ile süzülür, `EKRAN_DIZINI` ekran görüntüsü alır. Bağımlılıksız CDP sürücüsü: `tests/tarayici/cdp.mjs` |
 | `npm run test:e2e` | Tarayıcı testi (çalışan `npm run dev` ister). `CHROME_PATH=/yol/chrome npm run test:e2e` işlev turu; `-- --webgl` 3D sahne turu. Geçici `zz-e2e-*` projeleri oluşturur ve sonunda siler |
 
 Tarayıcı testi `playwright-core` kullanır ve tarayıcı indirmez; `CHROME_PATH` ile mevcut bir Chromium göster. Sandbox'sız çalışmak zorunda olan ortamlarda `E2E_NO_SANDBOX=1`. Ekran görüntüsü için `E2E_SHOTS=/klasör`.
+
+## Güvenlik ve sürekli tümleştirme
+
+- GitHub Actions (`.github/workflows/ci.yml`): Node 22 ve 24'te `npm ci`, `npm audit --audit-level=high`, `check`, `test`, `build`; ardından Chromium ile 63 çalışmanın tarayıcı turu. Ekran görüntüleri iş çıktısı olarak saklanır.
+- Vite yalnız `npm run dev`'de yüklenir; canlı sunucu (`npm start`) Vite'ı hiç yüklemez. Geliştirme sunucusunu dış ağa açma (`HOST=0.0.0.0`): Vite 8.3.0–8.3.6'daki GHSA-p4f5-76q4-ffq7 gibi açıklar tam olarak bu durumda işe yarar. Vite 8.4.6'ya yükseltildi (2027-01-02).
+- WebGL isteyen çalışma WebGL yoksa hata fırlatmaz: yedek mesajı gösterir, denetimleri kapatır ve modül orada bekler (`await new Promise(() => {})`). Yeni bir WebGL çalışması yazarken aynı kalıbı kullan.
